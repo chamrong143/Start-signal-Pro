@@ -1,0 +1,17 @@
+{
+  "name": "ORDER FLOW PRO",
+  "short_name": "OrderFlow",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b0e14'/%3E%3Ccircle cx='60' cy='68' r='44' fill='%2308101f' stroke='%231f62ff' stroke-width='4'/%3E%3Crect x='30' y='88' width='9' height='12' rx='2.5' fill='%231f62ff'/%3E%3Crect x='42' y='78' width='9' height='22' rx='2.5' fill='%231f62ff'/%3E%3Crect x='54' y='84' width='9' height='16' rx='2.5' fill='%231f62ff'/%3E%3Crect x='66' y='66' width='9' height='34' rx='2.5' fill='%231f62ff'/%3E%3Crect x='78' y='52' width='9' height='48' rx='2.5' fill='%23fff'/%3E%3Cpath d='M32 28 L40 10 L50 22 L60 4 L70 22 L80 10 L88 28 Z' fill='%239fd0ff'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
