@@ -2083,8 +2083,10 @@ const PPF = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: 'Asia/Phnom
 const NYF2 = t => { const n = ny(t); return String(n.h).padStart(2, '0') + ':' + String(n.mi).padStart(2, '0'); };
 function clock() { const now = Date.now(), n = ny(now); return { nyTxt: String(n.h).padStart(2, '0') + ':' + String(n.mi).padStart(2, '0'), z: zoneAt(now) }; }
 function setData(rows, source) {
+if (!Array.isArray(rows) || !rows.length) return;
 S.candles = rows; S.source = source; S.updated = Date.now(); S.err = null;
 let closed = closedOnly(rows, tfMinutes(S.cfg.tf)); while (closed.length && closed[closed.length - 1].tk) closed = closed.slice(0, -1);   // tick-built candles are approximate: never analyse them
+if (closed.length < 2) closed = rows;
 if (S.needSync && rows[rows.length - 1].t >= S.needSync && !rows[rows.length - 1].tk) S.needSync = 0;
 S.res = runEngine(closed, { spread: S.cfg.spread, news: [], live: rows, d1: S.d1, minModels: store.get('minmod', 2), counter: store.get('counter', true), maxRiskPts: store.get('slmax', SYM.slmax), confirm: store.get('confirm', true), only: '', tp1Min: 1, edge: !!store.get('edge', false), kzf: !!store.get('kzf', false), ictof: !!store.get('ictof', false) });
 try { const ev = SM.apply(S.res, rows); if (typeof tgNotify === 'function') tgNotify(ev); } catch (e) { console.error('SM', e); }
@@ -2566,19 +2568,21 @@ return;
 }
 const e = new Error(''); e.code = 'no_key'; throw e;
 }
-const get = async n => { CR.add(); const res = await fetch('https://api.twelvedata.com/time_series?symbol=' + encodeURIComponent(SYM.td) + '&interval=' + encodeURIComponent(srvTf().iv) + '&timezone=UTC&outputsize=' + (n * srvTf().mult) + '&format=CSV&apikey=' + encodeURIComponent(key));
+const fetchTO = (url, ms = 18000) => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; const tid = ac ? setTimeout(() => ac.abort(), ms) : 0; return fetch(url, ac ? { signal: ac.signal } : {}).finally(() => { if (tid) clearTimeout(tid); }); };
+const get = async n => { CR.add(); const res = await fetchTO('https://api.twelvedata.com/time_series?symbol=' + encodeURIComponent(SYM.td) + '&interval=' + encodeURIComponent(srvTf().iv) + '&timezone=UTC&outputsize=' + (n * srvTf().mult) + '&format=CSV&apikey=' + encodeURIComponent(key));
 const txt = await res.text();
 if (!res.ok || txt.trim()[0] === '{') { const e = new Error(txt.slice(0, 160)); e.code = 'tool_error'; throw e; }
 return txt; };
 const D = 600;
 let txt; try { txt = await get(D); S.depthUsed = D; } catch (e) { if (e && e.code === 'credits') throw e; txt = await get(300); S.depthUsed = 300; }
 S.rawTf = srvTf().iv; const rows = mt5Fix(buildFeed({ result: txt }, +S.cfg.offset || 0, null));
-try { if (!S.d1 || Date.now() - (S.d1At || 0) > 3600000) { CR.add(); const r = await fetch('https://api.twelvedata.com/time_series?symbol=' + encodeURIComponent(SYM.td) + '&interval=1day&timezone=UTC&outputsize=30&format=CSV&apikey=' + encodeURIComponent(key)); const t = await r.text(); if (r.ok && t.trim()[0] !== '{') { const d = parseTD({ result: t }, 0, null); if (d && d.length >= 9) { S.d1 = d; S.d1At = Date.now(); } } } } catch (e) { }
+try { if (!S.d1 || Date.now() - (S.d1At || 0) > 3600000) { CR.add(); const r = await fetchTO('https://api.twelvedata.com/time_series?symbol=' + encodeURIComponent(SYM.td) + '&interval=1day&timezone=UTC&outputsize=30&format=CSV&apikey=' + encodeURIComponent(key), 12000); const t = await r.text(); if (r.ok && t.trim()[0] !== '{') { const d = parseTD({ result: t }, 0, null); if (d && d.length >= 9) { S.d1 = d; S.d1At = Date.now(); } } } } catch (e) { }
 if (myEp !== window.__symEpoch || mySym !== SYM.id) return;
+S.loading = false;
 setData(rows, 'live'); try { mtfScan(false); } catch (e) { }
 } catch (e) {
 const code = e && e.code; S.err = (ERR[code] || 'មិនអាចទាញទិន្នន័យ Live។ ') + ' [' + (code || 'error') + (e && e.message ? ': ' + String(e.message).slice(0, 140) : '') + ']';
-} finally { if (myEp === window.__symEpoch) { S.loading = false; renderStatus(); if (!S.res) renderChart(); } }
+} finally { if (myEp === window.__symEpoch) { S.loading = false; renderStatus(); if (!S.res || document.querySelector('#chart .cxe')) renderChart(); } }
 }
 async function fetchBase() {   /* 2000 x M5 candles for the multi-timeframe scan (1 credit) */
 const key = await window.getTDKey(); if (!key) { const e = new Error(''); e.code = 'no_key'; throw e; }
@@ -2592,7 +2596,7 @@ const res = await fetch('https://api.twelvedata.com/price?symbol=' + encodeURICo
 }
 const CH = { n: store.get('chn', 90), off: 0, yOff: 0, yZoom: 1, liq: store.get('chliq', true), zones: store.get('chz', true), plan: store.get('chp', true), kz: store.get('chk', true), struct: store.get('chs', true), ict: store.get('chi', true), ema: store.get('che', true), vwap: store.get('chvwap', true), ua: store.get('chua', true), prof: store.get('chpf', true), lvl: store.get('chv', true), alerts: store.get('alerts', []), pd: store.get('chd', true), geo: null, type: store.get('cht', 'candle'), bb: store.get('chbb', false), rsi: store.get('chrsi', false), cvd: store.get('chcvd', true), dr: store.get('draws', []), mag: store.get('mag', true), tool: '', sel: null, draft: null };
 CH.alerts = Array.isArray(CH.alerts) ? CH.alerts.filter(a => a && isFinite(a.p)) : [];
-CH.dr = Array.isArray(CH.dr) ? CH.dr.filter(d => d && typeof d === 'object') : [];
+CH.dr = Array.isArray(CH.dr) ? CH.dr.filter(d => d && typeof d === 'object' && d.a && isFinite(d.a.t) && isFinite(d.a.p)) : [];
 function cdText() {
 const c = S.candles; if (!c || !c.length) return '--:--'; const now = Date.now();
 if (marketClosedAt(now)) return 'CLOSED';
@@ -3187,8 +3191,10 @@ return s;
 }
 function renderChart() {
 const r = S.res, c = S.candles, box = $('#chart');
+if (!box) return;
 if (c && c.length && typeof BN !== 'undefined' && BN.on && !BN.started && (!RT.bars || !RT.bars.size) && Date.now() - (BN._lastTry || 0) > 15000) { BN._lastTry = Date.now(); bnStart().catch(() => {}); }
-if (!r || !c) { box.innerHTML = `<div class="cxe">${S.loading ? `<i class="spin"></i><span>កំពុងទាញទិន្នន័យ ${SYM.name}…</span>` : `<span>មិនទាន់មានទិន្នន័យ Live សម្រាប់ <b>${SYM.name}</b></span><div class="cxe-btns"><button type="button" class="cxe-btn" onclick="loadLive(true)">⟳ ទាញទិន្នន័យឥឡូវ</button><button type="button" class="cxe-btn sec" onclick="var d=document.getElementById('cxl');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'nearest'});}">🔑 បញ្ចូល API Key</button></div>`}</div>`; $('#legend').innerHTML = ''; return; }
+if (!r || !c || !c.length) { box.innerHTML = `<div class="cxe">${S.loading ? `<i class="spin"></i><span>កំពុងទាញទិន្នន័យ ${SYM.name}…</span>` : `<span>មិនទាន់មានទិន្នន័យ Live សម្រាប់ <b>${SYM.name}</b></span><div class="cxe-btns"><button type="button" class="cxe-btn" onclick="loadLive(true)">⟳ ទាញទិន្នន័យឥឡូវ</button><button type="button" class="cxe-btn sec" onclick="var d=document.getElementById('cxl');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'nearest'});}">🔑 បញ្ចូល API Key</button></div>`}</div>`; $('#legend').innerHTML = ''; return; }
+try {
 checkAlerts(c[c.length - 1].c);
 const W = Math.max(340, Math.floor(box.clientWidth || 960)), mob = W < 620;
 const Hh = Math.max(340, Math.floor(box.clientHeight || (mob ? 460 : 580))), pl = 8, pr = mob ? 62 : 86, pt = mob ? 66 : 68, MM = 42, PH_RSI = CH.rsi ? 76 : 0, PH_CVD = CH.cvd ? 74 : 0, PH = PH_RSI + PH_CVD, pb = 28 + MM + PH;
@@ -3200,7 +3206,7 @@ const planOn = CH.plan && top && !off && (!window.__sigVis || window.__sigVis('i
 let hi = Math.max(...show.map(x => x.h)), lo = Math.min(...show.map(x => x.l));
 if (planOn) { hi = Math.max(hi, ...top.tps.map(t => t.p)); lo = Math.min(lo, top.sl); }
 if (S.of && S.of.live && !off && store.get('of_on', 1) && (!window.__sigVis || window.__sigVis('of'))) { hi = Math.max(hi, S.of.entry, S.of.sl, S.of.tp1); lo = Math.min(lo, S.of.entry, S.of.sl, S.of.tp1); }
-const pad = (hi - lo) * .06; hi += pad; lo -= pad;
+const pad = Math.max((hi - lo) * .06, (SYM.minTick || 0.01) * 2); hi += pad; lo -= pad;
 { const mid = (hi + lo) / 2, half = ((hi - lo) / 2) / Math.max(0.35, Math.min(3.5, CH.yZoom || 1)); hi = mid + half + (CH.yOff || 0); lo = mid - half + (CH.yOff || 0); }
 const X = i => pl + (i - st + 0.5) * step, Y = p => pt + (hi - p) / (hi - lo) * (Hh - pt - pb), cy = p => Math.max(pt, Math.min(Hh - pb, Y(p)));
 CH.geo = { W, Hh, pl, pr, pt, pb, xr, step, st, end, X, hi, lo };
@@ -3358,8 +3364,12 @@ CH.geo.mm = { x0: mx0, x1: mx1, y0: my0 - 6, m0, cnt, n }; }
 s += `<g id="xh" style="display:none;pointer-events:none"><line id="xh-l" y1="${pt}" y2="${Hh - pb}" stroke="var(--mut)" stroke-dasharray="3 3"/><line id="xh-h" x1="${pl}" x2="${xr}" stroke="var(--mut)" stroke-dasharray="3 3"/><rect id="xh-pb" x="${xr}" width="${pr - 2}" height="18" rx="3" fill="var(--ink)"/><text id="xh-pt" x="${xr + 5}" font-size="${mob ? 10 : 11}" font-weight="800" fill="var(--surface)" font-family="${mono}"></text><rect id="xh-tb" y="${Hh - pb + 2}" width="46" height="18" rx="4" fill="var(--ink)"/><text id="xh-tt" y="${Hh - pb + 15}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--surface)" font-family="${mono}"></text></g></svg>`;
 const f0 = show[0].o, lk = c[n - 1], dl = lk.c - f0, dp = dl / f0 * 100, tfL = ({ '5min': 'M5', '15min': 'M15', '30min': 'M30', '1h': 'H1', '4h': 'H4' })[S.cfg.tf] || S.cfg.tf;
 const head = `<div class="cxh"><div class="r1"><span class="sy">${SYM.name}</span><span class="tf">${tfL}</span><b class="p">${pf(lk.c, 2)}</b>${S.source === 'live' ? `<span class="cdn" data-t="${lk.t}" data-m="${({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15}" title="ពេលនៅសល់មុនបិទ candle">${cdnText(lk.t, ({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15)}</span>` : ''}<em class="${dl >= 0 ? 'u' : 'd'}">${dl >= 0 ? '▲' : '▼'} ${pf(Math.abs(dl), 2)}<span class="pc">(${dp.toFixed(2)}%)</span></em>${stateBadge()}</div><div class="r2"><span>O <b>${pf(lk.o, 2)}</b></span><span>H <b>${pf(lk.h, 2)}</b></span><span>L <b>${pf(lk.l, 2)}</b></span><span>C <b>${pf(lk.c, 2)}</b></span><span>ATR <b>${pf(A, 2)}</b></span></div><div class="r3" id="xh-t"></div></div>`;
-box.innerHTML = head + s; renderInfoStrip(r, c, A);
+box.innerHTML = head + s; try { renderInfoStrip(r, c, A); } catch (e) { console.error('infoStrip', e); }
 $('#legend').innerHTML = `<span><i style="background:var(--gold)"></i>LQ Sweep · Kill Zone · CHoCH</span><span><i style="background:var(--zone)"></i>MSS · OB · OTE</span><span><i style="background:var(--up)"></i>FVG/Demand · BOS ↑</span><span><i style="background:var(--dn)"></i>FVG/Supply · BOS ↓</span><span><i style="background:#b478ff"></i>BPR</span><span><i style="background:rgba(160,180,230,.6)"></i>Asia Range</span>`;
+} catch (err) {
+console.error('renderChart', err);
+box.innerHTML = `<div class="cxe"><span>មានបញ្ហាក្នុងការគូរក្រាហ្វ ${SYM.name}: ${esc(err && err.message || 'error')}</span><div class="cxe-btns"><button type="button" class="cxe-btn" onclick="loadLive(true)">⟳ សាកល្បងម្តងទៀត</button></div></div>`;
+}
 }
 function stateBadge() {
 const m = S.res && S.res.sm; if (!m) return '';
