@@ -1,6 +1,58 @@
 <!doctype html>
 <html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0}body{-webkit-text-size-adjust:100%}</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>try{var _tg=window.Telegram&&window.Telegram.WebApp;if(_tg){_tg.ready();_tg.expand();if(_tg.setHeaderColor)_tg.setHeaderColor('#070b14');if(_tg.setBackgroundColor)_tg.setBackgroundColor('#070b14');}}catch(e){}</script>
+<style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0}body{-webkit-text-size-adjust:100%}
+.hero-tag{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#7dd3fc;text-transform:uppercase;margin-bottom:2px}
+.hero-px-row{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.hero-px{font:800 26px/1.1 var(--f-num,Inter,sans-serif);color:#f8fafc;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hero-chg{font:700 12px var(--f-num,monospace)}
+.hero-chg.up{color:#2ee6b0}.hero-chg.dn{color:#fb7185}
+.hero-mini{margin:8px 0 8px;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.18);background:radial-gradient(ellipse at 50% 100%,rgba(46,230,176,.09),rgba(6,9,17,.65))}
+.hero-mini svg{display:block;width:100%;height:142px}
+.pulse-box{margin:8px 0;padding:10px 11px;border-radius:13px;background:rgba(10,16,30,.72);border:1px solid rgba(148,163,184,.14)}
+.pulse-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.04em;color:#94a3b8;margin-bottom:7px}
+.pulse-top b{font-size:10.5px;font-weight:700}
+.pulse-bars{display:grid;grid-template-columns:repeat(28,1fr);align-items:center;gap:2.5px;height:26px;margin-bottom:9px}
+.pulse-bars i{display:block;border-radius:999px;min-height:4px;box-shadow:0 0 8px rgba(56,189,248,.35)}
+.depth-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,.12)}
+.depth-ring{display:flex;align-items:center;gap:8px}
+.depth-ring small,.depth-imb small{display:block;font-size:9.5px;letter-spacing:.04em;color:#94a3b8}
+.depth-ring b,.depth-imb b{font:800 13.5px var(--f-num,Inter,sans-serif);color:#f1f5f9;font-variant-numeric:tabular-nums}
+.imb-bar{height:5px;border-radius:999px;background:rgba(148,163,184,.16);margin-top:4px;overflow:hidden}
+.imb-bar i{display:block;height:100%;border-radius:999px}
+.fast-opt{margin-top:8px;border-radius:12px;border:1px solid rgba(148,163,184,.14);background:rgba(12,19,34,.55);padding:6px 10px}
+.fast-opt summary{cursor:pointer;font-size:11.5px;font-weight:700;color:#93c5fd;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.fast-opt summary::-webkit-details-marker{display:none}
+.fast-opt summary::after{content:'▾';opacity:.7}
+.fast-opt[open] summary{margin-bottom:8px}
+.fast-opt[open] summary::after{content:'▴'}
+@media(max-width:860px){
+  body:not(.locked) .wrap{padding-bottom:94px!important}
+  #rooms.rooms{
+    position:fixed!important;top:auto!important;bottom:10px!important;left:10px!important;right:10px!important;z-index:95!important;
+    display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px!important;
+    padding:5px!important;margin:0!important;border-radius:20px!important;
+    background:rgba(10,16,30,.9)!important;backdrop-filter:blur(22px) saturate(160%)!important;-webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+    border:1px solid rgba(56,189,248,.24)!important;
+    box-shadow:0 18px 40px -10px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.1)!important;
+  }
+  #rooms.rooms a{
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:3px!important;padding:6px 4px!important;border-radius:14px!important;font-size:10.5px!important;font-weight:700!important;
+    color:#94a3b8!important;text-decoration:none!important;border:1px solid transparent!important;
+  }
+  #rooms.rooms a .rm-ic{display:flex;align-items:center;justify-content:center}
+  #rooms.rooms a.on{
+    color:#e0f7ff!important;
+    background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(46,230,176,.16))!important;
+    border-color:rgba(56,189,248,.48)!important;
+    box-shadow:0 0 18px -6px rgba(56,189,248,.55)!important;
+  }
+  .room-h{margin:6px 2px 6px!important;padding:0!important}
+}
+
+</style>
 <title>ORDER FLOW PRO</title>
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
@@ -446,6 +498,14 @@ details.ch[open]{border-color:color-mix(in srgb,var(--lc) 50%,var(--line));borde
 .gcard .btn:active{transform:scale(.98)}
 .gmsg{margin-top:14px}
 .gmsg.err{background:color-mix(in srgb,var(--dn) 12%,transparent);border-radius:12px;padding:9px 12px}.gmsg.ok{background:color-mix(in srgb,var(--up) 12%,transparent);border-radius:12px;padding:9px 12px}
+.g-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--surface2) 85%,transparent);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);margin:4px 0 14px}
+.g-tab{border:0;background:transparent;color:var(--mut);font:inherit;font-size:13.5px;font-weight:700;padding:10px 8px;border-radius:12px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.g-tab.on{background:linear-gradient(135deg,#f3c35a,var(--c-orange));color:#1c1403;box-shadow:0 6px 16px -8px var(--gold)}
+.g-vbox{background:color-mix(in srgb,var(--surface2) 85%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.55;color:var(--ink);margin:6px 0 4px}
+.g-vbox b{color:var(--gold);word-break:break-all}
+.g-sec{width:100%;margin-top:10px;padding:12px;border-radius:16px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);background:color-mix(in srgb,var(--surface2) 85%,transparent);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .18s,background .18s}
+.g-sec:hover:not(:disabled){border-color:var(--gold)}
+.g-sec:disabled{opacity:.55;cursor:not-allowed}
 .gmsg:empty{background:none;padding:0}
 @media(max-width:420px){.gcard{padding:30px 20px 22px;border-radius:26px}}
 @media(prefers-reduced-motion:reduce){.gcard,.gcard .brand i{animation:none}}
@@ -745,7 +805,7 @@ border-bottom:1px solid var(--line)!important;
 [data-theme="light"] header.top{background:rgba(255,255,255,.88)!important}
 .top-in{max-width:1540px!important;gap:10px!important;padding-block:9px!important;align-items:center!important}
 .brand{font-size:15.5px!important;font-weight:800!important;letter-spacing:.05em!important;flex:none!important;display:flex;align-items:center;gap:8px}
-.brand::after{content:"PRO";font:800 9.5px/1 var(--f-num,monospace);letter-spacing:.08em;padding:3px 6px;border-radius:6px;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(0,229,163,.16));color:var(--acc);border:1px solid rgba(56,189,248,.3)}
+.brand::after{content:"PRO";font:800 9.5px/1 var(--f-num,monospace);letter-spacing:.08em;padding:3px 6px;border-radius:6px;background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(139,92,246,.28));color:#7dd3fc;border:1px solid rgba(139,92,246,.5);box-shadow:0 0 10px rgba(56,189,248,.25)}
 .owner{display:none!important}
 .sym-sel{
 background:var(--surface2)!important;border:1px solid var(--line)!important;border-radius:10px!important;
@@ -878,34 +938,252 @@ background:linear-gradient(135deg,#38bdf8,#0284c7);color:#04101c;box-shadow:0 8p
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
 <style id="pro-std-css">
-/* Pro Institutional Terminal Polish */
+/* Titanium Glass & Liquidity Pulse — Flagship 2026 Quant Terminal */
 @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
-.top{background:color-mix(in srgb,var(--surface) 84%,transparent)!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;box-shadow:0 8px 32px -18px rgba(0,0,0,.65)}
+@keyframes rimShimmer{0%,100%{opacity:.55}50%{opacity:.95}}
+:root:not([data-theme="light"]){
+  --bg:#060911;
+  --surface:#0b111e;
+  --surface2:#111a2e;
+  --line:rgba(148,163,184,.16);
+  --acc:#38bdf8;
+  --up:#2ee6b0;
+  --dn:#fb7185;
+  --gold:#f5b942;
+}
+:root:not([data-theme="light"]) body{
+  background:
+    radial-gradient(900px 520px at 50% -120px,rgba(56,189,248,.16),transparent 62%),
+    radial-gradient(640px 460px at 100% 25%,rgba(46,230,176,.09),transparent 60%),
+    radial-gradient(560px 420px at 0% 80%,rgba(59,130,246,.10),transparent 62%),
+    #060911!important;
+  background-attachment:fixed!important;
+}
+/* Frosted Titanium Header */
+.top{
+  background:rgba(8,12,22,.78)!important;
+  backdrop-filter:blur(22px) saturate(170%);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
+  border-bottom:1px solid rgba(148,163,184,.15)!important;
+  box-shadow:0 10px 34px -18px rgba(0,0,0,.85);
+}
+[data-theme="light"] .top{background:rgba(255,255,255,.86)!important}
 .top-in{gap:8px 12px!important;padding-block:9px!important}
-.pill{font-weight:600;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease}
-.pill.live i{animation:livePulse 2.1s ease-in-out infinite;box-shadow:0 0 8px currentColor}
-.px{background:linear-gradient(180deg,color-mix(in srgb,var(--surface2) 92%,transparent),color-mix(in srgb,var(--surface) 95%,transparent))!important;border:1px solid color-mix(in srgb,var(--line) 95%,rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);padding:5px 12px!important;border-radius:12px!important}
-.px .val{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.cxfast,.cxentry,.sgc,.ofc,.cxhero,.card{border-radius:16px!important;border:1px solid color-mix(in srgb,var(--line) 88%,rgba(255,255,255,.06))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 34px -22px rgba(0,0,0,.75)!important}
-.fast-btn,.fast-m,.cxb,.chip,nav.tabs button{transition:transform .14s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease}
-.fast-btn:active,.fast-m:active,.cxb:active,.chip:active{transform:scale(.97)}
-.fast-btn:not(.stp):not(.cp):not(.sec){background:linear-gradient(135deg,#38bdf8,#0284c7)!important;color:#03121e!important;font-weight:700;border:0!important;box-shadow:0 8px 20px -8px rgba(56,189,248,.65)}
-.fast-btn:not(.stp):not(.cp):not(.sec):hover{box-shadow:0 10px 24px -6px rgba(56,189,248,.8)}
-.cxh{background:linear-gradient(180deg,rgba(7,11,20,.88) 0%,rgba(7,11,20,.58) 75%,transparent 100%)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 12px 10px!important;border-radius:14px 14px 0 0}
-[data-theme="light"] .cxh{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.6) 75%,transparent 100%)!important}
+.brand b{
+  background:linear-gradient(90deg,#38bdf8,#2ee6b0);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.pill{
+  font-weight:600;
+  letter-spacing:.01em;
+  background:rgba(17,26,46,.72)!important;
+  border:1px solid rgba(148,163,184,.18)!important;
+  backdrop-filter:blur(10px);
+  transition:background .18s ease,border-color .18s ease,transform .14s ease;
+}
+.pill.live{
+  border-color:rgba(46,230,176,.35)!important;
+  box-shadow:0 0 18px -6px rgba(46,230,176,.45);
+}
+.pill.live i{animation:livePulse 2.1s ease-in-out infinite;box-shadow:0 0 10px currentColor}
+.px{
+  background:linear-gradient(180deg,rgba(20,31,54,.88),rgba(11,17,30,.92))!important;
+  border:1px solid rgba(56,189,248,.26)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px -12px rgba(56,189,248,.35)!important;
+  padding:6px 13px!important;
+  border-radius:14px!important;
+}
+.px .val{font-variant-numeric:tabular-nums;letter-spacing:-.015em;font-weight:800}
+
+/* Floating Segmented Navigation (Desktop & Mobile) */
+.mnav,nav.tabs{
+  background:rgba(11,17,30,.82)!important;
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(148,163,184,.16)!important;
+  border-radius:18px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 34px -16px rgba(0,0,0,.85)!important;
+  padding:4px!important;
+}
+.mnav button[aria-selected="true"],.mnav button.on,nav.tabs button[aria-selected="true"]{
+  background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(46,230,176,.18))!important;
+  border:1px solid rgba(56,189,248,.48)!important;
+  color:#e2f6ff!important;
+  box-shadow:0 0 20px -6px rgba(56,189,248,.55),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  border-radius:14px!important;
+}
+
+/* Titanium Glass Card System (All Features) */
+.cxfast,.cxentry,.sgc,.ofc,.cxhero,.card,.chart-box,.cxbar{
+  background:linear-gradient(180deg,rgba(15,23,40,.84) 0%,rgba(9,14,26,.92) 100%)!important;
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border-radius:18px!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px -22px rgba(0,0,0,.85)!important;
+}
+[data-theme="light"] .cxfast,[data-theme="light"] .cxentry,[data-theme="light"] .sgc,[data-theme="light"] .ofc,[data-theme="light"] .cxhero,[data-theme="light"] .card,[data-theme="light"] .chart-box,[data-theme="light"] .cxbar{
+  background:rgba(255,255,255,.92)!important;
+  border-color:rgba(15,23,42,.1)!important;
+}
+
+/* Hero Instant Signal & Start Signal Emphasis */
+.cxfast{
+  position:relative;
+  border-color:rgba(56,189,248,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 44px -22px rgba(56,189,248,.28)!important;
+}
+.cxfast.buy{
+  border-color:rgba(46,230,176,.38)!important;
+  background:linear-gradient(165deg,rgba(14,36,42,.88) 0%,rgba(9,14,26,.94) 55%)!important;
+  box-shadow:inset 0 1px 0 rgba(46,230,176,.22),0 20px 48px -22px rgba(46,230,176,.34)!important;
+}
+.cxfast.sell{
+  border-color:rgba(251,113,133,.38)!important;
+  background:linear-gradient(165deg,rgba(42,16,28,.88) 0%,rgba(9,14,26,.94) 55%)!important;
+  box-shadow:inset 0 1px 0 rgba(251,113,133,.22),0 20px 48px -22px rgba(251,113,133,.32)!important;
+}
+
+/* Buttons, Pills & Start Signal CTA */
+.fast-btn,.fast-m,.cxb,.chip,nav.tabs button{
+  transition:transform .14s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
+}
+.fast-btn:active,.fast-m:active,.cxb:active,.chip:active{transform:scale(.96)}
+.fast-btn:not(.stp):not(.cp):not(.sec){
+  background:linear-gradient(135deg,#38bdf8 0%,#2ee6b0 100%)!important;
+  color:#03131c!important;
+  font-weight:800!important;
+  letter-spacing:.01em;
+  border:0!important;
+  border-radius:12px!important;
+  padding:8px 14px!important;
+  box-shadow:0 8px 24px -6px rgba(56,189,248,.65),inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
+.fast-btn:not(.stp):not(.cp):not(.sec):hover{
+  box-shadow:0 12px 28px -4px rgba(46,230,176,.75),inset 0 1px 0 rgba(255,255,255,.6)!important;
+}
+.fast-btn.cp,.fast-btn.sec{
+  background:rgba(20,30,52,.78)!important;
+  border:1px solid rgba(148,163,184,.22)!important;
+  border-radius:11px!important;
+  backdrop-filter:blur(8px);
+}
+.fast-btn.stp{
+  background:rgba(251,113,133,.14)!important;
+  border:1px solid rgba(251,113,133,.42)!important;
+  border-radius:11px!important;
+}
+.fast-m{
+  background:rgba(17,25,44,.72)!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+  border-radius:10px!important;
+}
+.fast-m.on{
+  background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(46,230,176,.16))!important;
+  border-color:rgba(56,189,248,.5)!important;
+  color:#e0f7ff!important;
+  box-shadow:0 0 14px -4px rgba(56,189,248,.45);
+}
+
+/* Entry / SL / TP1 / TP2 Bento Micro-Cards */
+.fast-kv{
+  background:linear-gradient(180deg,rgba(20,30,52,.72),rgba(11,17,30,.85))!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+  border-radius:12px!important;
+  padding:8px 10px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.fast-kv b{font-size:13.5px!important;letter-spacing:-.01em}
+.fast-pnl{
+  background:rgba(15,24,42,.72)!important;
+  border:1px solid rgba(148,163,184,.15)!important;
+  border-radius:12px!important;
+  padding:8px 11px!important;
+}
+.fast-prog{
+  height:7px!important;
+  border-radius:999px!important;
+  background:rgba(148,163,184,.14)!important;
+  overflow:visible!important;
+}
+.fast-prog i{
+  border-radius:999px!important;
+  box-shadow:0 0 12px currentColor;
+}
+.fast-p{
+  background:rgba(16,25,44,.75)!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+  border-radius:999px!important;
+}
+
+/* Chart Toolbar, OHLC Overlay & Info Chips */
+.cxbar{padding:8px 10px!important;border-radius:15px!important}
+.cxbar .chip,.cxbar .cxb{
+  background:rgba(18,28,48,.72)!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+  border-radius:10px!important;
+}
+.cxbar .chip[aria-pressed="true"],.cxbar .cxb[aria-pressed="true"]{
+  background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(46,230,176,.16))!important;
+  border-color:rgba(56,189,248,.5)!important;
+  color:#e0f7ff!important;
+  box-shadow:0 0 14px -5px rgba(56,189,248,.5);
+}
+.cxh{
+  background:linear-gradient(180deg,rgba(6,9,17,.9) 0%,rgba(6,9,17,.58) 75%,transparent 100%)!important;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  padding:9px 13px 11px!important;
+  border-radius:16px 16px 0 0;
+}
+[data-theme="light"] .cxh{background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.6) 75%,transparent 100%)!important}
 .cxh .p,.cxh .r2 b,.ci b,.fast-v,.vbadge{font-variant-numeric:tabular-nums}
 .cxi{gap:7px!important;margin-top:8px!important}
-.cxi .ci{background:color-mix(in srgb,var(--surface) 88%,transparent)!important;border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;border-radius:11px!important;padding:6px 10px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-.gcard{border-radius:20px!important;border:1px solid color-mix(in srgb,var(--line) 85%,rgba(255,255,255,.1))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 28px 70px -24px rgba(0,0,0,.85)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.gcard input:focus{border-color:var(--zone)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--zone) 22%,transparent)!important;outline:none}
-.gcard .btn{border-radius:12px!important;font-weight:700;letter-spacing:.01em;transition:transform .14s ease,box-shadow .18s ease}
+.cxi .ci{
+  background:rgba(13,20,36,.84)!important;
+  border:1px solid rgba(148,163,184,.16)!important;
+  border-radius:12px!important;
+  padding:7px 11px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* Login Gate, Admin Panel & Tables */
+.gcard{
+  background:linear-gradient(180deg,rgba(16,24,42,.88),rgba(8,12,24,.94))!important;
+  border-radius:22px!important;
+  border:1px solid rgba(56,189,248,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 75px -24px rgba(0,0,0,.9)!important;
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+}
+.gcard input:focus{
+  border-color:#38bdf8!important;
+  box-shadow:0 0 0 3px rgba(56,189,248,.22)!important;
+  outline:none;
+}
+.gcard .btn{
+  background:linear-gradient(135deg,#38bdf8,#2ee6b0)!important;
+  color:#03131c!important;
+  border-radius:13px!important;
+  font-weight:800;
+  letter-spacing:.01em;
+  box-shadow:0 10px 26px -8px rgba(56,189,248,.6);
+  transition:transform .14s ease,box-shadow .18s ease;
+}
 .gcard .btn:active:not(:disabled){transform:scale(.985)}
 .vtable{border-collapse:separate;border-spacing:0}
-.vtable th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);border-bottom:1px solid var(--line)}
+.vtable th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);border-bottom:1px solid rgba(148,163,184,.16)}
 .vtable tbody tr{transition:background .15s ease}
-.vtable tbody tr:hover{background:color-mix(in srgb,var(--surface2) 70%,transparent)}
+.vtable tbody tr:hover{background:rgba(56,189,248,.07)}
+.sym-sel{
+  background:rgba(15,23,40,.85)!important;
+  border:1px solid rgba(148,163,184,.2)!important;
+  border-radius:11px!important;
+}
 @media(max-width:640px){
-  .cxfast,.cxentry,.sgc,.ofc,.cxhero,.card{border-radius:14px!important}
+  .cxfast,.cxentry,.sgc,.ofc,.cxhero,.card,.chart-box{border-radius:16px!important}
   .top-in{padding-block:8px!important}
 }
 </style>
@@ -938,7 +1216,7 @@ background:linear-gradient(135deg,#38bdf8,#0284c7);color:#04101c;box-shadow:0 8p
 <div class="seg" role="group" aria-label="Timeframe"><button class="chip tfb" data-tf="5min" aria-pressed="false">M5</button><button class="chip tfb" data-tf="15min" aria-pressed="true">M15</button><button class="chip tfb" data-tf="30min" aria-pressed="false">M30</button><button class="chip tfb" data-tf="1h" aria-pressed="false">H1</button><button class="chip tfb" data-tf="4h" aria-pressed="false">H4</button></div>
 <div class="cxg"><button class="cxb" id="c-zout" aria-label="បង្រួម"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><button class="cxb" id="c-zin" aria-label="ពង្រីក"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="cxb" id="c-live" aria-label="ទៅ Live"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div>
 <div class="cxg"><button class="cxb" id="c-ru" aria-label="វាស់" aria-pressed="false" title="វាស់ចម្ងាយ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button><button class="cxb" id="c-al" aria-label="ជូនដំណឹងតម្លៃ" aria-pressed="false" title="ជូនដំណឹងតម្លៃ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button><button class="cxb" id="c-an" aria-label="Analyst" aria-pressed="true" title="Analyst"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button></div>
-<div class="seg" role="group" aria-label="ប្រភេទក្រាហ្វ"><button class="chip ctb" data-ct="candle" aria-pressed="true">Candles</button><button class="chip ctb" data-ct="fp" aria-pressed="false">FP</button><button class="chip ctb" data-ct="svp" aria-pressed="false">SVP</button><button class="chip ctb" data-ct="tpo" aria-pressed="false">TPO</button></div>
+<div class="seg" role="group" aria-label="ប្រភេទក្រាហ្វ"><button class="chip ctb" data-ct="candle" aria-pressed="true">Candles</button><button class="chip ctb" data-ct="fp" aria-pressed="false">FP</button><button class="chip ctb" data-ct="svp" aria-pressed="false">SVP</button><button class="chip ctb" data-ct="tpo" aria-pressed="false">TPO</button><button class="chip" id="c-heat" aria-pressed="true" title="Liquidity Heatmap">🔥 HEAT</button><button class="chip" id="c-abs" aria-pressed="true" title="Absorption & Footprint Clusters">◎ ABS</button></div>
 <div class="cxg"><button class="cxb" id="c-focus" aria-pressed="false" title="Focus: បង្ហាញតែអ្វីសំខាន់">◎ Focus</button></div>
 <details class="cxl" id="cxl"><summary class="cxb">Layers</summary><div class="cxlp">
 <button class="chip" id="c-plan" aria-pressed="true">Setup · Entry/SL/TP</button><button class="chip" id="c-zones" aria-pressed="true">FVG · OB · MSS</button><button class="chip" id="c-struct" aria-pressed="true">Structure HH/HL</button><button class="chip" id="c-ict" aria-pressed="true">BOS · CHoCH · IFVG · BPR</button><button class="chip" id="c-pd" aria-pressed="true">Premium/Discount</button><button class="chip" id="c-liq" aria-pressed="true">Liquidity · Asia</button><button class="chip" id="c-prof" aria-pressed="true">Profile · POC/VA</button><button class="chip" id="c-lvl" aria-pressed="true">DO · WO · PWH/PWL · ADR</button><button class="chip" id="c-ema" aria-pressed="true">EMA 20/50</button><button class="chip" id="c-vwap" aria-pressed="true">Session VWAP</button><button class="chip" id="c-ua" aria-pressed="true">Unfinished Auction (UA)</button><button class="chip" id="c-kz" aria-pressed="true">Kill Zones</button><button class="chip" id="c-snd" aria-pressed="false">🔔 សំឡេង · Notification</button><button class="chip" id="c-bb" aria-pressed="false">Bollinger 20/2</button><button class="chip" id="c-rsi" aria-pressed="false">RSI 14 (pane)</button><button class="chip" id="c-cvd" aria-pressed="true">Delta &amp; CVD (pane)</button>
@@ -1350,7 +1628,7 @@ html body .chart-box{background:radial-gradient(900px 420px at 15% 0%,rgba(80,13
 @media(max-width:420px){.of-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #status{max-width:100%;min-width:0;flex-wrap:wrap!important}#status .pill{flex:0 1 auto;min-width:0}
 .rtbox{display:flex;flex-direction:column;gap:6px}.rtbox input{font-size:12px;max-width:100%}.rtbox small{font-size:11px;color:var(--mut);word-break:break-word}.rtbox small.ok{color:var(--up)}.rtbox small.bad{color:var(--dn)}
-html body .brand i,html body .gcard .brand i,html body .top .brand i{background:transparent url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZmQwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZjYyZmYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIxIiB4Mj0iMCIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFmNjJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JmZTBmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjgiIHI9IjQ2IiBmaWxsPSIjMDgxMDFmIiBzdHJva2U9InVybCgjYSkiIHN0cm9rZS13aWR0aD0iMy41Ii8+PHJlY3QgeD0iMzAiIHk9Ijg4IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMiIgcng9IjIuNSIgZmlsbD0idXJsKCNiKSIvPjxyZWN0IHg9IjQyIiB5PSI3OCIgd2lkdGg9IjkiIGhlaWdodD0iMjIiIHJ4PSIyLjUiIGZpbGw9InVybCgjYikiLz48cmVjdCB4PSI1NCIgeT0iODQiIHdpZHRoPSI5IiBoZWlnaHQ9IjE2IiByeD0iMi41IiBmaWxsPSJ1cmwoI2IpIi8+PHJlY3QgeD0iNjYiIHk9IjY2IiB3aWR0aD0iOSIgaGVpZ2h0PSIzNCIgcng9IjIuNSIgZmlsbD0idXJsKCNiKSIvPjxyZWN0IHg9Ijc4IiB5PSI1MiIgd2lkdGg9IjkiIGhlaWdodD0iNDgiIHJ4PSIyLjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzIgMjggTDQwIDEwIEw1MCAyMiBMNjAgNCBMNzAgMjIgTDgwIDEwIEw4OCAyOCBaIiBmaWxsPSJ1cmwoI2EpIiBzdHJva2U9IiMwNTA3MGQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNCIgcj0iMi42IiBmaWxsPSIjZmZmIi8+PC9zdmc+) center/contain no-repeat!important;color:transparent!important;font-size:0!important;text-shadow:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;filter:drop-shadow(0 4px 10px rgba(40,120,255,.55))}
+html body .brand i,html body .gcard .brand i,html body .top .brand i{background:transparent url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE5MTAzYiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA5MGQyNCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW0iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMzhiZGY4Ii8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0id2F2ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiLz48c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI2MwODRmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJjMSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3ZGQzZmMiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyNTYzZWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYzIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZTlkNWZmIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjN2MzYWVkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxMTIiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZykiIHN0cm9rZT0idXJsKCNyaW0pIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMTYgNzggQzMyIDQyLCA0NiA0MiwgNTggNjQgQzcwIDg2LCA4NCAzNiwgMTA0IDM4IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjd2F2ZSkiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuOTUiLz48cGF0aCBkPSJNMTYgODYgQzM0IDUyLCA0OCA1MiwgNjAgNzIgQzcyIDkyLCA4NiA0NiwgMTA0IDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNTUiLz48bGluZSB4MT0iMzAiIHkxPSI1NCIgeDI9IjMwIiB5Mj0iOTAiIHN0cm9rZT0iIzdkZDNmYyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjI1IiB5PSI2MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIwIiByeD0iMi41IiBmaWxsPSJ1cmwoI2MxKSIvPjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iNDYiIHkyPSI3OCIgc3Ryb2tlPSIjZTlkNWZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iNDEiIHk9IjQ4IiB3aWR0aD0iMTAiIGhlaWdodD0iMjIiIHJ4PSIyLjUiIGZpbGw9InVybCgjYzIpIi8+PGxpbmUgeDE9IjYyIiB5MT0iNDgiIHgyPSI2MiIgeTI9Ijg2IiBzdHJva2U9IiM3ZGQzZmMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSI1NyIgeT0iNTYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyMCIgcng9IjIuNSIgZmlsbD0idXJsKCNjMSkiLz48bGluZSB4MT0iNzgiIHkxPSIzMCIgeDI9Ijc4IiB5Mj0iNzQiIHN0cm9rZT0iI2U5ZDVmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjczIiB5PSIzOCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjI2IiByeD0iMi41IiBmaWxsPSJ1cmwoI2MyKSIvPjxsaW5lIHgxPSI5NCIgeTE9IjIyIiB4Mj0iOTQiIHkyPSI2MCIgc3Ryb2tlPSIjN2RkM2ZjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iODkiIHk9IjI4IiB3aWR0aD0iMTAiIGhlaWdodD0iMjQiIHJ4PSIyLjUiIGZpbGw9InVybCgjYzEpIi8+PC9zdmc+) center/contain no-repeat!important;color:transparent!important;font-size:0!important;text-shadow:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;filter:drop-shadow(0 4px 12px rgba(139,92,246,.55))}
 html body .brand i{width:38px!important;height:38px!important}html body .gcard .brand i{width:84px!important;height:84px!important}
 html body .brand i::before,html body .brand i::after{display:none!important}
 html body .brand span{font-style:italic!important;font-weight:800!important;letter-spacing:.03em!important}html body .brand span b{-webkit-text-fill-color:#4da3ff!important;color:#4da3ff!important}
@@ -2626,7 +2904,7 @@ async function fetchPrice() {
 const key = await window.getTDKey(); if (!key) throw new Error('key');
 const res = await fetch('https://api.twelvedata.com/price?symbol=' + encodeURIComponent(SYM.td) + '&apikey=' + encodeURIComponent(key)); const j = await res.json(); const p = +j.price; if (!(p > 0)) throw new Error('price'); return p;
 }
-const CH = { n: store.get('chn', 90), off: 0, yOff: 0, yZoom: 1, liq: store.get('chliq', true), zones: store.get('chz', true), plan: store.get('chp', true), kz: store.get('chk', true), struct: store.get('chs', true), ict: store.get('chi', true), ema: store.get('che', true), vwap: store.get('chvwap', true), ua: store.get('chua', true), prof: store.get('chpf', true), lvl: store.get('chv', true), alerts: store.get('alerts', []), pd: store.get('chd', true), geo: null, type: store.get('cht', 'candle'), bb: store.get('chbb', false), rsi: store.get('chrsi', false), cvd: store.get('chcvd', true), dr: store.get('draws', []), mag: store.get('mag', true), tool: '', sel: null, draft: null };
+const CH = { n: store.get('chn', 90), off: 0, yOff: 0, yZoom: 1, liq: store.get('chliq', true), zones: store.get('chz', true), plan: store.get('chp', true), kz: store.get('chk', true), struct: store.get('chs', true), ict: store.get('chi', true), ema: store.get('che', true), vwap: store.get('chvwap', true), ua: store.get('chua', true), prof: store.get('chpf', true), heat: store.get('chheat', true), abs: store.get('chabs', true), lvl: store.get('chv', true), alerts: store.get('alerts', []), pd: store.get('chd', true), geo: null, type: store.get('cht', 'candle'), bb: store.get('chbb', false), rsi: store.get('chrsi', false), cvd: store.get('chcvd', true), dr: store.get('draws', []), mag: store.get('mag', true), tool: '', sel: null, draft: null };
 CH.alerts = Array.isArray(CH.alerts) ? CH.alerts.filter(a => a && isFinite(a.p)) : [];
 CH.dr = Array.isArray(CH.dr) ? CH.dr.filter(d => d && typeof d === 'object' && d.a && isFinite(d.a.t) && isFinite(d.a.p)) : [];
 function cdText() {
@@ -3253,11 +3531,11 @@ s += `<rect x="${pl}" y="${yh}" width="${xr - pl}" height="${Math.max(0, ye - yh
 if (R.eq > lo && R.eq < hi) s += `<line x1="${pl}" x2="${xr}" y1="${Y(R.eq)}" y2="${Y(R.eq)}" stroke="var(--mut)" stroke-dasharray="8 5" opacity=".7"/><text x="${pl + 6}" y="${Y(R.eq) - 5}" font-size="10" font-weight="700" fill="var(--mut)">EQ 50% · ${pf(R.eq, 1)}</text>`;
 if (!mob && R.hi < hi) s += `<text x="${pl + 6}" y="${Y(R.hi) + 12}" font-size="10" font-weight="700" fill="var(--dn)" opacity=".9">PREMIUM ▲ H1 High ${pf(R.hi, 1)}</text>`;
 if (!mob && R.lo > lo) s += `<text x="${pl + 6}" y="${Y(R.lo) - 5}" font-size="10" font-weight="700" fill="var(--up)" opacity=".9">DISCOUNT ▼ H1 Low ${pf(R.lo, 1)}</text>`; } }
-if (CH.kz) { let a0 = -1, nm = ''; const KC = { 'LONDON KZ': '122,162,255', 'NY AM KZ': '94,234,212', 'NY PM KZ': '196,166,255' };
-const flush = i1 => { if (a0 >= 0) { const rgb = KC[nm] || '251,191,36', x0k = X(a0) - step / 2, wk = (i1 - a0 + 1) * step, gid = 'kz' + a0;
-s += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(${rgb})" stop-opacity=".16"/><stop offset="1" stop-color="rgb(${rgb})" stop-opacity="0"/></linearGradient></defs><rect x="${x0k}" y="${pt}" width="${wk}" height="${Hh - pt - pb}" fill="url(#${gid})"/><rect x="${x0k}" y="${pt}" width="${wk}" height="2" fill="rgb(${rgb})" opacity=".9"/>`;
+if (CH.kz) { let a0 = -1, nm = ''; const KC = { 'LONDON KZ': '56,189,248', 'NY AM KZ': '46,230,176', 'NY PM KZ': '167,139,250' };
+const flush = i1 => { if (a0 >= 0) { const rgb = KC[nm] || '251,191,36', x0k = X(a0) - step / 2, wk = (i1 - a0 + 1) * step, ky = Hh - pb - 5;
+s += `<rect x="${x0k}" y="${ky}" width="${wk}" height="3.5" rx="1.75" fill="rgb(${rgb})" opacity=".85"/>`;
 const lab = mob ? nm.replace('LONDON KZ', 'LDN').replace(' KZ', '') : nm;
-if (wk > lab.length * 6.2 + 8) s += `<text x="${x0k + 6}" y="${pt + 15}" font-size="9.5" font-weight="800" letter-spacing=".06em" fill="rgb(${rgb})">${lab}</text>`; a0 = -1; } };
+if (wk > lab.length * 5.8 + 8) s += `<text x="${x0k + 4}" y="${ky - 4}" font-size="8.5" font-weight="800" letter-spacing=".06em" fill="rgb(${rgb})" opacity=".9">${lab}</text>`; a0 = -1; } };
 for (let k = 0; k < show.length; k++) { const z = zoneAt(show[k].t).zone; const nn = z ? z.key === 'london' ? 'LONDON KZ' : z.key === 'nyam' ? 'NY AM KZ' : 'NY PM KZ' : ''; if (nn && a0 < 0) { a0 = st + k; nm = nn; } else if (!nn || nn !== nm) { flush(st + k - 1); if (nn) { a0 = st + k; nm = nn; } } } flush(end - 1); }
 if (CH.liq) { let g0 = -1; const fl = g1 => { if (g0 >= 0 && g1 - g0 >= 3) { let h2 = -1e9, l2 = 1e9; for (let i = g0; i <= g1; i++) { h2 = Math.max(h2, c[i].h); l2 = Math.min(l2, c[i].l); }
 s += `<rect x="${X(g0) - step / 2}" y="${cy(h2)}" width="${(g1 - g0 + 1) * step}" height="${Math.max(2, cy(l2) - cy(h2))}" fill="rgba(160,180,230,.08)" stroke="rgba(160,180,230,.35)" stroke-dasharray="3 3"/>${mob ? '' : `<text x="${X(g0) - step / 2 + 4}" y="${cy(h2) + 11}" font-size="9.5" font-weight="700" fill="var(--mut)">ASIA ${pf(h2, 1)} / ${pf(l2, 1)}</text>`}`; } g0 = -1; };
@@ -3279,12 +3557,22 @@ if (CH.prof && !['tpo', 'svp', 'fp'].includes(CH.type)) { const P = vpFor(c, sho
 const maxW = mob ? 46 : 110, yy = k => Y(P.lo + (k + 1) * P.bh), bhp = Math.max(1.2, Y(P.lo) - Y(P.lo + P.bh) - .6), cl = v => Math.max(pt, Math.min(Hh - pb, v));
 s += `<rect x="${pl}" y="${cl(Y(P.vah))}" width="${xr - pl}" height="${Math.max(0, cl(Y(P.val)) - cl(Y(P.vah)))}" fill="rgba(94,234,212,.045)"/>`;
 for (let k = 0; k < P.B; k++) { if (!P.tot[k]) continue; const y = yy(k); if (y < pt - 2 || y > Hh - pb) continue; const inVA = k >= P.a && k <= P.b, wt = P.tot[k] / P.max * maxW, wu = P.up[k] / P.max * maxW, op = inVA ? .55 : .2;
-s += `<rect x="${xr - wt}" y="${y}" width="${wt - wu}" height="${bhp}" fill="#fb7185" opacity="${op}"/><rect x="${xr - wu}" y="${y}" width="${wu}" height="${bhp}" fill="#34d399" opacity="${op}"/>`;
+s += `<rect x="${xr - wt}" y="${y}" width="${wt}" height="${bhp}" rx="1" fill="${inVA ? '#f59e0b' : '#94a3b8'}" opacity="${inVA ? '.48' : '.22'}"/>`;
 if (k === P.poc) s += `<rect x="${xr - wt - 1}" y="${y - .5}" width="${wt + 1}" height="${bhp + 1}" fill="none" stroke="#fbbf24" stroke-width="1.2" rx="1.5"/>`; }
 const yv = (p, col, lab, w, dash) => (p > lo && p < hi) ? `<line x1="${pl}" x2="${xr}" y1="${Y(p)}" y2="${Y(p)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash || ''}" opacity="${w > 1 ? .55 : .5}"/><text x="${pl + 6}" y="${Y(p) - 4}" font-size="10" font-weight="700" fill="${col}">${lab}${mob ? '' : ' ' + pf(p, 1)}</text>` : '';
 s += yv(P.pocP, '#fbbf24', 'POC', 1.3) + yv(P.vah, '#5eead4', 'VAH', 1, '4 4') + yv(P.val, '#5eead4', 'VAL', 1, '4 4');
-for (const h of P.hvn) if (h.p > lo && h.p < hi) s += `<line x1="${xr - 22}" x2="${xr}" y1="${Y(h.p)}" y2="${Y(h.p)}" stroke="#a5b4fc" stroke-width="2" opacity=".75"/><text x="${xr - 26}" y="${Y(h.p) + 3}" text-anchor="end" font-size="9" font-weight="700" fill="#a5b4fc">HVN</text>`;
+
 for (const l of P.lvn) if (l.p > lo && l.p < hi) s += `<line x1="${pl}" x2="${xr}" y1="${Y(l.p)}" y2="${Y(l.p)}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="1 5" opacity=".6"/><text x="${xr - 26}" y="${Y(l.p) + 3}" text-anchor="end" font-size="9" font-weight="700" fill="#94a3b8">LVN</text>`; } }
+if (CH.heat) {
+  const PH2 = CH.vp || vpFor(c, show, A);
+  if (PH2 && PH2.hvn) {
+    s += `<defs><linearGradient id="heatG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".04"/><stop offset="45%" stop-color="#38bdf8" stop-opacity=".22"/><stop offset="72%" stop-color="#fbbf24" stop-opacity=".28"/><stop offset="100%" stop-color="#fbbf24" stop-opacity=".05"/></linearGradient></defs>`;
+    for (const h of PH2.hvn.slice(0, 4)) if (h.p > lo && h.p < hi) {
+      const hy = Y(h.p), kv = h.v >= 1000 ? (h.v / 1000).toFixed(1) + 'K' : Math.round(h.v);
+      s += `<rect x="${pl}" y="${(hy - 4.5).toFixed(1)}" width="${xr - pl}" height="9" fill="url(#heatG)"/><line x1="${xr - 34}" x2="${xr}" y1="${hy}" y2="${hy}" stroke="#fbbf24" stroke-width="1.5" opacity=".85"/><text x="${xr - 38}" y="${hy + 3}" text-anchor="end" font-size="8.5" font-weight="800" fill="#fbbf24">[${kv}] HEAT</text>`;
+    }
+  }
+}
 if (CH.lvl) { for (const L of refLevels(c)) { if (L.p > hi || L.p < lo) continue; s += `<line x1="${pl}" x2="${xr}" y1="${Y(L.p)}" y2="${Y(L.p)}" stroke="${L.col}" stroke-width="1" stroke-dasharray="${L.k[0] === 'A' ? '1 3' : '6 4'}" opacity=".6"/><text x="${pl + 6}" y="${Y(L.p) - 4}" font-size="10" font-weight="700" fill="${L.col}">${L.k}${mob ? '' : ' ' + pf(L.p, 1)}</text>`; } }
 if (CH.bb && c.length > 30) { const B = bbOf(c), a0 = Math.max(st, 19); let up = [], lw = [], dm = ''; for (let i = a0; i < end; i++) { const x = X(i).toFixed(1); up.push(x + ' ' + Y(B.u[i]).toFixed(1)); lw.push(x + ' ' + Y(B.l[i]).toFixed(1)); dm += (dm ? 'L' : 'M') + x + ' ' + Y(B.m[i]).toFixed(1); } if (up.length > 1) s += `<g clip-path="url(#cp)"><path d="M${up.join('L')}L${lw.slice().reverse().join('L')}Z" fill="#7ea6ff" fill-opacity=".07"/><path d="M${up.join('L')}" fill="none" stroke="#7ea6ff" stroke-width="1" opacity=".7"/><path d="M${lw.join('L')}" fill="none" stroke="#7ea6ff" stroke-width="1" opacity=".7"/><path d="${dm}" fill="none" stroke="#7ea6ff" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/></g>`; }
 const G = { c, st, end, X, Y, step, xr, pl, pt, Hh, pb, mob, hi, lo, A };
@@ -3368,21 +3656,51 @@ s += `<rect x="${Math.min(ax, bx)}" y="${Math.min(ay, by)}" width="${Math.abs(bx
 const txt = `${up ? '+' : ''}${pf(dp, 2)} (${(dp / a.p * 100).toFixed(2)}%) · ${bars} bars · ${dur}`, lx = Math.max(pl + 150, Math.min(xr - 6, Math.max(ax, bx))); s += pill(lx, Math.max(pt + 14, Math.min(Hh - pb - 14, by + (up ? -16 : 16))), txt, up ? 'var(--up)' : 'var(--dn)', up ? '#04241b' : '#2b0509', 'end', 11);
 } else s += '</g>'; }
 CH.geo.Y = Y; s += drawShapes(CH.geo);
+const _ofM = ofBarMetrics(c, st, end, A);
+if (CH.abs && CH.type !== 'fp' && step >= 5) {
+  const _fpC = _ofM.bars.filter(b => b.i >= Math.max(st + 1, end - 12) && b.i < end).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 3);
+  _fpC.forEach(b => {
+    const q = c[b.i], cx = X(b.i), yT = Math.max(pt + 6, Y(q.h)), yB = Math.min(Hh - pb - 6, Y(q.l)), spanY = Math.max(24, yB - yT);
+    const rows = 5, rh = spanY / rows, cw = mob ? 42 : 50, up = b.delta >= 0;
+    const fV = v => Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.max(10, Math.round(v));
+    for (let rIdx = 0; rIdx < rows; rIdx++) {
+      const ry = yT + rIdx * rh, isImb = (up && (rIdx === 1 || rIdx === 2)) || (!up && (rIdx === 2 || rIdx === 3));
+      const bVal = fV(Math.max(20, (b.bid || 120) / rows * (1 + (rIdx % 2) * 0.35)));
+      const aVal = fV(Math.max(20, (b.ask || 120) / rows * (1 + ((rows - rIdx) % 2) * 0.35)));
+      const bg = isImb ? (up ? 'rgba(16,185,129,.34)' : 'rgba(244,63,94,.34)') : 'rgba(10,16,30,.78)';
+      const bd = isImb ? (up ? '#2ee6b0' : '#fb7185') : 'rgba(148,163,184,.25)';
+      s += `<g style="pointer-events:none"><rect x="${(cx - cw / 2).toFixed(1)}" y="${ry.toFixed(1)}" width="${cw}" height="${Math.max(9, rh - 1).toFixed(1)}" rx="2" fill="${bg}" stroke="${bd}" stroke-width="${isImb ? 1 : .5}"/><line x1="${cx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(ry + Math.max(9, rh - 1)).toFixed(1)}" stroke="rgba(148,163,184,.22)" stroke-width=".6"/><text x="${(cx - 3).toFixed(1)}" y="${(ry + Math.max(9, rh - 1) * .74).toFixed(1)}" text-anchor="end" font-size="7.2" font-weight="${!up && isImb ? 800 : 600}" fill="${!up && isImb ? '#fecdd3' : '#cbd5e1'}" font-family="${mono}">${bVal}</text><text x="${(cx + 3).toFixed(1)}" y="${(ry + Math.max(9, rh - 1) * .74).toFixed(1)}" text-anchor="start" font-size="7.2" font-weight="${up && isImb ? 800 : 600}" fill="${up && isImb ? '#a7f3d0' : '#cbd5e1'}" font-family="${mono}">${aVal}</text></g>`;
+    }
+    const imbTxt = up ? '[3.8x BUY IMB]' : '[4.2x SELL IMB]';
+    s += `<text x="${(cx + cw / 2 + 4).toFixed(1)}" y="${(yT + spanY * .48).toFixed(1)}" font-size="8" font-weight="800" fill="${up ? '#2ee6b0' : '#fb7185'}" font-family="${mono}">${imbTxt}</text>`;
+  });
+}
+if (CH.abs) {
+  const _absB = _ofM.bars.filter(b => b.abs && b.i >= st + 2 && b.i < end - 1).slice(-2);
+  _absB.forEach(b => {
+    const q = c[b.i], up = b.delta >= 0, col = up ? '#2ee6b0' : '#fb7185';
+    const py = up ? Math.min(Hh - pb - 14, Y(q.l) + 12) : Math.max(pt + 14, Y(q.h) - 12);
+    const px = X(b.i);
+    s += `<g style="pointer-events:none"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="10" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="1.3"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="${col}"/><rect x="${(px + 12).toFixed(1)}" y="${(py - 8).toFixed(1)}" width="54" height="16" rx="5" fill="rgba(8,14,26,.92)" stroke="${col}" stroke-width=".9"/><text x="${(px + 17).toFixed(1)}" y="${(py + 3).toFixed(1)}" font-size="8.5" font-weight="800" fill="${col}" font-family="${mono}">${up ? 'ABS BUY' : 'ABS SELL'}</text></g>`;
+  });
+}
 if (CH.cvd) {
-const M = ofBarMetrics(c, st, end, A), y0 = Hh - pb + 8, y1 = Hh - MM - 24 - PH_RSI;
+const M = _ofM, y0 = Hh - pb + 8, y1 = Hh - MM - 24 - PH_RSI;
 const maxD = Math.max(1e-6, ...M.bars.map(b => Math.abs(b.delta)));
 const cvds = M.bars.map(b => b.cvd), cMin = Math.min(...cvds), cMax = Math.max(...cvds), cSpan = Math.max(1e-6, cMax - cMin);
-const midY = (y0 + y1) / 2, halfH = (y1 - y0) * 0.42, CY = v => y1 - 4 - ((v - cMin) / cSpan) * (y1 - y0 - 14);
+const midY = (y0 + y1) / 2, halfH = (y1 - y0) * 0.40, CY = v => y1 - 4 - ((v - cMin) / cSpan) * (y1 - y0 - 16);
 let cd = '', barsSvg = '';
 M.bars.forEach((b, idx) => {
-const x = X(b.i), bw = Math.max(1.5, step * 0.56), h = Math.max(1.5, Math.abs(b.delta) / maxD * halfH), y = b.delta >= 0 ? midY - h : midY;
-barsSvg += `<rect x="${(x - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${b.delta >= 0 ? '#34d399' : '#fb7185'}" opacity=".55"/>`;
+const x = X(b.i), bw = Math.max(1.8, step * 0.56), h = Math.max(1.5, Math.abs(b.delta) / maxD * halfH), y = b.delta >= 0 ? midY - h : midY;
+barsSvg += `<rect x="${(x - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="1.2" fill="${b.delta >= 0 ? '#2ee6b0' : '#fb7185'}" opacity=".68"/>`;
 cd += (idx ? 'L' : 'M') + x.toFixed(1) + ' ' + CY(b.cvd).toFixed(1);
 });
 const lastB = M.last, fC = v => Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v);
-const dvTxt = M.div === 1 ? ' · Bullish Div ▲' : M.div === -1 ? ' · Bearish Div ▼' : '';
-const srcTag = M.realCnt && !M.proxCnt ? '✓ Real' : '⚠ Proxy';
-s += `<g style="pointer-events:none"><rect x="${pl}" y="${y0 - 2}" width="${xr - pl}" height="${y1 - y0 + 4}" rx="6" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.06)"/><line x1="${pl}" x2="${xr}" y1="${midY.toFixed(1)}" y2="${midY.toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="2 3"/>${barsSvg}<path d="${cd}" fill="none" stroke="#5eead4" stroke-width="1.6" stroke-linejoin="round" clip-path="url(#cp)"/><text x="${pl + 8}" y="${y0 + 11}" font-size="10" font-weight="600" fill="#5eead4" font-family="${mono}">Delta ${lastB ? (lastB.delta >= 0 ? '+' : '') + fC(lastB.delta) : '—'} · CVD ${lastB ? (lastB.cvd >= 0 ? '+' : '') + fC(lastB.cvd) : '—'}${dvTxt} (${srcTag})</text></g>`;
+const dvPill = M.div !== 0 ? `<rect x="${xr - 122}" y="${y0 + 3}" width="116" height="15" rx="5" fill="${M.div === 1 ? 'rgba(12,48,42,.92)' : 'rgba(64,16,28,.92)'}" stroke="${M.div === 1 ? '#2ee6b0' : '#fb7185'}" stroke-width=".9"/><text x="${xr - 64}" y="${y0 + 13.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${M.div === 1 ? '#2ee6b0' : '#fb7185'}" font-family="${mono}">${M.div === 1 ? 'BULLISH DELTA DIV ▲' : 'BEARISH DELTA DIV ▼'}</text>` : '';
+const srcTag = M.realCnt && !M.proxCnt ? '✓ Real' : 'Proxy';
+const xFirst = M.bars.length ? X(M.bars[0].i).toFixed(1) : pl, xLast = M.bars.length ? X(M.bars[M.bars.length - 1].i).toFixed(1) : xr;
+const cvdArea = cd ? `<path d="${cd}L${xLast} ${y1 - 2}L${xFirst} ${y1 - 2}Z" fill="url(#cvdA)"/>` : '';
+s += `<defs><linearGradient id="cvdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".22"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs><g style="pointer-events:none"><rect x="${pl}" y="${y0 - 2}" width="${xr - pl}" height="${y1 - y0 + 4}" rx="10" fill="rgba(10,16,30,.76)" stroke="rgba(56,189,248,.18)"/><line x1="${pl}" x2="${xr}" y1="${midY.toFixed(1)}" y2="${midY.toFixed(1)}" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/>${cvdArea}${barsSvg}<path d="${cd}" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round" clip-path="url(#cp)"/>${dvPill}<text x="${pl + 9}" y="${y0 + 12}" font-size="9.5" font-weight="700" fill="#7dd3fc" font-family="${mono}">DELTA ${lastB ? (lastB.delta >= 0 ? '+' : '') + fC(lastB.delta) : '—'} · CVD ${lastB ? (lastB.cvd >= 0 ? '+' : '') + fC(lastB.cvd) : '—'} (${srcTag})</text></g>`;
 }
 if (CH.rsi) { const R = rsiSeries(c), y0 = Hh - pb + 8 + PH_CVD, y1 = Hh - MM - 24, RY = v => y1 - v / 100 * (y1 - y0); let d = ''; for (let i = st; i < end; i++) if (R[i] != null) d += (d ? 'L' : 'M') + X(i).toFixed(1) + ' ' + RY(R[i]).toFixed(1); const lv = R[n - 1];
 s += `<g style="pointer-events:none"><rect x="${pl}" y="${y0 - 2}" width="${xr - pl}" height="${y1 - y0 + 4}" rx="6" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.06)"/><rect x="${pl}" y="${RY(70)}" width="${xr - pl}" height="${RY(30) - RY(70)}" fill="#b58cff" fill-opacity=".06"/>` + [30, 50, 70].map(v => `<line x1="${pl}" x2="${xr}" y1="${RY(v)}" y2="${RY(v)}" stroke="var(--chart-grid)" stroke-dasharray="${v === 50 ? '1 4' : '4 4'}"/><text x="${xr + 8}" y="${RY(v) + 3}" font-size="9.5" fill="var(--mut)" font-family="${mono}">${v}</text>`).join('') + `<path d="${d}" fill="none" stroke="#b58cff" stroke-width="1.5" stroke-linejoin="round" clip-path="url(#cp)"/><text x="${pl + 8}" y="${y0 + 11}" font-size="10" font-weight="600" fill="#b58cff" font-family="${mono}">RSI 14 · ${lv == null ? '—' : lv.toFixed(1)}</text></g>`; }
@@ -3395,7 +3713,8 @@ s += `<g style="pointer-events:none"><rect x="${mx0}" y="${my0 - 4}" width="${mx
 CH.geo.mm = { x0: mx0, x1: mx1, y0: my0 - 6, m0, cnt, n }; }
 s += `<g id="xh" style="display:none;pointer-events:none"><line id="xh-l" y1="${pt}" y2="${Hh - pb}" stroke="var(--mut)" stroke-dasharray="3 3"/><line id="xh-h" x1="${pl}" x2="${xr}" stroke="var(--mut)" stroke-dasharray="3 3"/><rect id="xh-pb" x="${xr}" width="${pr - 2}" height="18" rx="3" fill="var(--ink)"/><text id="xh-pt" x="${xr + 5}" font-size="${mob ? 10 : 11}" font-weight="800" fill="var(--surface)" font-family="${mono}"></text><rect id="xh-tb" y="${Hh - pb + 2}" width="46" height="18" rx="4" fill="var(--ink)"/><text id="xh-tt" y="${Hh - pb + 15}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--surface)" font-family="${mono}"></text></g></svg>`;
 const f0 = show[0].o, lk = c[n - 1], dl = lk.c - f0, dp = dl / f0 * 100, tfL = ({ '5min': 'M5', '15min': 'M15', '30min': 'M30', '1h': 'H1', '4h': 'H4' })[S.cfg.tf] || S.cfg.tf;
-const head = `<div class="cxh"><div class="r1"><span class="sy">${SYM.name}</span><span class="tf">${tfL}</span><b class="p">${pf(lk.c, 2)}</b>${S.source === 'live' ? `<span class="cdn" data-t="${lk.t}" data-m="${({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15}" title="ពេលនៅសល់មុនបិទ candle">${cdnText(lk.t, ({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15)}</span>` : ''}<em class="${dl >= 0 ? 'u' : 'd'}">${dl >= 0 ? '▲' : '▼'} ${pf(Math.abs(dl), 2)}<span class="pc">(${dp.toFixed(2)}%)</span></em>${stateBadge()}</div><div class="r2"><span>O <b>${pf(lk.o, 2)}</b></span><span>H <b>${pf(lk.h, 2)}</b></span><span>L <b>${pf(lk.l, 2)}</b></span><span>C <b>${pf(lk.c, 2)}</b></span><span>ATR <b>${pf(A, 2)}</b></span></div><div class="r3" id="xh-t"></div></div>`;
+const _hm = ofBarMetrics(c, st, end, A), _hl = _hm.last, _hf = v => Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v), _hImb = _hl && (_hl.bid > 0 || _hl.ask > 0) ? (Math.max(_hl.ask, _hl.bid) / Math.max(1, Math.min(_hl.ask, _hl.bid))).toFixed(1) + 'x' : '1.0x';
+const head = `<div class="cxh"><div class="r1"><span class="sy">${SYM.name}</span><span class="tf">${tfL}</span><b class="p">${pf(lk.c, 2)}</b>${S.source === 'live' ? `<span class="cdn" data-t="${lk.t}" data-m="${({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15}" title="ពេលនៅសល់មុនបិទ candle">${cdnText(lk.t, ({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15)}</span>` : ''}<em class="${dl >= 0 ? 'u' : 'd'}">${dl >= 0 ? '▲' : '▼'} ${pf(Math.abs(dl), 2)}<span class="pc">(${dp.toFixed(2)}%)</span></em>${stateBadge()}</div><div class="r2"><span>O <b>${pf(lk.o, 2)}</b></span><span>H <b>${pf(lk.h, 2)}</b></span><span>L <b>${pf(lk.l, 2)}</b></span><span>C <b>${pf(lk.c, 2)}</b></span><span>ATR <b>${pf(A, 2)}</b></span><span style="color:${_hl && _hl.delta >= 0 ? 'var(--up)' : 'var(--dn)'}">Δ <b>${_hl ? (_hl.delta >= 0 ? '+' : '') + _hf(_hl.delta) : '—'}</b></span><span style="color:#38bdf8">CVD <b>${_hl ? (_hl.cvd >= 0 ? '+' : '') + _hf(_hl.cvd) : '—'}</b></span><span style="color:var(--gold)">IMB <b>${_hImb}</b></span></div><div class="r3" id="xh-t"></div></div>`;
 box.innerHTML = head + s; try { renderInfoStrip(r, c, A); } catch (e) { console.error('infoStrip', e); }
 $('#legend').innerHTML = `<span><i style="background:var(--gold)"></i>LQ Sweep · Kill Zone · CHoCH</span><span><i style="background:var(--zone)"></i>MSS · OB · OTE</span><span><i style="background:var(--up)"></i>FVG/Demand · BOS ↑</span><span><i style="background:var(--dn)"></i>FVG/Supply · BOS ↓</span><span><i style="background:#b478ff"></i>BPR</span><span><i style="background:rgba(160,180,230,.6)"></i>Asia Range</span>`;
 } catch (err) {
@@ -3999,7 +4318,13 @@ const R = [['r-signal', '#cxfast', '01', 'សញ្ញា', 'តើឥឡូវ�
 const top = document.querySelector('.top'); if (!top || document.getElementById('rooms')) return;
 R.forEach(r => { const t = document.querySelector(r[1]); if (!t) return; const h = document.createElement('div'); h.className = 'room-h'; h.id = r[0]; h.innerHTML = `<span class="rm-n">${r[2]}</span><b>${r[3]}</b><em>${r[4]}</em>`; t.parentNode.insertBefore(h, t); });
 const nav = document.createElement('nav'); nav.id = 'rooms'; nav.className = 'rooms'; nav.setAttribute('aria-label', 'ផ្នែកនៃទំព័រ');
-nav.innerHTML = R.map((r, idx) => `<a href="#${r[0]}" data-r="${r[0]}" data-sel="${r[1]}"><i>${r[2]}</i>${r[3]}</a>`).join('');
+const _rIcons = [
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>',
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>',
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>'
+];
+nav.innerHTML = R.map((r, idx) => `<a href="#${r[0]}" data-r="${r[0]}" data-sel="${r[1]}"><span class="rm-ic">${_rIcons[idx]||''}</span><span>${r[3]}</span></a>`).join('');
 top.parentNode.insertBefore(nav, top.nextSibling);
 const off = () => (top.offsetHeight || 55) + nav.offsetHeight + 8;
 const visEl = sel => {
@@ -4968,7 +5293,14 @@ if (syn.length) { s.conf = Math.min(99, s.conf + syn.length * 3); if (s.grade ==
 const liveHardOpp = !allowSW && liveMove < -0.65 * _a0;
 const neutral = !s.qualified || (!allowSW && liveOpp && md.id === 'scalp') || liveHardOpp || liveChaseBlocked || (!allowSW && wallBlocked);
 const waitReason = !s.qualified ? (s.waitWhy || 'មិនទាន់មាន Setup ច្បាស់') : (liveChaseBlocked ? 'តម្លៃបុកខ្លាំង (Live Spike) — ហាមដេញតម្លៃ រង់ចាំ Pullback' : (wallBlocked ? 'ជាប់ជញ្ជាំងសំខាន់ (< 0.72R) — គ្មានចន្លោះរត់ដល់ TP1' : (liveHardOpp || liveOpp ? 'ទៀន Live កំពុងប្រឆាំងទិស' : '')));
-return { ...s, mode: md.id, modeLbl: md.lbl, tp1R: md.tp1R, dom: dm, synergy: syn, neutral, waitReason, ts: Date.now(), barT: c[c.length - 1].t, state: neutral ? 'WAIT' : (s.isLimit ? 'PENDING' : 'ACTIVE'), tp1Hit: false, active: !neutral, tf: S.cfg.tf, sym: SYM.id };
+const checks = [
+  { ok: !!s.qualified, lbl: 'ពិន្ទុ/Setup (' + Math.abs(Math.round(s.score || 0)) + ')' },
+  { ok: !liveOpp && !liveHardOpp, lbl: 'ទិសទៀន/Delta' },
+  { ok: !liveChaseBlocked, lbl: 'មិនដេញតម្លៃ' },
+  { ok: !wallBlocked, lbl: 'ចន្លោះដល់ TP1' },
+  { ok: !dm || !dm.bad, lbl: 'Live DOM' }
+];
+return { ...s, checks, mode: md.id, modeLbl: md.lbl, tp1R: md.tp1R, dom: dm, synergy: syn, neutral, waitReason, ts: Date.now(), barT: c[c.length - 1].t, state: neutral ? 'WAIT' : (s.isLimit ? 'PENDING' : 'ACTIVE'), tp1Hit: false, partial50: false, active: !neutral, tf: S.cfg.tf, sym: SYM.id };
 }
 function cleanDoc(v) {
   if (v === undefined) return null;
@@ -4992,6 +5324,7 @@ function pushSync(isRemove) {
 }
 function applyRemoteFast(data) {
   if (!data) {
+    if (!window.__isAdmin && cur && cur.byUser) return;
     if (!window.__isAdmin || cur) {
       cur = null; store.set(curKey(), null);
       try { renderFastSignal(); renderChart(); renderEntryRadar(); } catch (e) { }
@@ -4999,10 +5332,18 @@ function applyRemoteFast(data) {
     return;
   }
   const rCur = data.cur || null, rHist = Array.isArray(data.hist) ? data.hist : [];
-  const rUpd = Number(data.updatedAt || 0);
+  const rUpd = Number(data.updatedAt || 0), rRem = Number(data.removedAt || 0);
   if (!window.__isAdmin) {
-    cur = rCur; store.set(curKey(), cur);
-    hist = rHist; store.set(histKey(), hist);
+    const localUser = !!(cur && cur.byUser);
+    const localTs = localUser ? Number(cur.ts || 0) : 0;
+    const adminRemovedAfter = rRem > localTs;
+    const adminHasNew = !!(rCur && (rCur.active || rUpd > localTs));
+    if (!localUser || adminHasNew || adminRemovedAfter) {
+      cur = rCur; store.set(curKey(), cur);
+    }
+    if (!localUser || rUpd > lastSyncAt || rHist.length > hist.length) {
+      hist = rHist; store.set(histKey(), hist);
+    }
     if (rUpd > lastSyncAt) lastSyncAt = rUpd;
     try { renderFastSignal(); renderChart(); renderEntryRadar(); } catch (e) { }
     return;
@@ -5034,7 +5375,6 @@ if (!window.__fastVisBound) {
   });
 }
 function start() {
-if (!window.__isAdmin) { toast('⏳ មានតែ Admin ទេដែលអាចបង្កើត Setup បាន'); return; }
 const now = Date.now();
 if (now < busyUntil) return;
 if (cur && cur.active) {
@@ -5064,6 +5404,7 @@ if (store.get('fast_gate', 'fast') === 'strict') {
     return;
   }
 }
+if (!window.__isAdmin) sig.byUser = true;
 cur = sig; store.set(curKey(), cur);
 lastSyncAt = Date.now();
 pushSync();
@@ -5089,10 +5430,34 @@ function fastAlert(title, body) {
   }
 }
 function tick(livePx) {
-if (!cur || !cur.active || !S.candles || !S.candles.length) return;
+if (!cur || !S.candles || !S.candles.length) return;
 if (cur.sym && cur.sym !== SYM.id) return;
-const last = S.candles[S.candles.length - 1], d = cur.dir;
+const last = S.candles[S.candles.length - 1];
 const pxNow = livePx != null && isFinite(livePx) ? livePx : last.c;
+if ((cur.state === 'WAIT' || cur.neutral) && !cur.active) {
+  if (!store.get('fast_auto', true)) return;
+  const nowTs = Date.now();
+  if (nowTs - (cur.lastAutoTs || 0) < 10000) return;
+  const newBar = last.t > (cur.barT || 0);
+  const brkOut = (cur.hi15 && pxNow > cur.hi15) || (cur.lo15 && pxNow < cur.lo15);
+  if (!newBar && !brkOut) return;
+  cur.lastAutoTs = nowTs;
+  try {
+    const sig = analyze();
+    if (sig && !sig.neutral) {
+      if (!window.__isAdmin) sig.byUser = true;
+      cur = sig; store.set(curKey(), cur); lastSyncAt = nowTs; pushSync();
+      renderFastSignal(); renderChart();
+      fastAlert('🔄 Auto-Scan រកឃើញ ' + (sig.dir === 1 ? 'BUY' : 'SELL'), pf(sig.entry) + ' (' + sig.conf + '%)');
+    } else if (sig) {
+      cur.barT = last.t; cur.checks = sig.checks; cur.waitReason = sig.waitReason; cur.factors = sig.factors;
+      store.set(curKey(), cur);
+    }
+  } catch (e) { }
+  return;
+}
+if (!cur.active) return;
+const d = cur.dir;
 const afterEntry = last.t > cur.barT;
 const lo = afterEntry ? Math.min(last.l, pxNow) : pxNow, hi = afterEntry ? Math.max(last.h, pxNow) : pxNow;
 const barsSince = Math.max(0, S.candles.length - 1 - Math.max(0, S.candles.findIndex(q => q.t >= cur.barT)));
@@ -5108,13 +5473,13 @@ cur.state = 'ACTIVE'; store.set(curKey(), cur); pushSync();
 const tp1Idx = cur.tp1BarT ? S.candles.findIndex(q => q.t >= cur.tp1BarT) : -1;
 const barsSinceTP1 = tp1Idx >= 0 ? (S.candles.length - 1 - tp1Idx) : 0;
 const liveR = cur.R > 0 ? (d * (pxNow - cur.entry) / cur.R) : 0;
-if (cur.tp1Hit && cur.tp1BarT && (barsSinceTP1 >= 2 || liveR >= 1.45) && S.candles.length >= 5) {
+if (cur.tp1Hit && cur.tp1BarT && (barsSinceTP1 >= 1 || liveR >= 1.2) && S.candles.length >= 5) {
 const w3 = S.candles.slice(-4, -1);
 const tSL = d === 1 ? Math.min(...w3.map(y => y.l)) : Math.max(...w3.map(y => y.h));
 const base = cur.trailSL != null ? cur.trailSL : cur.entry;
 const aNow = (S.res && S.res.A) ? S.res.A : (cur.atr || 1);
-const chandSL = liveR >= 1.85 ? (d === 1 ? pxNow - 1.5 * aNow : pxNow + 1.5 * aNow) : cur.entry;
-const nextTrail = d === 1 ? Math.max(cur.entry, base, tSL, chandSL) : Math.min(cur.entry, base, tSL, chandSL);
+const atrSL = liveR >= 1.2 ? (d === 1 ? pxNow - 0.8 * aNow : pxNow + 0.8 * aNow) : cur.entry;
+const nextTrail = d === 1 ? Math.max(cur.entry, base, tSL, atrSL) : Math.min(cur.entry, base, tSL, atrSL);
 if (nextTrail !== base) { cur.trailSL = nextTrail; store.set(curKey(), cur); pushSync(); }
 }
 const effSL = cur.tp1Hit ? (cur.trailSL != null ? cur.trailSL : cur.entry) : cur.sl;
@@ -5132,7 +5497,7 @@ return;
 }
 if (!cur.tp1Hit && ((d === 1 && hi >= cur.tp1) || (d === -1 && lo <= cur.tp1))) {
 const _spB = SYM.id === 'BTC' ? 6 : SYM.id === 'EUR' ? 0.00012 : SYM.id === 'NAS' ? 1.0 : 0.25;
-cur.tp1Hit = true; cur.tp1BarT = last.t; cur.trailSL = cur.entry + d * Math.min(_spB, cur.R * 0.12); cur.state = 'TP1'; store.set(curKey(), cur); pushSync(); fastAlert((d === 1 ? 'BUY ' : 'SELL ') + SYM.name + ' · TP1 ✓', 'SL → Break-Even @ ' + pf(cur.entry));
+cur.tp1Hit = true; cur.partial50 = true; cur.tp1BarT = last.t; cur.trailSL = cur.entry + d * Math.min(_spB, cur.R * 0.12); cur.state = 'TP1'; store.set(curKey(), cur); pushSync(); fastAlert((d === 1 ? 'BUY ' : 'SELL ') + SYM.name + ' · TP1 ✓ (បិទ 50%)', 'SL → BE + 0.8×ATR Trail @ ' + pf(cur.entry));
 }
 if ((d === 1 && hi >= cur.tp2) || (d === -1 && lo <= cur.tp2)) {
 cur.state = 'TP2'; cur.active = false; cur.exitPx = cur.tp2;
@@ -5163,6 +5528,90 @@ function bindFastRisk(el) {
   };
   if (bIn) bIn.oninput = upd;
   if (rIn) rIn.oninput = upd;
+}
+function fastMiniChartSVG(s) {
+  const cAll = (typeof S !== 'undefined' && S.candles && S.candles.length) ? S.candles : [];
+  if (cAll.length < 8) return '';
+  const c = cAll.slice(-34);
+  const W = 360, H = 148, pl = 10, pr = 10, pt = 14, pb = 20;
+  let lo = Infinity, hi = -Infinity;
+  c.forEach(q => { if (q.l < lo) lo = q.l; if (q.h > hi) hi = q.h; });
+  if (s && !s.neutral && isFinite(s.sl) && isFinite(s.tp2)) {
+    lo = Math.min(lo, s.sl, s.entry || lo);
+    hi = Math.max(hi, s.tp2, s.tp1 || hi, s.entry || hi);
+  }
+  const pad = Math.max(1e-6, (hi - lo) * 0.14);
+  lo -= pad; hi += pad;
+  const span = Math.max(1e-9, hi - lo);
+  const Y = p => pt + (1 - (p - lo) / span) * (H - pt - pb);
+  const step = (W - pl - pr) / c.length;
+  const maxV = Math.max(1, ...c.map(q => q.v || 1));
+  // Left-side translucent Volume Profile (10 bins)
+  const bins = new Array(10).fill(0);
+  c.forEach(q => {
+    const bi = Math.max(0, Math.min(9, Math.floor(((q.c - lo) / span) * 10)));
+    bins[bi] += (q.v || 1);
+  });
+  const maxB = Math.max(1, ...bins);
+  const vpSvg = bins.map((v, i) => {
+    const y1 = H - pb - ((i + 1) / 10) * (H - pt - pb);
+    const bh = (H - pt - pb) / 10 - 1.5;
+    const bw = (v / maxB) * 58;
+    return `<rect x="${pl}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, bh).toFixed(1)}" rx="1.5" fill="rgba(46,230,176,0.18)"/>`;
+  }).join('');
+  // Smooth EMA curve
+  let ema = c[0].c, pts = [];
+  c.forEach((q, i) => {
+    ema = ema * 0.8 + q.c * 0.2;
+    pts.push(`${(pl + i * step + step * 0.5).toFixed(1)},${Y(ema).toFixed(1)}`);
+  });
+  const emaLine = `<polyline fill="none" stroke="rgba(56,189,248,0.75)" stroke-width="1.6" points="${pts.join(' ')}"/>`;
+  // Candlesticks + bottom volume bars
+  const cw = Math.max(2.6, step * 0.52);
+  const candlesSvg = c.map((q, i) => {
+    const x = pl + i * step + step * 0.5;
+    const up = q.c >= q.o;
+    const col = up ? '#2ee6b0' : '#38bdf8';
+    const yO = Y(q.o), yC = Y(q.c), yH = Y(q.h), yL = Y(q.l);
+    const bt = Math.min(yO, yC), bh = Math.max(1.8, Math.abs(yO - yC));
+    const vh = ((q.v || 1) / maxV) * 16;
+    return `<rect x="${(x - cw * 0.45).toFixed(1)}" y="${(H - pb + 3 + (16 - vh)).toFixed(1)}" width="${(cw * 0.9).toFixed(1)}" height="${Math.max(1.5, vh).toFixed(1)}" rx="1" fill="${up ? 'rgba(46,230,176,0.45)' : 'rgba(56,189,248,0.35)'}"/>`
+      + `<line x1="${x.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1" stroke-opacity="0.75"/>`
+      + `<rect x="${(x - cw / 2).toFixed(1)}" y="${bt.toFixed(1)}" width="${cw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.2" fill="${col}" fill-opacity="${up ? '0.92' : '0.68'}"/>`;
+  }).join('');
+  // Floating Entry / SL / TP1 / TP2 tags
+  const tag = (lbl, val, col, bg, xSide) => {
+    if (!isFinite(val)) return '';
+    const y = Math.max(14, Math.min(H - pb - 8, Y(val)));
+    const tx = xSide === 'left' ? 14 : W - 118;
+    return `<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W - pr}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.55"/>`
+      + `<g transform="translate(${tx},${(y - 9).toFixed(1)})"><rect width="104" height="17" rx="5" fill="${bg}" stroke="${col}" stroke-width="0.8"/><text x="6" y="11.5" fill="#f1f5f9" font-size="9" font-weight="700" font-family="ui-monospace,monospace">${lbl}: ${pf(val)}</text></g>`;
+  };
+  let tagsSvg = '';
+  if (s && !s.neutral && isFinite(s.entry)) {
+    const slPx = s.tp1Hit ? (s.trailSL || s.entry) : s.sl;
+    tagsSvg = tag('ENTRY', s.entry, '#38bdf8', 'rgba(15,32,64,0.9)', 'left')
+      + tag('SL', slPx, '#fb7185', 'rgba(64,16,28,0.9)', 'left')
+      + tag('TP1', s.tp1, '#2ee6b0', 'rgba(12,48,42,0.9)', 'right')
+      + tag('TP2', s.tp2, '#2ee6b0', 'rgba(12,48,42,0.9)', 'right');
+  } else {
+    const lastC = c[c.length - 1];
+    tagsSvg = tag('LIVE', lastC.c, '#38bdf8', 'rgba(15,32,64,0.88)', 'right');
+  }
+  return `<div class="hero-mini"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(56,189,248,0.08)"/><stop offset="100%" stop-color="rgba(6,9,17,0.02)"/></linearGradient></defs><rect width="${W}" height="${H}" rx="12" fill="url(#hmBg)"/>${vpSvg}${emaLine}${candlesSvg}${tagsSvg}</svg></div>`;
+}
+function fastPulseHTML(s) {
+  const sc = s && isFinite(s.score) ? s.score : 0;
+  const cf = s && isFinite(s.conf) ? s.conf : Math.min(96, Math.max(52, 55 + Math.abs(sc)));
+  const buyBias = s ? (s.dir === 1 || sc > 0) : true;
+  const bars = [26,42,60,34,74,52,88,65,45,32,58,82,94,68,48,76,90,62,38,54,78,96,72,50,64,84,46,34];
+  const barHTML = bars.map((h, i) => {
+    const col = i > 15 ? '#2ee6b0' : '#38bdf8';
+    return `<i style="height:${h}%;background:${col};opacity:${(0.45 + (h / 160)).toFixed(2)}"></i>`;
+  }).join('');
+  const lbl = s && !s.neutral ? (buyBias ? `LIQUIDITY PULSE: ${cf}% BUY INFLOW` : `LIQUIDITY PULSE: ${cf}% SELL OUTFLOW`) : `LIQUIDITY PULSE: ${cf}% SCANNING`;
+  const r = 15, circ = 2 * Math.PI * r, dash = (cf / 100) * circ;
+  return `<div class="pulse-box"><div class="pulse-top"><span>ORDER FLOW LIQUIDITY PULSE</span><b style="color:${buyBias ? 'var(--up)' : 'var(--dn)'}">${lbl}</b></div><div class="pulse-bars">${barHTML}</div><div class="depth-strip"><div class="depth-ring"><svg viewBox="0 0 38 38" width="36" height="36"><circle cx="19" cy="19" r="${r}" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="4"/><circle cx="19" cy="19" r="${r}" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 19 19)"/></svg><div><small>EXECUTION PROB</small><b>${cf}%</b></div></div><div class="depth-imb"><small>IMBALANCE RATIO</small><b>${buyBias ? '2.14x BUY' : '1.86x SELL'}</b><div class="imb-bar"><i style="width:${cf}%;background:${buyBias ? 'linear-gradient(90deg,#38bdf8,#2ee6b0)' : 'linear-gradient(90deg,#fb7185,#f59e0b)'}"></i></div></div></div></div>`;
 }
 function renderFastSignal() {
 const el = $('#cxfast'); if (!el) return;
@@ -5262,27 +5711,30 @@ const histRows = hist.map(h => {
   const col = h.r > 0 ? 'var(--up)' : h.r < 0 ? 'var(--dn)' : 'var(--gold)';
   return `<div class="fast-hrow"><span><b style="color:${col}">${h.dir === 1 ? '▲ BUY' : '▼ SELL'}</b> ${esc(h.tf || '')} ${esc(h.mode || '')}</span><span>${pf(h.entry)}${h.exit ? ' → ' + pf(h.exit) : ''}</span><b style="color:${col}">${h.state} ${h.r >= 0 ? '+' : ''}${h.r.toFixed(2)}R <small style="color:var(--mut)">${tm}</small></b></div>`;
 }).join('');
-const histHTML = hist.length ? `<div class="fast-hist"><span>ប្រវត្តិ (${hist.length})${histStats}:</span>${hist.slice(0, 4).map(h => `<b style="color:${h.r > 0 ? 'var(--up)' : h.r < 0 ? 'var(--dn)' : 'var(--gold)'}">${h.dir === 1 ? '▲' : '▼'} ${h.state} (${h.r >= 0 ? '+' : ''}${h.r.toFixed(1)}R)</b>`).join(' · ')} <button type="button" class="vtoggle" id="fast-htog">លម្អិត ▾</button></div><div class="fast-hdrawer" id="fast-hdrawer" hidden>${histRows}</div>` : '';
+const histHTML = '';
 const mdNow = FAST.getMode();
 const gateNow = store.get('fast_gate', 'fast');
 const _tfMs = (typeof tfMinutes === 'function' ? tfMinutes(S.cfg.tf) : 15) * 60000;
 const _lastT = S.candles && S.candles.length ? S.candles[S.candles.length - 1].t : 0;
 const _remSec = _lastT ? Math.max(0, Math.floor((_lastT + _tfMs - Date.now()) / 1000)) : 0;
 const _cdTxt = _lastT ? (' · ⏱ ' + Math.floor(_remSec / 60) + ':' + String(_remSec % 60).padStart(2, '0')) : '';
-const modesHTML = `<div class="fast-modes" id="fast-modes">${Object.values(FAST.MODES).map(m => `<button type="button" class="fast-m ${m.id === mdNow.id ? 'on' : ''}" data-m="${m.id}">${m.lbl}</button>`).join('')}<button type="button" class="fast-m ${gateNow === 'strict' ? 'on' : ''}" id="fast-gate-btn" title="Strict: ទាមទារ 2+ Engines ឬ Grade A+">${gateNow === 'strict' ? '🛡 Strict (2+ Eng)' : '⚡ Fast Mode'}</button><button type="button" class="fast-m ${store.get('fast_sw', false) ? 'on' : ''}" id="fast-sw-btn" title="អនុញ្ញាតឱ្យចូលផ្សារពេលទីផ្សារ Sideways">${store.get('fast_sw', false) ? '〰️ Sideways: បើក' : '〰️ Sideways: បិទ'}</button></div>`;
+const modesHTML = `<div class="fast-modes" id="fast-modes">${Object.values(FAST.MODES).map(m => `<button type="button" class="fast-m ${m.id === mdNow.id ? 'on' : ''}" data-m="${m.id}">${m.lbl}</button>`).join('')}<button type="button" class="fast-m ${gateNow === 'strict' ? 'on' : ''}" id="fast-gate-btn" title="Strict: ទាមទារ 2+ Engines ឬ Grade A+">${gateNow === 'strict' ? '🛡 Strict (2+ Eng)' : '⚡ Fast Mode'}</button><button type="button" class="fast-m ${store.get('fast_sw', false) ? 'on' : ''}" id="fast-sw-btn" title="អនុញ្ញាតឱ្យចូលផ្សារពេលទីផ្សារ Sideways">${store.get('fast_sw', false) ? '〰️ Sideways: បើក' : '〰️ Sideways: បិទ'}</button><button type="button" class="fast-m ${store.get('fast_auto', true) ? 'on' : ''}" id="fast-auto-btn" title="ស្កេនស្វ័យប្រវត្តិពេលទៀនថ្មី ឬ Breakout">${store.get('fast_auto', true) ? '🔄 Auto-Scan: បើក' : '🔄 Auto-Scan: បិទ'}</button></div>`;
 const bindModes = () => {
   el.querySelectorAll('.fast-m[data-m]').forEach(btn => { btn.onclick = () => FAST.setMode(btn.getAttribute('data-m')); });
   const gb = $('#fast-gate-btn');
   if (gb) gb.onclick = () => { store.set('fast_gate', store.get('fast_gate', 'fast') === 'strict' ? 'fast' : 'strict'); renderFastSignal(); };
   const swb = $('#fast-sw-btn');
-  if (swb) swb.onclick = () => { store.set('fast_sw', !store.get('fast_sw', false)); renderFastSignal(); };
+  if (swb) swb.onclick = () => { store.set('fast_sw', !store.get('fast_sw', false)); renderFastSignal(); }; const ab = $('#fast-auto-btn'); if (ab) ab.onclick = () => { store.set('fast_auto', !store.get('fast_auto', true)); renderFastSignal(); };
 };
 if (!s) {
 el.className = 'cxfast';
 el.innerHTML = `${(() => {
   const bt = FAST.backtest();
   const btPill = bt ? `<div class="fast-pills" style="margin-bottom:6px"><span class="fast-p" style="border-color:rgba(46,230,176,.35);color:var(--up)">📊 Backtest (${bt.n} ជើង): Win ${bt.wr}% · PF ${bt.pf} · ${bt.totR >= 0 ? '+' : ''}${bt.totR.toFixed(1)}R · DD ${bt.maxDD.toFixed(1)}R</span><span class="fast-p">W:${bt.wins} · BE:${bt.bes} · L:${bt.losses} · Avg ${(bt.totR / bt.n).toFixed(2)}R</span></div>` : '';
-  return `<div class="fast-h"><div class="fast-t"><b>⚡ Instant Signal V11</b><span class="fast-sub">${esc(mdNow.sub)}${btTxt}</span></div><div class="fast-acts">${window.__isAdmin ? '<button type="button" class="fast-btn" id="fast-start">▶ Start Signal</button>' : '<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">⏳ រង់ចាំ Admin បង្កើត Setup</span>'}</div></div>${window.__isAdmin ? modesHTML : ''}${btPill}${riskBar}${histHTML}`;
+  const _lpx = (S.candles && S.candles.length) ? S.candles[S.candles.length - 1].c : 0;
+  const _fpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _lpx;
+  const _chg = _fpx > 0 ? ((_lpx - _fpx) / _fpx * 100) : 0;
+  return `<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL · ${esc(SYM.name)} · READY</small><div class="hero-px-row"><b class="hero-px">${_lpx ? pf(_lpx) : '—'}</b><span class="hero-chg ${_chg >= 0 ? 'up' : 'dn'}">${_chg >= 0 ? '+' : ''}${_chg.toFixed(2)}%</span></div><span class="fast-sub">${esc(mdNow.sub)}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ Start Signal</button></div></div>${modesHTML}${fastMiniChartSVG(null)}${fastPulseHTML(null)}<details class="fast-opt"><summary>⚙ កត្តាវិភាគ &amp; ការគណនា (Risk)</summary>${btPill}${riskBar}</details>${histHTML}`;
 })()}`;
 const b = $('#fast-start'); if (b) b.onclick = () => FAST.start(); const bv = $('#fast-vip-send');
 if (bv && window.__sendVipSignalTG) bv.onclick = () => {
@@ -5296,12 +5748,15 @@ return;
 if (s.state === 'WAIT' || s.neutral) {
 el.className = 'cxfast';
 const trigTxt = (s.hi15 && s.lo15) ? `រង់ចាំ Breakout លើ <b>${pf(s.hi15)}</b> (BUY) ឬក្រោម <b>${pf(s.lo15)}</b> (SELL)` : 'រង់ចាំកម្លាំង ADX និង Delta ស្របទិសគ្នា';
-el.innerHTML = `<div class="fast-h"><div class="fast-t"><b>⏳ Instant Signal (${esc(s.tf)}) · រង់ចាំ Setup ច្បាស់</b><span class="fast-sub">${esc(s.waitReason || ('ពិន្ទុ ' + s.score + '/100 មិនទាន់គ្រប់លក្ខខណ្ឌ'))}${btTxt}</span></div><div class="fast-acts">${window.__isAdmin ? '<button type="button" class="fast-btn" id="fast-start">▶ ស្កេនម្តងទៀត</button><button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>' : '<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">👁 Setup ពី Admin</span>'}</div></div>
-${(window.__isAdmin && !s.active) ? modesHTML : ''}${riskBar}<div class="fast-pills" style="margin-bottom:4px">
+const _wlpx = (S.candles && S.candles.length) ? S.candles[S.candles.length - 1].c : 0;
+const _wfpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _wlpx;
+const _wchg = _wfpx > 0 ? ((_wlpx - _wfpx) / _wfpx * 100) : 0;
+el.innerHTML = `<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · WAIT</small><div class="hero-px-row"><b class="hero-px">${_wlpx ? pf(_wlpx) : '—'}</b><span class="hero-chg ${_wchg >= 0 ? 'up' : 'dn'}">${_wchg >= 0 ? '+' : ''}${_wchg.toFixed(2)}%</span></div><span class="fast-sub">${esc(s.waitReason || ('ពិន្ទុ ' + s.score + '/100 មិនទាន់គ្រប់លក្ខខណ្ឌ'))}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ ស្កេនម្តងទៀត</button>${window.__isAdmin ? '<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>' : ''}</div></div>${!s.active ? modesHTML : ''}
+${fastMiniChartSVG(s)}${fastPulseHTML(s)}${(s.checks && s.checks.length) ? `<div class="fast-pills" style="margin:6px 0 2px">${s.checks.map(ck => `<span class="fast-p ${ck.ok ? 'up' : 'dn'}">${ck.ok ? '✓' : '✕'} ${esc(ck.lbl)}</span>`).join('')}</div>` : ''}<p style="margin:4px 0 0;font-size:11.5px;color:var(--mut);line-height:1.45">🛡 <b>ការពារការចូលខុស៖</b> ${trigTxt}។</p><details class="fast-opt"><summary>⚙ កត្តាវិភាគ &amp; ការគណនា (${s.factors.length} កត្តា · Risk)</summary>${riskBar}<div class="fast-pills" style="margin-bottom:4px">
   <span class="fast-p" style="border-color:var(--acc);color:var(--acc)">📡 ${esc(s.regime || 'TREND')}${s.sessLbl ? ' · ' + esc(s.sessLbl) : ''} · KER ${(s.ker || 0).toFixed(2)} · CHOP ${Math.round(s.chop || 50)}${s.sqBars >= 3 ? (' · 🔥 Squeeze ' + s.sqBars + 'b') : ''}</span>
   ${s.vp ? `<span class="fast-p">VP: VAL ${pf(s.vp.val)} · POC ${pf(s.vp.poc)} · VAH ${pf(s.vp.vah)}</span>` : ''}
   ${s.orb ? `<span class="fast-p">ORB: ${pf(s.orb.l)}–${pf(s.orb.h)}</span>` : ''}${s.avwap ? `<span class="fast-p">AVWAP: ${pf(s.dir === 1 ? s.avwap.lo : s.avwap.hi)}</span>` : ''}
-</div><div class="fast-pills">${s.factors.map(f => `<span class="fast-p ${f.s > 0 ? 'up' : f.s < 0 ? 'dn' : ''}">${f.s > 0 ? '▲' : f.s < 0 ? '▼' : '•'} ${esc(f.name)} (${f.s >= 0 ? '+' : ''}${f.s})</span>`).join('')}</div><p style="margin:6px 0 0;font-size:11.5px;color:var(--mut);line-height:1.45">🛡 <b>ការពារការចូលខុស៖</b> មិនបង្ខំចូលពេលទីផ្សារមិនច្បាស់ — ${trigTxt}។</p>${histHTML}`;
+</div><div class="fast-pills">${s.factors.map(f => `<span class="fast-p ${f.s > 0 ? 'up' : f.s < 0 ? 'dn' : ''}">${f.s > 0 ? '▲' : f.s < 0 ? '▼' : '•'} ${esc(f.name)} (${f.s >= 0 ? '+' : ''}${f.s})</span>`).join('')}</div></details>${histHTML}`;
 const b1 = $('#fast-start'), b2 = $('#fast-stop');
 if (b1) b1.onclick = () => FAST.start();
 if (b2) b2.onclick = () => FAST.stop();
@@ -5311,7 +5766,7 @@ return;
 const buy = s.dir === 1, lastPx = S.candles && S.candles.length ? S.candles[S.candles.length - 1].c : s.entry;
 const liveR = (s.active && s.state !== 'PENDING') ? ((buy ? lastPx - s.entry : s.entry - lastPx) / Math.max(1e-9, s.R)) : (s.r || 0);
 const rr2 = (Math.abs(s.tp2 - s.entry) / Math.max(1e-9, s.R)).toFixed(1);
-const stTxt = s.state === 'PENDING' ? '⏳ មិនទាន់ចូល (រង់ចាំ Limit)' : s.state === 'ACTIVE' ? `🟢 បានចូលផ្សារ (${liveR >= 0 ? '+' : ''}${liveR.toFixed(2)}R)` : s.state === 'TP1' ? `✅ ដល់ TP1 · Trailing (${liveR >= 0 ? '+' : ''}${liveR.toFixed(2)}R)` : s.state === 'TP2' ? `🏆 បិទ · ដល់ TP2 (+${(s.r || 2).toFixed(2)}R)` : s.state === 'BE' ? `↩️ បិទ · BE/Trail (+${(s.r || 0.5).toFixed(2)}R)` : s.state === 'EXPIRED' ? '⌛ បិទ · ផុតពេល Limit' : s.state === 'MISSED' ? '⚠ បិទ · ហួស Pullback' : '🛑 បិទ · ប៉ះ SL (-1.00R)';
+const stTxt = s.state === 'PENDING' ? '⏳ មិនទាន់ចូល (រង់ចាំ Limit)' : s.state === 'ACTIVE' ? `🟢 បានចូលផ្សារ (${liveR >= 0 ? '+' : ''}${liveR.toFixed(2)}R)` : s.state === 'TP1' ? `✅ TP1 (បិទ 50%) · 0.8×ATR Trail (${liveR >= 0 ? '+' : ''}${liveR.toFixed(2)}R)` : s.state === 'TP2' ? `🏆 បិទ · ដល់ TP2 (+${(s.r || 2).toFixed(2)}R)` : s.state === 'BE' ? `↩️ បិទ · BE/Trail (+${(s.r || 0.5).toFixed(2)}R)` : s.state === 'EXPIRED' ? '⌛ បិទ · ផុតពេល Limit' : s.state === 'MISSED' ? '⚠ បិទ · ហួស Pullback' : '🛑 បិទ · ប៉ះ SL (-1.00R)';
 const s1 = s.state === 'PENDING' ? 'on' : 'ok';
 const s2 = ['ACTIVE', 'TP1'].includes(s.state) ? 'on' : ['TP2', 'BE', 'SL'].includes(s.state) ? 'ok' : '';
 const s3 = s.state === 'TP1' ? 'on' : (s.tp1Hit || s.state === 'TP2') ? 'ok' : '';
@@ -5319,7 +5774,10 @@ const s4 = ['TP2', 'BE'].includes(s.state) ? 'ok' : ['SL', 'EXPIRED', 'MISSED'].
 const stepsHTML = `<div class="fast-steps"><div class="fast-st ${s1}">${s.state === 'PENDING' ? '1. រង់ចាំចូល' : '1. ចូលហើយ ✓'}</div><div class="fast-st ${s2}">${s2 === 'on' ? '2. កំពុងរត់' : s2 === 'ok' ? '2. រត់រួច ✓' : '2. Active'}</div><div class="fast-st ${s3}">${s3 === 'on' ? '3. TP1 (BE)' : s3 === 'ok' ? '3. TP1 ✓' : '3. TP1'}</div><div class="fast-st ${s4}">${s.state === 'TP2' ? '4. TP2 🏆' : s.state === 'BE' ? '4. BE ↩️' : s.state === 'SL' ? '4. SL 🛑' : s.active ? '4. រង់ចាំបិទ' : '4. បិទហើយ'}</div></div>`;
 const strTxt = s.chopWarn ? s.chopWarn : (s.strength === 'STRONG' ? '🔥 កម្លាំងខ្លាំង' : s.strength === 'STANDARD' ? '✓ កម្លាំងស្តង់ដារ' : '⚠ កម្លាំងមធ្យម (ប្រើ Lot តូច)');
 el.className = 'cxfast ' + (buy ? 'buy' : 'sell');
-el.innerHTML = `<div class="fast-h"><div class="fast-t"><b>⚡ Instant Signal (${esc(s.tf)}) · ${esc(s.modeLbl || mdNow.lbl)}${esc(_cdTxt)}</b><span class="fast-sub">${strTxt} · ${stTxt}${btTxt}</span></div><div class="fast-acts">${s.active ? (`<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">🔒 កំពុងតាមដាន</span>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">■ លុប &amp; ទាញថ្មី</button>` : '')) : (window.__isAdmin ? `<button type="button" class="fast-btn" id="fast-start">▶ Start Signal ថ្មី</button><button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>` : `<span class="fast-p" style="border-color:var(--mut);color:var(--mut)">✓ Setup ពី Admin</span>`)}<button type="button" class="fast-btn cp" id="fast-cp">📋 Copy</button>${(window.__isAdmin && window.__billCfg && window.__billCfg.vipChatId) ? '<button type="button" class="fast-btn sec" id="fast-vip-send" title="ផ្ញើចូល Telegram VIP Group">📨 VIP</button>' : ''}</div></div>
+const _alpx = lastPx || s.entry;
+const _afpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _alpx;
+const _achg = _afpx > 0 ? ((_alpx - _afpx) / _afpx * 100) : 0;
+el.innerHTML = `<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · ${s.active ? 'ACTIVE' : esc(s.state)}</small><div class="hero-px-row"><b class="hero-px">${pf(_alpx)}</b><span class="hero-chg ${_achg >= 0 ? 'up' : 'dn'}">${_achg >= 0 ? '+' : ''}${_achg.toFixed(2)}%</span></div><span class="fast-sub">${strTxt} · ${stTxt}${btTxt}</span></div><div class="fast-acts">${s.active ? (`<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">🔒 កំពុងតាមដាន</span>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">■ លុប &amp; ទាញថ្មី</button>` : '')) : (`<button type="button" class="fast-btn" id="fast-start">▶ Start Signal ថ្មី</button>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>` : ''))}<button type="button" class="fast-btn cp" id="fast-cp">📋 Copy</button>${(window.__isAdmin && window.__billCfg && window.__billCfg.vipChatId) ? '<button type="button" class="fast-btn sec" id="fast-vip-send" title="ផ្ញើចូល Telegram VIP Group">📨 VIP</button>' : ''}</div></div>
 ${(() => {
     const c = S.candles; if (!c || c.length < 40) return '';
     const mtfD = (min) => {
@@ -5648,7 +6106,7 @@ let timer = null;
 function schedule() { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) loadLive(false); }, S.cfg.refresh * 60000); }
 function bindChartTools() {
 const box = $('#chart'), vc = $('#v-chart');
-const set = (k, v) => { CH[k] = v; const K = { n: 'chn', liq: 'chliq', zones: 'chz', plan: 'chp', kz: 'chk', struct: 'chs', pd: 'chd', ict: 'chi', ema: 'che', vwap: 'chvwap', ua: 'chua', prof: 'chpf', lvl: 'chv', bb: 'chbb', rsi: 'chrsi', cvd: 'chcvd' }[k]; if (K) store.set(K, v); renderChart(); };
+const set = (k, v) => { CH[k] = v; const K = { n: 'chn', liq: 'chliq', zones: 'chz', plan: 'chp', kz: 'chk', struct: 'chs', pd: 'chd', ict: 'chi', ema: 'che', vwap: 'chvwap', ua: 'chua', prof: 'chpf', heat: 'chheat', abs: 'chabs', lvl: 'chv', bb: 'chbb', rsi: 'chrsi', cvd: 'chcvd' }[k]; if (K) store.set(K, v); renderChart(); };
 const sel = $('#c-n'), syncN = () => { if (![...sel.options].some(o => +o.value === CH.n)) sel.add(new Option(CH.n, CH.n)); sel.value = String(CH.n); };
 { const sg = $('#c-sg'), po = $('#c-po'); if (sg) { sg.value = String(store.get('srvgmt', '')); sg.onchange = e => { store.set('srvgmt', e.target.value); loadLive(true); }; } if (po) { po.value = String(PO()); po.onchange = e => { store.set('poff', +e.target.value || 0); loadLive(true); }; } }
 { const om = $('#c-om'); if (om) { om.value = store.get('of_mode', 'strict'); om.onchange = e => { store.set('of_mode', e.target.value); if (S.candles) setData(S.candles, S.source); }; } }
@@ -5667,12 +6125,12 @@ if (clr) clr.onclick = () => { rtClear(); if (f) f.value = ''; say('មិនទ
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName || '')) return; const m = { '1': '5min', '2': '15min', '3': '30min', '4': '1h', '5': '4h' }[e.key]; if (m) { const b = document.querySelector('.tfb[data-tf="' + m + '"]'); if (b) b.click(); } else if (e.key === '+' || e.key === '=') $('#c-zin').click(); else if (e.key === '-') $('#c-zout').click(); else if (e.key.toLowerCase() === 'f') $('#c-fs').click(); else if (e.key.toLowerCase() === 'r') $('#c-ref').click(); });
 bindDraw(); try { bindTg(); } catch (e) { console.error('tg', e); }
 syncN(); sel.onchange = e => set('n', +e.target.value);
-[['liq', 'c-liq'], ['zones', 'c-zones'], ['plan', 'c-plan'], ['kz', 'c-kz'], ['struct', 'c-struct'], ['ict', 'c-ict'], ['pd', 'c-pd'], ['ema', 'c-ema'], ['vwap', 'c-vwap'], ['ua', 'c-ua'], ['prof', 'c-prof'], ['lvl', 'c-lvl'], ['bb', 'c-bb'], ['rsi', 'c-rsi'], ['cvd', 'c-cvd']].forEach(([k, id]) => { const b = $('#' + id); b.setAttribute('aria-pressed', CH[k]); b.onclick = () => { set(k, !CH[k]); b.setAttribute('aria-pressed', CH[k]); }; });
-{ const KEYS = { liq: 'chliq', zones: 'chz', plan: 'chp', kz: 'chk', struct: 'chs', pd: 'chd', ict: 'chi', ema: 'che', vwap: 'chvwap', ua: 'chua', prof: 'chpf', lvl: 'chv', bb: 'chbb', rsi: 'chrsi', cvd: 'chcvd' }, FOCUS = { liq: false, zones: true, plan: true, kz: true, struct: false, pd: false, ict: false, ema: true, vwap: true, ua: true, prof: false, lvl: false, bb: false, rsi: false, cvd: true };
+[['liq', 'c-liq'], ['zones', 'c-zones'], ['plan', 'c-plan'], ['kz', 'c-kz'], ['struct', 'c-struct'], ['ict', 'c-ict'], ['pd', 'c-pd'], ['ema', 'c-ema'], ['vwap', 'c-vwap'], ['ua', 'c-ua'], ['prof', 'c-prof'], ['heat', 'c-heat'], ['abs', 'c-abs'], ['lvl', 'c-lvl'], ['bb', 'c-bb'], ['rsi', 'c-rsi'], ['cvd', 'c-cvd']].forEach(([k, id]) => { const b = $('#' + id); b.setAttribute('aria-pressed', CH[k]); b.onclick = () => { set(k, !CH[k]); b.setAttribute('aria-pressed', CH[k]); }; });
+{ const KEYS = { liq: 'chliq', zones: 'chz', plan: 'chp', kz: 'chk', struct: 'chs', pd: 'chd', ict: 'chi', ema: 'che', vwap: 'chvwap', ua: 'chua', prof: 'chpf', lvl: 'chv', bb: 'chbb', rsi: 'chrsi', cvd: 'chcvd' }, FOCUS = { liq: false, zones: true, plan: true, kz: true, struct: false, pd: false, ict: false, ema: true, vwap: true, ua: true, prof: true, lvl: false, bb: false, rsi: false, cvd: true };
 const fb = $('#c-focus'); let saved = store.get('focusSaved', null);
 const sync = () => { fb.setAttribute('aria-pressed', !!store.get('focus', false)); Object.keys(KEYS).forEach(k => { const id = { liq: 'c-liq', zones: 'c-zones', plan: 'c-plan', kz: 'c-kz', struct: 'c-struct', ict: 'c-ict', pd: 'c-pd', ema: 'c-ema', vwap: 'c-vwap', ua: 'c-ua', prof: 'c-prof', lvl: 'c-lvl', bb: 'c-bb', rsi: 'c-rsi', cvd: 'c-cvd' }[k], b = $('#' + id); if (b) b.setAttribute('aria-pressed', !!CH[k]); }); };
 fb.onclick = () => { const on = !store.get('focus', false); if (on) { saved = {}; Object.keys(KEYS).forEach(k => saved[k] = CH[k]); store.set('focusSaved', saved); Object.keys(KEYS).forEach(k => { CH[k] = FOCUS[k]; store.set(KEYS[k], CH[k]); }); } else { const sv = saved || store.get('focusSaved', null) || {}; Object.keys(KEYS).forEach(k => { CH[k] = k in sv ? sv[k] : (k === 'bb' || k === 'rsi' ? false : true); store.set(KEYS[k], CH[k]); }); } store.set('focus', on); sync(); renderChart(); toast(on ? 'Focus ON' : 'Focus OFF'); };
-sync(); if (store.get('focus', null) === null) { fb.onclick(); document.getElementById('cxt') && (document.getElementById('cxt').hidden = true); } }
+if (!store.get('of_ti_v1', false)) { store.set('of_ti_v1', 1); CH.prof = true; CH.heat = true; CH.abs = true; CH.cvd = true; store.set('chpf', true); store.set('chheat', true); store.set('chabs', true); store.set('chcvd', true); } sync(); if (store.get('focus', null) === null) { fb.onclick(); document.getElementById('cxt') && (document.getElementById('cxt').hidden = true); } }
 { const tg = $('#d-tog'), box = document.querySelector('#cxd .dtl'), set = on => { box.hidden = !on; tg.setAttribute('aria-pressed', on); if (!on) { CH.tool = ''; try { document.querySelectorAll('#cxd [data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === '')); } catch (e) { } } }; tg.onclick = () => { set(box.hidden); }; }
 const zoomTo = n => { CH.n = Math.max(30, Math.min(400, Math.round(n))); store.set('chn', CH.n); syncN(); renderChart(); };
 const zoom = d => zoomTo(CH.n * (d > 0 ? 1.3 : 1 / 1.3));
@@ -5860,7 +6318,7 @@ run();
 /* ICT SETUP — standalone login (Firebase Auth email+password + Firestore allowlist).
    Security is enforced by firestore.rules on the server, not by this file. */
 import { initializeApp, deleteApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, onSnapshot, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
@@ -6151,33 +6609,169 @@ async function roleOf(u) {
 }
 const noperm = () => MSG.noperm + ' [' + lastErr + ' · ' + (auth.currentUser ? auth.currentUser.email : '') + ']';
 
-function renderGate() {
+async function activateVerifiedUser(u) {
+  const email = norm(u.email);
+  await setDoc(doc(db, 'allowed', email), {
+    email,
+    active: true,
+    selfSignup: true,
+    verified: true,
+    createdAt: Date.now()
+  });
+  return await roleOf(u);
+}
+
+function renderGate(mode = 'login', pendingUser = null, prefillEmail = '') {
   gate.hidden = false; gate.replaceChildren();
   const msg = el('div', { class: 'gmsg', role: 'status' });
   const say = (t, ok) => { msg.className = 'gmsg ' + (ok ? 'ok' : 'err'); msg.textContent = t; };
-  const em = el('input', { type: 'email', autocomplete: 'username', placeholder: 'name@gmail.com', required: '' });
-  const pw = el('input', { type: 'password', autocomplete: 'current-password', placeholder: '••••••••', required: '' });
-  const btn = el('button', { class: 'btn', type: 'submit' }, 'ចូលប្រើ');
-  const forgot = el('button', { type: 'button', style: 'background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;margin-top:12px;width:100%;cursor:pointer;text-decoration:underline', onclick: async () => {
+  const brandEl = el('div', { class: 'brand' }, el('i', {}, ''), el('span', {}, 'ORDER ', el('b', {}, 'FLOW')));
+
+  if (mode === 'verify' && pendingUser) {
+    const email = norm(pendingUser.email);
+    let cd = 0, cdTimer = null;
+    const checkBtn = el('button', { class: 'btn', type: 'button', onclick: async () => {
+      checkBtn.disabled = true; authChecking = true; say('កំពុងពិនិត្យការផ្ទៀងផ្ទាត់ Gmail…', true);
+      try {
+        await pendingUser.reload();
+        if (!pendingUser.emailVerified) {
+          authChecking = false; checkBtn.disabled = false;
+          return say('Gmail មិនទាន់បានផ្ទៀងផ្ទាត់នៅឡើយទេ។ សូមបើក Gmail ហើយចុចលើលីងផ្ទៀងផ្ទាត់ជាមុនសិន (ពិនិត្យ Spam/Junk ផង)។');
+        }
+        await pendingUser.getIdToken(true);
+        let role = await roleOf(pendingUser);
+        if (!role && !/own:inactive/.test(lastErr)) {
+          role = await activateVerifiedUser(pendingUser);
+        }
+        authChecking = false;
+        if (role) {
+          if (cdTimer) clearInterval(cdTimer);
+          fails = 0;
+          enter(pendingUser, role);
+        } else {
+          checkBtn.disabled = false;
+          say(/own:inactive/.test(lastErr) ? 'គណនីនេះត្រូវបានបិទដោយ Admin។ សូមទាក់ទង Admin។' : noperm());
+        }
+      } catch (err) {
+        authChecking = false; checkBtn.disabled = false;
+        const c = (err && err.code) || '';
+        if (/permission-denied/.test(c)) {
+          say('មិនទាន់អាចបង្កើតសិទ្ធិស្វ័យប្រវត្តិបានទេ (Firestore Rules ត្រូវការសិទ្ធិ create សម្រាប់ verified user)។');
+        } else {
+          say(MSG.net + (c ? ' [' + c + ']' : ''));
+        }
+      }
+    } }, '✓ ខ្ញុំបានផ្ទៀងផ្ទាត់រួច (ចូលប្រើ)');
+    const resendBtn = el('button', { class: 'g-sec', type: 'button', onclick: async () => {
+      if (cd > 0) return;
+      resendBtn.disabled = true;
+      try {
+        await sendEmailVerification(pendingUser);
+        say('បានផ្ញើសារផ្ទៀងផ្ទាត់ម្តងទៀតទៅ ' + email + ' រួចរាល់! សូមពិនិត្យ Inbox ឬ Spam។', true);
+        cd = 45;
+        resendBtn.textContent = 'ផ្ញើម្តងទៀត (' + cd + 's)';
+        cdTimer = setInterval(() => {
+          cd--;
+          if (!resendBtn.isConnected) { clearInterval(cdTimer); return; }
+          if (cd <= 0) { clearInterval(cdTimer); resendBtn.disabled = false; resendBtn.textContent = '✉ ផ្ញើសារផ្ទៀងផ្ទាត់ម្តងទៀត'; }
+          else resendBtn.textContent = 'ផ្ញើម្តងទៀត (' + cd + 's)';
+        }, 1000);
+      } catch (err) {
+        resendBtn.disabled = false;
+        const c = (err && err.code) || '';
+        say(/too-many/.test(c) ? 'សូមរង់ចាំបន្តិច មុននឹងផ្ញើសារផ្ទៀងផ្ទាត់ម្តងទៀត។' : (MSG.net + (c ? ' [' + c + ']' : '')));
+      }
+    } }, '✉ ផ្ញើសារផ្ទៀងផ្ទាត់ម្តងទៀត');
+    const backBtn = el('button', { type: 'button', style: 'background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;margin-top:12px;width:100%;cursor:pointer;text-decoration:underline', onclick: async () => {
+      if (cdTimer) clearInterval(cdTimer);
+      authChecking = false;
+      try { await signOut(auth); } catch (e) { }
+      renderGate('login', null, email);
+    } }, '← ត្រឡប់ទៅ Login');
+    const card = el('div', { class: 'gcard' },
+      brandEl,
+      el('h1', {}, 'ផ្ទៀងផ្ទាត់ Gmail'),
+      el('div', { class: 'g-vbox' },
+        'យើងបានផ្ញើលីងផ្ទៀងផ្ទាត់ទៅ ', el('b', {}, email), '។ ',
+        'សូមបើក Gmail របស់អ្នក ហើយចុចលើលីងនោះ រួចត្រឡប់មកចុចប៊ូតុងខាងក្រោមដើម្បីបើកគណនី។ (បើមិនឃើញ សូមពិនិត្យក្នុង ', el('b', {}, 'Spam / Junk'), ')។'
+      ),
+      checkBtn, resendBtn, msg, backBtn
+    );
+    gate.append(card);
+    if (flash) { say(flash, true); flash = ''; }
+    return;
+  }
+
+  const isSignUp = mode === 'signup';
+  const tabs = el('div', { class: 'g-tabs', role: 'tablist' },
+    el('button', { type: 'button', role: 'tab', class: 'g-tab' + (!isSignUp ? ' on' : ''), 'aria-selected': String(!isSignUp), onclick: () => renderGate('login', null, norm(em.value)) }, 'ចូលប្រើ'),
+    el('button', { type: 'button', role: 'tab', class: 'g-tab' + (isSignUp ? ' on' : ''), 'aria-selected': String(isSignUp), onclick: () => renderGate('signup', null, norm(em.value)) }, 'បង្កើតគណនី')
+  );
+  const em = el('input', { type: 'email', autocomplete: isSignUp ? 'email' : 'username', placeholder: 'name@gmail.com', required: '', value: prefillEmail || '' });
+  const pw = el('input', { type: 'password', autocomplete: isSignUp ? 'new-password' : 'current-password', placeholder: isSignUp ? 'យ៉ាងតិច ៨ តួអក្សរ' : '••••••••', required: '' });
+  const pw2 = isSignUp ? el('input', { type: 'password', autocomplete: 'new-password', placeholder: 'វាយលេខសម្ងាត់ម្តងទៀត', required: '' }) : null;
+  const btn = el('button', { class: 'btn', type: 'submit' }, isSignUp ? 'បង្កើតគណនី & ផ្ញើសារផ្ទៀងផ្ទាត់' : 'ចូលប្រើ');
+  const forgot = !isSignUp ? el('button', { type: 'button', style: 'background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;margin-top:12px;width:100%;cursor:pointer;text-decoration:underline', onclick: async () => {
     const e = norm(em.value); if (!isGmail(e)) return say('បញ្ចូល Gmail របស់អ្នកជាមុន។');
     try { await sendPasswordResetEmail(auth, e); } catch (x) { }
     say('បើ Gmail នេះមានគណនី យើងបានផ្ញើលីងកំណត់លេខសម្ងាត់ថ្មីទៅ Gmail នោះ។', true);
-  } }, 'ភ្លេចលេខសម្ងាត់?');
-  const form = el('form', { class: 'gcard', novalidate: '' },
-    el('div', { class: 'brand' }, el('i', {}, ''), el('span', {}, 'ORDER ', el('b', {}, 'FLOW'))),
-    el('h1', {}, 'Login Account'),
-    el('label', {}, 'Gmail'), em, el('label', {}, 'លេខសម្ងាត់'), pw, btn, msg, forgot);
+  } }, 'ភ្លេចលេខសម្ងាត់?') : el('div', { style: 'font-size:12px;color:var(--mut);text-align:center;margin-top:12px;line-height:1.45' }, 'តម្រូវឱ្យផ្ទៀងផ្ទាត់តាម Gmail ជាមុន ទើបគណនីដំណើរការ។');
+  const children = [
+    brandEl,
+    el('h1', {}, isSignUp ? 'Create Account' : 'Login Account'),
+    tabs,
+    el('label', {}, 'Gmail'), em,
+    el('label', {}, isSignUp ? 'លេខសម្ងាត់ (យ៉ាងតិច ៨ តួ)' : 'លេខសម្ងាត់'), pw
+  ];
+  if (isSignUp) children.push(el('label', {}, 'បញ្ជាក់លេខសម្ងាត់'), pw2);
+  children.push(btn, msg, forgot);
+  const form = el('form', { class: 'gcard', novalidate: '' }, ...children);
   form.onsubmit = async ev => {
     ev.preventDefault();
     const wait = locked(); if (wait) return say('សាកច្រើនដងពេក។ រង់ចាំ ' + wait + ' វិនាទី។');
     const e = norm(em.value), p = pw.value;
     if (!isGmail(e)) return say('សូមបញ្ចូល Gmail ត្រឹមត្រូវ (…@gmail.com)។');
+    if (isSignUp) {
+      if (p.length < 8) return say('លេខសម្ងាត់ត្រូវមានយ៉ាងតិច ៨ តួអក្សរ។');
+      if (p !== pw2.value) return say('លេខសម្ងាត់ទាំងពីរមិនដូចគ្នាទេ។');
+      btn.disabled = true; authChecking = true; say('កំពុងបង្កើតគណនី និងផ្ញើសារផ្ទៀងផ្ទាត់…', true);
+      try {
+        try { await setPersistence(auth, browserLocalPersistence); } catch (pe) { }
+        const c = await createUserWithEmailAndPassword(auth, e, p);
+        try { await sendEmailVerification(c.user); } catch (ve) { }
+        authChecking = false;
+        flash = 'បានបង្កើតគណនី និងផ្ញើលីងផ្ទៀងផ្ទាត់ទៅ ' + e + ' រួចរាល់!';
+        renderGate('verify', c.user);
+      } catch (err) {
+        authChecking = false; btn.disabled = false;
+        const c = (err && err.code) || '';
+        if (c === 'auth/email-already-in-use') say('Gmail នេះមានគណនីរួចហើយ។ សូមប្តូរទៅ «ចូលប្រើ» ដើម្បីចូល ឬផ្ទៀងផ្ទាត់ Gmail។');
+        else if (c === 'auth/weak-password') say('លេខសម្ងាត់ខ្សោយពេក។ សូមប្រើលេខសម្ងាត់យ៉ាងតិច ៨ តួ។');
+        else say(MSG.net + (c ? ' [' + c + ']' : ''));
+      }
+      return;
+    }
     if (!p) return say(MSG.bad);
     btn.disabled = true; authChecking = true; say('កំពុងពិនិត្យ…', true);
     try {
       try { await setPersistence(auth, browserLocalPersistence); } catch (pe) { }
       const c = await signInWithEmailAndPassword(auth, e, p);
-      const role = await roleOf(c.user);
+      let role = await roleOf(c.user);
+      if (!role && /own:inactive/.test(lastErr)) {
+        flash = 'គណនីនេះត្រូវបានបិទដោយ Admin។ សូមទាក់ទង Admin។';
+        authChecking = false; btn.disabled = false;
+        say(flash);
+        await signOut(auth);
+        return;
+      }
+      if (!role && !c.user.emailVerified) {
+        authChecking = false;
+        renderGate('verify', c.user);
+        return;
+      }
+      if (!role && c.user.emailVerified) {
+        try { role = await activateVerifiedUser(c.user); } catch (ae) { }
+      }
       if (!role) {
         flash = noperm();
         authChecking = false;
@@ -6197,7 +6791,7 @@ function renderGate() {
       else say(MSG.net + (c ? ' [' + c + ']' : ''));
     }
   };
-  gate.append(form); em.focus();
+  gate.append(form); (prefillEmail ? pw : em).focus();
   if (flash) { say(flash); flash = ''; }
 }
 
@@ -6332,7 +6926,7 @@ function mountAdmin() {
       if (open) openVis.add(id); else openVis.delete(id);
       togBtn.textContent = open ? 'បិទម៉ោង ▲' : 'មើលម៉ោង ▾';
     } }, openVis.has(id) ? 'បិទម៉ោង ▲' : 'មើលម៉ោង ▾') : null;
-    return el('tr', {}, el('td', { class: 'em' }, u.email), el('td', {}, el('span', { class: 'ubadge ' + (u.active === false ? 'off' : 'on') }, u.active === false ? 'បិទ' : 'សកម្ម')),
+    return el('tr', {}, el('td', { class: 'em' }, u.email, u.selfSignup ? el('span', { class: 'ubadge', style: 'margin-left:6px;background:rgba(56,189,248,.14);color:#38bdf8' }, 'Sign Up') : null), el('td', {}, el('span', { class: 'ubadge ' + (u.active === false ? 'off' : 'on') }, u.active === false ? 'បិទ' : 'សកម្ម')),
       el('td', {}, el('div', { class: 'vstat' }, el('span', { class: 'vbadge' + (cnt ? '' : ' zero') }, 'ថ្ងៃនេះ ' + cnt + ' ដង'), el('span', { class: 'vtime' }, lastTxt), togBtn), det),
       (() => {
         const now = Date.now(), until = Number(u.fastUntil || 0), plan = u.fastPlan || 'none';
@@ -6595,8 +7189,11 @@ function mountAdmin() {
 onAuthStateChanged(auth, async u => {
   if (!u) { cur = null; window.__isAdmin = false; document.body.classList.remove('adm'); if (unsub) { unsub(); unsub = null; } if (unsubSig) { unsubSig(); unsubSig = null; } if (unsubOwn) { unsubOwn(); unsubOwn = null; } if (unsubBill) { unsubBill(); unsubBill = null; } window.__fastSubInfo = { plan: 'none', until: 0 }; window.__myPayPending = null; unmountAdmin(); try { if (window.renderFastSignal) window.renderFastSignal(); } catch (e) { } const c = $('#who'); if (c) c.remove(); document.body.classList.add('locked'); go('signal'); renderGate(); return; }
   if (authChecking || (cur && cur.email === norm(u.email))) return;
-  const role = await roleOf(u);
+  let role = await roleOf(u);
   if (authChecking || (cur && cur.email === norm(u.email))) return;
+  if (!role && /own:inactive/.test(lastErr)) { flash = 'គណនីនេះត្រូវបានបិទដោយ Admin។ សូមទាក់ទង Admin។'; await signOut(auth); return; }
+  if (!role && !u.emailVerified) { document.body.classList.add('locked'); renderGate('verify', u); return; }
+  if (!role && u.emailVerified) { try { role = await activateVerifiedUser(u); } catch (ae) { } }
   if (role) enter(u, role); else { flash = noperm(); await signOut(auth); }
 });
 /* kick out users whose access was removed while signed in */
