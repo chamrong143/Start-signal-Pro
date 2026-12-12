@@ -877,6 +877,38 @@ background:linear-gradient(135deg,#38bdf8,#0284c7);color:#04101c;box-shadow:0 8p
 #gate{background:radial-gradient(900px 560px at 50% -10%,color-mix(in srgb,var(--lg1) 30%,transparent),transparent 62%),radial-gradient(700px 520px at 100% 100%,color-mix(in srgb,var(--lg2) 22%,transparent),transparent 60%),radial-gradient(600px 460px at 0% 85%,color-mix(in srgb,var(--c-violet) 16%,transparent),transparent 62%),var(--bg)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
+<style id="pro-std-css">
+/* Pro Institutional Terminal Polish */
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.top{background:color-mix(in srgb,var(--surface) 84%,transparent)!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;box-shadow:0 8px 32px -18px rgba(0,0,0,.65)}
+.top-in{gap:8px 12px!important;padding-block:9px!important}
+.pill{font-weight:600;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease}
+.pill.live i{animation:livePulse 2.1s ease-in-out infinite;box-shadow:0 0 8px currentColor}
+.px{background:linear-gradient(180deg,color-mix(in srgb,var(--surface2) 92%,transparent),color-mix(in srgb,var(--surface) 95%,transparent))!important;border:1px solid color-mix(in srgb,var(--line) 95%,rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);padding:5px 12px!important;border-radius:12px!important}
+.px .val{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cxfast,.cxentry,.sgc,.ofc,.cxhero,.card{border-radius:16px!important;border:1px solid color-mix(in srgb,var(--line) 88%,rgba(255,255,255,.06))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 34px -22px rgba(0,0,0,.75)!important}
+.fast-btn,.fast-m,.cxb,.chip,nav.tabs button{transition:transform .14s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease}
+.fast-btn:active,.fast-m:active,.cxb:active,.chip:active{transform:scale(.97)}
+.fast-btn:not(.stp):not(.cp):not(.sec){background:linear-gradient(135deg,#38bdf8,#0284c7)!important;color:#03121e!important;font-weight:700;border:0!important;box-shadow:0 8px 20px -8px rgba(56,189,248,.65)}
+.fast-btn:not(.stp):not(.cp):not(.sec):hover{box-shadow:0 10px 24px -6px rgba(56,189,248,.8)}
+.cxh{background:linear-gradient(180deg,rgba(7,11,20,.88) 0%,rgba(7,11,20,.58) 75%,transparent 100%)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 12px 10px!important;border-radius:14px 14px 0 0}
+[data-theme="light"] .cxh{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.6) 75%,transparent 100%)!important}
+.cxh .p,.cxh .r2 b,.ci b,.fast-v,.vbadge{font-variant-numeric:tabular-nums}
+.cxi{gap:7px!important;margin-top:8px!important}
+.cxi .ci{background:color-mix(in srgb,var(--surface) 88%,transparent)!important;border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;border-radius:11px!important;padding:6px 10px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.gcard{border-radius:20px!important;border:1px solid color-mix(in srgb,var(--line) 85%,rgba(255,255,255,.1))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 28px 70px -24px rgba(0,0,0,.85)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.gcard input:focus{border-color:var(--zone)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--zone) 22%,transparent)!important;outline:none}
+.gcard .btn{border-radius:12px!important;font-weight:700;letter-spacing:.01em;transition:transform .14s ease,box-shadow .18s ease}
+.gcard .btn:active:not(:disabled){transform:scale(.985)}
+.vtable{border-collapse:separate;border-spacing:0}
+.vtable th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);border-bottom:1px solid var(--line)}
+.vtable tbody tr{transition:background .15s ease}
+.vtable tbody tr:hover{background:color-mix(in srgb,var(--surface2) 70%,transparent)}
+@media(max-width:640px){
+  .cxfast,.cxentry,.sgc,.ofc,.cxhero,.card{border-radius:14px!important}
+  .top-in{padding-block:8px!important}
+}
+</style>
 </head><body>
 <div id="gate" hidden></div>
 <header class="top"><div class="top-in">
@@ -6094,11 +6126,26 @@ window.__saveTDKey = async k => { await setDoc(doc(db, 'config', 'td'), { key: k
 window.getTDKey = async () => { try { const lk = localStorage.getItem('ictsetup.tdkey'); if (lk) return JSON.parse(lk); } catch (e) { } if (tdKey) return tdKey; try { const d = await getDoc(doc(db, 'config', 'td')); if (d.exists() && d.data().key) tdKey = d.data().key; } catch (e) { } return tdKey; };
 
 /* decide the role of a signed-in Firebase user; null = not allowed */
-let lastErr = '';
+let lastErr = '', authChecking = false;
 async function roleOf(u) {
+  if (!u || !u.email) return null;
   const email = norm(u.email); const d = { list: '', own: '' };
   try { await getDocs(collection(db, 'allowed')); return 'admin'; } catch (e) { d.list = (e && e.code) || 'error'; }   // rules allow listing for the admin only
-  try { const x = await getDoc(doc(db, 'allowed', email)); if (x.exists() && x.data().active !== false) return 'user'; d.own = x.exists() ? 'inactive' : 'missing'; } catch (e) { d.own = (e && e.code) || 'error'; }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const x = await getDoc(doc(db, 'allowed', email));
+      if (x.exists() && x.data().active !== false) return 'user';
+      d.own = x.exists() ? 'inactive' : 'missing';
+      break;
+    } catch (e) {
+      d.own = (e && e.code) || 'error';
+      if (attempt === 0 && /unavailable|network|timeout/i.test(String(d.own))) {
+        await new Promise(r => setTimeout(r, 600));
+        continue;
+      }
+      break;
+    }
+  }
   lastErr = 'list:' + d.list + ' own:' + d.own;
   return null;
 }
@@ -6126,17 +6173,28 @@ function renderGate() {
     const e = norm(em.value), p = pw.value;
     if (!isGmail(e)) return say('សូមបញ្ចូល Gmail ត្រឹមត្រូវ (…@gmail.com)។');
     if (!p) return say(MSG.bad);
-    btn.disabled = true; say('កំពុងពិនិត្យ…', true);
+    btn.disabled = true; authChecking = true; say('កំពុងពិនិត្យ…', true);
     try {
-      await setPersistence(auth, browserLocalPersistence);
+      try { await setPersistence(auth, browserLocalPersistence); } catch (pe) { }
       const c = await signInWithEmailAndPassword(auth, e, p);
       const role = await roleOf(c.user);
-      if (!role) { flash = noperm(); await signOut(auth); return; }
-      fails = 0; enter(c.user, role);
+      if (!role) {
+        flash = noperm();
+        authChecking = false;
+        btn.disabled = false;
+        say(flash);
+        await signOut(auth);
+        return;
+      }
+      fails = 0;
+      authChecking = false;
+      enter(c.user, role);
     } catch (err) {
+      authChecking = false;
       btn.disabled = false;
       const c = err && err.code || '';
-      if (/invalid|wrong|user-not-found|credential|too-many/.test(c)) { fail(); say(MSG.bad); } else say(MSG.net);
+      if (/invalid|wrong|user-not-found|credential|too-many/.test(c)) { fail(); say(MSG.bad); }
+      else say(MSG.net + (c ? ' [' + c + ']' : ''));
     }
   };
   gate.append(form); em.focus();
@@ -6144,9 +6202,14 @@ function renderGate() {
 }
 
 function enter(u, role) {
-  cur = { email: norm(u.email), role }; window.__curEmail = cur.email; window.__isAdmin = role === 'admin'; document.body.classList.toggle('adm', role === 'admin');
+  const em = norm(u.email);
+  if (cur && cur.email === em && cur.role === role && gate.hidden) return;
+  cur = { email: em, role }; window.__curEmail = cur.email; window.__isAdmin = role === 'admin'; document.body.classList.toggle('adm', role === 'admin');
   gate.hidden = true; document.body.classList.remove('locked');
-  mountChip(); logVisit(cur.email); subSigCfg(); subBilling(); subOwnAllowed(cur.email); if (role === 'admin') mountAdmin(); else unmountAdmin();
+  try { mountChip(); } catch (e) { }
+  try { logVisit(cur.email); } catch (e) { }
+  try { subSigCfg(); subBilling(); subOwnAllowed(cur.email); } catch (e) { }
+  try { if (role === 'admin') mountAdmin(); else unmountAdmin(); } catch (e) { }
   try { if (window.FAST) { if (window.FAST.reloadSym) window.FAST.reloadSym(); if (window.FAST.syncSub) window.FAST.syncSub(); } if (window.renderFastSignal) window.renderFastSignal(); } catch (e) { }
   if (!started) { started = true; window.startApp(); } else if (window.refreshView) window.refreshView();
   window.dispatchEvent(new Event('resize'));
@@ -6531,8 +6594,9 @@ function mountAdmin() {
 /* boot + react to sign-in/out */
 onAuthStateChanged(auth, async u => {
   if (!u) { cur = null; window.__isAdmin = false; document.body.classList.remove('adm'); if (unsub) { unsub(); unsub = null; } if (unsubSig) { unsubSig(); unsubSig = null; } if (unsubOwn) { unsubOwn(); unsubOwn = null; } if (unsubBill) { unsubBill(); unsubBill = null; } window.__fastSubInfo = { plan: 'none', until: 0 }; window.__myPayPending = null; unmountAdmin(); try { if (window.renderFastSignal) window.renderFastSignal(); } catch (e) { } const c = $('#who'); if (c) c.remove(); document.body.classList.add('locked'); go('signal'); renderGate(); return; }
-  if (cur && cur.email === norm(u.email)) return;
+  if (authChecking || (cur && cur.email === norm(u.email))) return;
   const role = await roleOf(u);
+  if (authChecking || (cur && cur.email === norm(u.email))) return;
   if (role) enter(u, role); else { flash = noperm(); await signOut(auth); }
 });
 /* kick out users whose access was removed while signed in */
