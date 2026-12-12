@@ -4958,32 +4958,51 @@ function pushSync(isRemove) {
     return window.__fastDB.save(SYM.id, payload);
   }
 }
+function applyRemoteFast(data) {
+  if (!data) {
+    if (!window.__isAdmin || cur) {
+      cur = null; store.set(curKey(), null);
+      try { renderFastSignal(); renderChart(); renderEntryRadar(); } catch (e) { }
+    }
+    return;
+  }
+  const rCur = data.cur || null, rHist = Array.isArray(data.hist) ? data.hist : [];
+  const rUpd = Number(data.updatedAt || 0);
+  if (!window.__isAdmin) {
+    cur = rCur; store.set(curKey(), cur);
+    hist = rHist; store.set(histKey(), hist);
+    if (rUpd > lastSyncAt) lastSyncAt = rUpd;
+    try { renderFastSignal(); renderChart(); renderEntryRadar(); } catch (e) { }
+    return;
+  }
+  const isRemoteNewer = rUpd > lastSyncAt;
+  if (isRemoteNewer || (!cur && rCur && !lastSyncAt)) {
+    cur = rCur;
+    store.set(curKey(), cur);
+    if (rUpd > lastSyncAt) lastSyncAt = rUpd;
+  }
+  if (isRemoteNewer || rHist.length > hist.length) {
+    hist = rHist; store.set(histKey(), hist);
+  }
+  try { renderFastSignal(); renderChart(); renderEntryRadar(); } catch (e) { }
+}
 function syncSub() {
   reloadSym();
   if (!window.__fastDB || typeof SYM === 'undefined') return;
-  window.__fastDB.sub(SYM.id, data => {
-    if (!data) {
-      if (!window.__isAdmin || cur) {
-        cur = null; store.set(curKey(), null);
-        try { renderFastSignal(); renderChart(); renderEntryRadar(); } catch (e) { }
-      }
-      return;
-    }
-    const rCur = data.cur || null, rHist = Array.isArray(data.hist) ? data.hist : [];
-    const rUpd = Number(data.updatedAt || 0);
-    const isRemoteNewer = rUpd > lastSyncAt;
-    if (isRemoteNewer || (!cur && rCur && !lastSyncAt)) {
-      cur = rCur;
-      store.set(curKey(), cur);
-      if (rUpd > lastSyncAt) lastSyncAt = rUpd;
-    }
-    if (isRemoteNewer || rHist.length > hist.length) {
-      hist = rHist; store.set(histKey(), hist);
-    }
-    try { renderFastSignal(); renderChart(); renderEntryRadar(); } catch (e) { }
+  const symNow = SYM.id;
+  window.__fastDB.sub(symNow, applyRemoteFast);
+  if (typeof window.__fastDB.get === 'function') {
+    window.__fastDB.get(symNow).then(d => { if (typeof SYM !== 'undefined' && SYM.id === symNow) applyRemoteFast(d); }).catch(() => { });
+  }
+}
+if (!window.__fastVisBound) {
+  window.__fastVisBound = true;
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && window.FAST && window.FAST.syncSub) window.FAST.syncSub();
   });
 }
 function start() {
+if (!window.__isAdmin) { toast('⏳ មានតែ Admin ទេដែលអាចបង្កើត Setup បាន'); return; }
 const now = Date.now();
 if (now < busyUntil) return;
 if (cur && cur.active) {
@@ -5022,11 +5041,12 @@ if (sig.neutral) toast('⏳ រង់ចាំ៖ ' + (sig.waitReason || ('ព�
 else toast((sig.dir === 1 ? '▲ BUY' : '▼ SELL') + (sig.isLimit ? ' Limit' : ' Market') + ' @ ' + pf(sig.entry) + ' (' + sig.conf + '%)');
 }
 function stop() {
+if (!window.__isAdmin) { toast('⛔ មានតែ Admin ទេដែលមានសិទ្ធិលុប Setup'); return; }
 cur = null; store.set(curKey(), null);
 lastSyncAt = Date.now();
 pushSync(true);
 renderFastSignal(); renderChart(); renderEntryRadar();
-toast(window.__isAdmin ? '🗑 បានលុប Setup និង Sync ទៅគ្រប់ឧបករណ៍ ✓' : '🗑 បានលុប Setup រួចរាល់ — អាចចុច Start Signal ថ្មីបាន ✓');
+toast('🗑 បានលុប Setup និង Sync ទៅគ្រប់ឧបករណ៍ ✓');
 }
 function fastAlert(title, body) {
   try { if (window.__isAdmin && window.__sendVipSignalTG && cur) window.__sendVipSignalTG('UPDATE', cur, title + (body ? ' · ' + body : '')); } catch (e) { }
@@ -5230,7 +5250,7 @@ el.className = 'cxfast';
 el.innerHTML = `${(() => {
   const bt = FAST.backtest();
   const btPill = bt ? `<div class="fast-pills" style="margin-bottom:6px"><span class="fast-p" style="border-color:rgba(46,230,176,.35);color:var(--up)">📊 Backtest (${bt.n} ជើង): Win ${bt.wr}% · PF ${bt.pf} · ${bt.totR >= 0 ? '+' : ''}${bt.totR.toFixed(1)}R · DD ${bt.maxDD.toFixed(1)}R</span><span class="fast-p">W:${bt.wins} · BE:${bt.bes} · L:${bt.losses} · Avg ${(bt.totR / bt.n).toFixed(2)}R</span></div>` : '';
-  return `<div class="fast-h"><div class="fast-t"><b>⚡ Instant Signal V11</b><span class="fast-sub">${esc(mdNow.sub)}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ Start Signal</button></div></div>${modesHTML}${btPill}${riskBar}${histHTML}`;
+  return `<div class="fast-h"><div class="fast-t"><b>⚡ Instant Signal V11</b><span class="fast-sub">${esc(mdNow.sub)}${btTxt}</span></div><div class="fast-acts">${window.__isAdmin ? '<button type="button" class="fast-btn" id="fast-start">▶ Start Signal</button>' : '<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">⏳ រង់ចាំ Admin បង្កើត Setup</span>'}</div></div>${window.__isAdmin ? modesHTML : ''}${btPill}${riskBar}${histHTML}`;
 })()}`;
 const b = $('#fast-start'); if (b) b.onclick = () => FAST.start(); const bv = $('#fast-vip-send');
 if (bv && window.__sendVipSignalTG) bv.onclick = () => {
@@ -5244,8 +5264,8 @@ return;
 if (s.state === 'WAIT' || s.neutral) {
 el.className = 'cxfast';
 const trigTxt = (s.hi15 && s.lo15) ? `រង់ចាំ Breakout លើ <b>${pf(s.hi15)}</b> (BUY) ឬក្រោម <b>${pf(s.lo15)}</b> (SELL)` : 'រង់ចាំកម្លាំង ADX និង Delta ស្របទិសគ្នា';
-el.innerHTML = `<div class="fast-h"><div class="fast-t"><b>⏳ Instant Signal (${esc(s.tf)}) · រង់ចាំ Setup ច្បាស់</b><span class="fast-sub">${esc(s.waitReason || ('ពិន្ទុ ' + s.score + '/100 មិនទាន់គ្រប់លក្ខខណ្ឌ'))}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ ស្កេនម្តងទៀត</button><button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button></div></div>
-${!s.active ? modesHTML : ''}${riskBar}<div class="fast-pills" style="margin-bottom:4px">
+el.innerHTML = `<div class="fast-h"><div class="fast-t"><b>⏳ Instant Signal (${esc(s.tf)}) · រង់ចាំ Setup ច្បាស់</b><span class="fast-sub">${esc(s.waitReason || ('ពិន្ទុ ' + s.score + '/100 មិនទាន់គ្រប់លក្ខខណ្ឌ'))}${btTxt}</span></div><div class="fast-acts">${window.__isAdmin ? '<button type="button" class="fast-btn" id="fast-start">▶ ស្កេនម្តងទៀត</button><button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>' : '<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">👁 Setup ពី Admin</span>'}</div></div>
+${(window.__isAdmin && !s.active) ? modesHTML : ''}${riskBar}<div class="fast-pills" style="margin-bottom:4px">
   <span class="fast-p" style="border-color:var(--acc);color:var(--acc)">📡 ${esc(s.regime || 'TREND')}${s.sessLbl ? ' · ' + esc(s.sessLbl) : ''} · KER ${(s.ker || 0).toFixed(2)} · CHOP ${Math.round(s.chop || 50)}${s.sqBars >= 3 ? (' · 🔥 Squeeze ' + s.sqBars + 'b') : ''}</span>
   ${s.vp ? `<span class="fast-p">VP: VAL ${pf(s.vp.val)} · POC ${pf(s.vp.poc)} · VAH ${pf(s.vp.vah)}</span>` : ''}
   ${s.orb ? `<span class="fast-p">ORB: ${pf(s.orb.l)}–${pf(s.orb.h)}</span>` : ''}${s.avwap ? `<span class="fast-p">AVWAP: ${pf(s.dir === 1 ? s.avwap.lo : s.avwap.hi)}</span>` : ''}
@@ -5267,7 +5287,7 @@ const s4 = ['TP2', 'BE'].includes(s.state) ? 'ok' : ['SL', 'EXPIRED', 'MISSED'].
 const stepsHTML = `<div class="fast-steps"><div class="fast-st ${s1}">${s.state === 'PENDING' ? '1. រង់ចាំចូល' : '1. ចូលហើយ ✓'}</div><div class="fast-st ${s2}">${s2 === 'on' ? '2. កំពុងរត់' : s2 === 'ok' ? '2. រត់រួច ✓' : '2. Active'}</div><div class="fast-st ${s3}">${s3 === 'on' ? '3. TP1 (BE)' : s3 === 'ok' ? '3. TP1 ✓' : '3. TP1'}</div><div class="fast-st ${s4}">${s.state === 'TP2' ? '4. TP2 🏆' : s.state === 'BE' ? '4. BE ↩️' : s.state === 'SL' ? '4. SL 🛑' : s.active ? '4. រង់ចាំបិទ' : '4. បិទហើយ'}</div></div>`;
 const strTxt = s.chopWarn ? s.chopWarn : (s.strength === 'STRONG' ? '🔥 កម្លាំងខ្លាំង' : s.strength === 'STANDARD' ? '✓ កម្លាំងស្តង់ដារ' : '⚠ កម្លាំងមធ្យម (ប្រើ Lot តូច)');
 el.className = 'cxfast ' + (buy ? 'buy' : 'sell');
-el.innerHTML = `<div class="fast-h"><div class="fast-t"><b>⚡ Instant Signal (${esc(s.tf)}) · ${esc(s.modeLbl || mdNow.lbl)}${esc(_cdTxt)}</b><span class="fast-sub">${strTxt} · ${stTxt}${btTxt}</span></div><div class="fast-acts">${s.active ? (`<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">🔒 កំពុងតាមដាន</span>` + `<button type="button" class="fast-btn stp" id="fast-stop">■ លុប &amp; ទាញថ្មី</button>`) : `<button type="button" class="fast-btn" id="fast-start">▶ Start Signal ថ្មី</button><button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>`}<button type="button" class="fast-btn cp" id="fast-cp">📋 Copy</button>${(window.__isAdmin && window.__billCfg && window.__billCfg.vipChatId) ? '<button type="button" class="fast-btn sec" id="fast-vip-send" title="ផ្ញើចូល Telegram VIP Group">📨 VIP</button>' : ''}</div></div>
+el.innerHTML = `<div class="fast-h"><div class="fast-t"><b>⚡ Instant Signal (${esc(s.tf)}) · ${esc(s.modeLbl || mdNow.lbl)}${esc(_cdTxt)}</b><span class="fast-sub">${strTxt} · ${stTxt}${btTxt}</span></div><div class="fast-acts">${s.active ? (`<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">🔒 កំពុងតាមដាន</span>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">■ លុប &amp; ទាញថ្មី</button>` : '')) : (window.__isAdmin ? `<button type="button" class="fast-btn" id="fast-start">▶ Start Signal ថ្មី</button><button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>` : `<span class="fast-p" style="border-color:var(--mut);color:var(--mut)">✓ Setup ពី Admin</span>`)}<button type="button" class="fast-btn cp" id="fast-cp">📋 Copy</button>${(window.__isAdmin && window.__billCfg && window.__billCfg.vipChatId) ? '<button type="button" class="fast-btn sec" id="fast-vip-send" title="ផ្ញើចូល Telegram VIP Group">📨 VIP</button>' : ''}</div></div>
 ${(() => {
     const c = S.candles; if (!c || c.length < 40) return '';
     const mtfD = (min) => {
@@ -5840,6 +5860,12 @@ window.__fastDB = {
         err => { console.warn('fastDB sub error:', err); }
       );
     } catch (e) { console.warn('fastDB sub init error:', e); }
+  },
+  get: async symId => {
+    try {
+      const d = await getDoc(doc(db, 'config', 'fast_live_' + symId));
+      return d.exists() ? d.data() : null;
+    } catch (e) { return null; }
   },
   save: (symId, data) => {
     try {
