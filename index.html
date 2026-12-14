@@ -1710,6 +1710,15 @@ body[data-pg="chart"] .cxbar .seg .chip[aria-pressed="true"],#v-chart .cxbar .se
   border:1px solid rgba(52,211,153,.6)!important;font-weight:800!important;
 }
 
+
+.gcard .pw{position:relative;display:block}
+.gcard .pw .pw-eye{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:transparent;border:0;color:#94a3b8;cursor:pointer;
+  padding:6px;font-size:15px;line-height:1;display:grid;place-items:center;border-radius:8px;
+}
+.gcard .pw .pw-eye:hover{color:#e2e8f0;background:rgba(255,255,255,.06)}
+
 </style>
 </head><body>
 <div id="gate" hidden></div>
@@ -9664,7 +9673,7 @@ async function activateVerifiedUser(u) {
     selfSignup: true,
     verified: true,
     createdAt: Date.now()
-  });
+  }, { merge: true });
   return await roleOf(u);
 }
 
@@ -9754,9 +9763,19 @@ function renderGate(mode = 'login', pendingUser = null, prefillEmail = '') {
     el('button', { type: 'button', role: 'tab', class: 'g-tab' + (!isSignUp ? ' on' : ''), 'aria-selected': String(!isSignUp), onclick: () => renderGate('login', null, norm(em.value)) }, 'ចូលប្រើ'),
     el('button', { type: 'button', role: 'tab', class: 'g-tab' + (isSignUp ? ' on' : ''), 'aria-selected': String(isSignUp), onclick: () => renderGate('signup', null, norm(em.value)) }, 'បង្កើតគណនី')
   );
+  const mkPw = (inp) => {
+    const eye = el('button', { type: 'button', class: 'pw-eye', 'aria-label': 'បង្ហាញ/លាក់លេខសម្ងាត់', onclick: () => {
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      eye.textContent = show ? '🙈' : '👁';
+    } }, '👁');
+    return el('div', { class: 'pw' }, inp, eye);
+  };
   const em = el('input', { type: 'email', autocomplete: isSignUp ? 'email' : 'username', placeholder: 'name@gmail.com', required: '', value: prefillEmail || '' });
   const pw = el('input', { type: 'password', autocomplete: isSignUp ? 'new-password' : 'current-password', placeholder: isSignUp ? 'យ៉ាងតិច ៨ តួអក្សរ' : '••••••••', required: '' });
+  const pwWrap = mkPw(pw);
   const pw2 = isSignUp ? el('input', { type: 'password', autocomplete: 'new-password', placeholder: 'វាយលេខសម្ងាត់ម្តងទៀត', required: '' }) : null;
+  const pw2Wrap = pw2 ? mkPw(pw2) : null;
   const btn = el('button', { class: 'btn', type: 'submit' }, isSignUp ? 'បង្កើតគណនី & ផ្ញើសារផ្ទៀងផ្ទាត់' : 'ចូលប្រើ');
   const forgot = !isSignUp ? el('button', { type: 'button', style: 'background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;margin-top:12px;width:100%;cursor:pointer;text-decoration:underline', onclick: async () => {
     const e = norm(em.value); if (!isGmail(e)) return say('បញ្ចូល Gmail របស់អ្នកជាមុន។');
@@ -9768,9 +9787,9 @@ function renderGate(mode = 'login', pendingUser = null, prefillEmail = '') {
     el('h1', {}, isSignUp ? 'Create Account' : 'Login Account'),
     tabs,
     el('label', {}, 'Gmail'), em,
-    el('label', {}, isSignUp ? 'លេខសម្ងាត់ (យ៉ាងតិច ៨ តួ)' : 'លេខសម្ងាត់'), pw
+    el('label', {}, isSignUp ? 'លេខសម្ងាត់ (យ៉ាងតិច ៨ តួ)' : 'លេខសម្ងាត់'), pwWrap
   ];
-  if (isSignUp) children.push(el('label', {}, 'បញ្ជាក់លេខសម្ងាត់'), pw2);
+  if (isSignUp) children.push(el('label', {}, 'បញ្ជាក់លេខសម្ងាត់'), pw2Wrap);
   children.push(btn, msg, forgot);
   const form = el('form', { class: 'gcard', novalidate: '' }, ...children);
   form.onsubmit = async ev => {
@@ -9834,7 +9853,8 @@ function renderGate(mode = 'login', pendingUser = null, prefillEmail = '') {
       authChecking = false;
       btn.disabled = false;
       const c = err && err.code || '';
-      if (/invalid|wrong|user-not-found|credential|too-many/.test(c)) { fail(); say(MSG.bad); }
+      if (/too-many/.test(c)) { fail(); say('សាកល្បងខុសច្រើនដងពេក — សូមរង់ចាំបន្តិច ឬចុច «ភ្លេចលេខសម្ងាត់?»'); }
+      else if (/invalid|wrong|user-not-found|credential/.test(c)) { fail(); say(MSG.bad); }
       else say(MSG.net + (c ? ' [' + c + ']' : ''));
     }
   };
@@ -10262,7 +10282,7 @@ function mountAdmin() {
 
 /* boot + react to sign-in/out */
 onAuthStateChanged(auth, async u => {
-  if (!u) { cur = null; window.__isAdmin = false; document.body.classList.remove('adm'); if (unsub) { unsub(); unsub = null; } if (unsubSig) { unsubSig(); unsubSig = null; } if (unsubOwn) { unsubOwn(); unsubOwn = null; } if (unsubBill) { unsubBill(); unsubBill = null; } window.__fastSubInfo = { plan: 'none', until: 0 }; window.__myPayPending = null; unmountAdmin(); try { if (window.renderFastSignal) window.renderFastSignal(); } catch (e) { } const c = $('#who'); if (c) c.remove(); document.body.classList.add('locked'); go('signal'); renderGate(); return; }
+  if (!u) { cur = null; window.__isAdmin = false; document.body.classList.remove('adm'); if (unsub) { unsub(); unsub = null; } if (unsubSig) { unsubSig(); unsubSig = null; } if (unsubOwn) { unsubOwn(); unsubOwn = null; } if (unsubBill) { unsubBill(); unsubBill = null; } window.__fastSubInfo = { plan: 'none', until: 0 }; window.__myPayPending = null; unmountAdmin(); try { if (window.renderFastSignal) window.renderFastSignal(); } catch (e) { } const c = $('#who'); if (c) c.remove(); document.body.classList.add('locked'); go('signal'); if (gate.hidden || !gate.querySelector('form.gcard') || flash) renderGate(); return; }
   if (authChecking || (cur && cur.email === norm(u.email))) return;
   let role = await roleOf(u);
   if (authChecking || (cur && cur.email === norm(u.email))) return;
@@ -10283,21 +10303,24 @@ const recheck = async () => {
 };
 setInterval(() => { if (!document.hidden) recheck(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) recheck(); });
-setTimeout(() => { if (!cur && !authChecking && gate && gate.hidden) renderGate(); }, 400);
 
 </script><script>
-setTimeout(function () {
-  if (window.__fbModuleOk) return;
-  document.body.classList.remove('locked');
+(function(){
+  if (!window.__curEmail) document.body.classList.add('locked');
   var g = document.getElementById('gate');
-  if (g) g.hidden = true;
-  if (!window.__fastPaidOk) {
-    window.__fastSubInfo = { plan: 'none', until: 0 };
-    window.__fastPaidOk = function () { return !!window.__isAdmin || (!!window.__fastSubInfo && window.__fastSubInfo.plan !== 'none' && window.__fastSubInfo.until > Date.now()); };
+  if (g && !window.__curEmail && !g.children.length) {
+    g.hidden = false;
+    g.innerHTML = '<div class="gcard" style="text-align:center;padding:34px 24px"><div class="brand"><i></i><span>ORDER <b>FLOW</b></span></div><p style="color:var(--mut);font-size:13.5px;margin:14px 0 0">⏳ កំពុងពិនិត្យគណនី និងភ្ជាប់ប្រព័ន្ធ…</p></div>';
   }
-  try { if (typeof window.startApp === 'function') window.startApp(); } catch (e) { }
-  try { if (typeof window.refreshAllSignals === 'function') window.refreshAllSignals(); else if (typeof window.renderFastSignal === 'function') window.renderFastSignal(); } catch (e) { }
-}, 1200);
+  setTimeout(function () {
+    if (window.__fbModuleOk) return;
+    var g2 = document.getElementById('gate');
+    if (g2) {
+      g2.hidden = false;
+      g2.innerHTML = '<div class="gcard" style="text-align:center;padding:30px 22px"><div class="brand"><i></i><span>ORDER <b>FLOW</b></span></div><h1 style="margin-top:8px">មិនអាចភ្ជាប់ប្រព័ន្ធ Login</h1><p style="color:var(--mut);font-size:13px;line-height:1.5;margin:8px 0 16px">អ៊ីនធឺណិតយឺត ឬការភ្ជាប់ Firebase ត្រូវបានរារាំង។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកល្បងម្តងទៀត។</p><button type="button" class="btn" onclick="location.reload()">🔄 សាកល្បងម្តងទៀត</button></div>';
+    }
+  }, 8000);
+})();
 </script><script>if ('serviceWorker' in navigator && /^https:/.test(location.protocol)) { fetch('./sw.js', { method: 'HEAD' }).then(function (r) { if (r.ok) navigator.serviceWorker.register('./sw.js').catch(function () {}); }).catch(function () {}); }</script>
 <script>
 (function(){
