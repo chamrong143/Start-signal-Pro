@@ -10092,7 +10092,8 @@ async function activateVerifiedUser(u) {
     payload.fastUntil = Date.now() + 86400000;
     payload.trialUsed = true;
   }
-  await setDoc(uRef, payload, { merge: true });
+  if (!exData) await setDoc(uRef, payload);
+  else await setDoc(uRef, payload, { merge: true });
   return await roleOf(u);
 }
 
@@ -10228,9 +10229,16 @@ function renderGate(mode = 'login', pendingUser = null, prefillEmail = '') {
           try { localStorage.setItem('of_ref_by', norm(refIn.value)); } catch (re) { }
         }
         const c = await createUserWithEmailAndPassword(auth, e, p);
-        try { await sendEmailVerification(c.user); } catch (ve) { }
+        let verErr = '';
+        try { await sendEmailVerification(c.user); } catch (ve) { verErr = (ve && ve.code) || 'send-failed'; }
         authChecking = false;
-        flash = 'បានបង្កើតគណនី និងផ្ញើលីងផ្ទៀងផ្ទាត់ទៅ ' + e + ' រួចរាល់!';
+        if (verErr) {
+          flash = verErr === 'auth/too-many-requests'
+            ? '⚠ គណនីបានបង្កើត តែផ្ញើអ៊ីមែលញឹកញាប់ពេក! សូមរង់ចាំ ២–៣ នាទី រួចចុច «ផ្ញើម្តងទៀត»។'
+            : ('⚠ គណនីបានបង្កើត តែផ្ញើអ៊ីមែលមិនទាន់បាន [' + verErr + '] — សូមចុច «ផ្ញើម្តងទៀត»។');
+        } else {
+          flash = 'បានបង្កើតគណនី និងផ្ញើលីងផ្ទៀងផ្ទាត់ទៅ ' + e + ' រួចរាល់! (សូមពិនិត្យ Inbox និង Spam/Junk)';
+        }
         renderGate('verify', c.user);
       } catch (err) {
         authChecking = false; btn.disabled = false;
