@@ -8706,7 +8706,7 @@ function fastPulseHTML(s) {
 }
 function renderFastSignal() {
 const el = $('#cxfast'); if (!el) return;
-if (window.__sigVis && !window.__sigVis('fast')) { el.hidden = true; el.style.display = 'none'; el.innerHTML = ''; return; }
+if (window.__sigVis && !window.__sigVis('fast')) { el.hidden = true; el.style.display = 'none'; el.innerHTML = ''; delete el.dataset.vipLockKey; return; }
 el.hidden = false; el.removeAttribute('hidden'); el.style.display = '';
 if ((window.__fastPaidOk && !window.__fastPaidOk()) || window.__forceVipPicker) {
   const inf = window.__fastSubInfo || { plan: 'none', until: 0 };
@@ -8720,6 +8720,25 @@ if ((window.__fastPaidOk && !window.__fastPaidOk()) || window.__forceVipPicker) 
   ];
   const curP = selP ? plans.find(x => x.id === selP) : null;
   const pend = window.__myPayPending;
+  const lockKey = JSON.stringify({
+    force: !!window.__forceVipPicker,
+    exp: !!expired,
+    selP: selP || '',
+    pend: pend ? ((pend.id || '') + ':' + (pend.txId || '') + ':' + (pend.amount || 0)) : '',
+    em: window.__curEmail || '',
+    ref: Number(window.__myRefCount || 0),
+    bank: bill.bank || '',
+    accName: bill.accName || '',
+    accNum: bill.accNum || '',
+    tg: bill.tg || '',
+    pW: Number(bill.pWeek || 5),
+    pM: Number(bill.pMonth || 15),
+    pY: Number(bill.pYear || 120),
+    qrLen: (bill.qr || '').length,
+    qrHead: (bill.qr || '').slice(0, 48)
+  });
+  if (el.dataset.vipLockKey === lockKey && el.querySelector('.fast-lock')) return;
+  el.dataset.vipLockKey = lockKey;
   el.className = 'cxfast';
   el.innerHTML = `<div class="fast-lock">
     <div class="fast-h" style="margin-bottom:0"><div class="fast-t"><b>${window.__forceVipPicker ? '🔄 បន្តគម្រោង VIP' : '🔒 Start Signal · សមាជិក VIP'}</b><span class="fast-sub">${window.__forceVipPicker ? 'ជ្រើសរើសកញ្ចប់ខាងក្រោមដើម្បីបន្ថែមថ្ងៃ VIP របស់អ្នក' : (expired ? '⚠ គម្រោងរបស់អ្នកបានផុតកំណត់ហើយ — សូមជ្រើសរើសគម្រោងដើម្បីបន្ត' : 'ជ្រើសរើសកញ្ចប់ណាមួយខាងក្រោម ដើម្បីបង្ហាញ QR Code និងទូទាត់ប្រាក់')}</span></div>${window.__forceVipPicker ? '<button type="button" class="vtoggle" id="vip-back-sig">← ត្រឡប់ទៅ Signal</button>' : ''}</div>
@@ -8810,6 +8829,7 @@ if ((window.__fastPaidOk && !window.__fastPaidOk()) || window.__forceVipPicker) 
   };
   return;
 }
+delete el.dataset.vipLockKey;
 if (el.contains(document.activeElement) && /INPUT/.test(document.activeElement.tagName)) return;
 FAST.tick();
 const _bal = +store.get('ofbal', 1000) || 1000, _rsk = +store.get('ofrisk', 1) || 1;
