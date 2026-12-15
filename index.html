@@ -9,7 +9,7 @@
 .hero-chg{font:700 12px var(--f-num,monospace)}
 .hero-chg.up{color:#2ee6b0}.hero-chg.dn{color:#fb7185}
 .hero-mini{margin:8px 0 8px;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.18);background:radial-gradient(ellipse at 50% 100%,rgba(46,230,176,.09),rgba(6,9,17,.65))}
-.hero-mini svg{display:block;width:100%;height:142px}
+.hero-mini svg{display:block;width:100%;height:192px}
 .pulse-box{margin:8px 0;padding:10px 11px;border-radius:13px;background:rgba(10,16,30,.72);border:1px solid rgba(148,163,184,.14)}
 .pulse-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.04em;color:#94a3b8;margin-bottom:7px}
 .pulse-top b{font-size:10.5px;font-weight:700}
@@ -65,6 +65,7 @@
 <meta name="description" content="សញ្ញា XAU/USD តាមវិធី ICT និង Order Flow (ប៉ាន់ស្មានពី OHLC) ជាមួយ Trade State Machine និង Academy។ មិនមែនការណែនាំវិនិយោគ ប្រព័ន្ធវិភាគស្ថាប័ន ICT + Order Flow + Instant Signal។">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.binance.com" crossorigin><link rel="preconnect" href="https://fapi.binance.com" crossorigin><link rel="preconnect" href="https://api.twelvedata.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
@@ -1719,11 +1720,69 @@ body[data-pg="chart"] .cxbar .seg .chip[aria-pressed="true"],#v-chart .cxbar .se
 }
 .gcard .pw .pw-eye:hover{color:#e2e8f0;background:rgba(255,255,255,.06)}
 
+
+/* === GROWTH: REFERRAL CARD & 3-STEP ONBOARDING === */
+.ref-card{
+  margin-top:8px;padding:10px 12px;border-radius:12px;
+  background:linear-gradient(145deg,rgba(46,230,176,.1),rgba(56,189,248,.08));
+  border:1px solid rgba(46,230,176,.32);
+  display:grid;gap:6px;font-size:12px;text-align:left;
+}
+.ref-card b{color:#6ee7b7;font-size:12.5px}
+.ref-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ref-cp{
+  border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.16);color:#e0f2fe;
+  border-radius:9px;padding:5px 10px;font:700 11.5px var(--f-sans,system-ui);cursor:pointer;
+}
+.ref-cp:hover{background:rgba(56,189,248,.28)}
+.ob-back{
+  position:fixed;inset:0;z-index:10050;background:rgba(2,6,18,.78);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;place-items:center;padding:16px;
+}
+.ob-back[hidden]{display:none}
+.ob-card{
+  width:100%;max-width:430px;border-radius:22px;padding:20px 18px 16px;
+  background:linear-gradient(165deg,rgba(16,25,46,.98),rgba(8,13,26,.99));
+  border:1px solid rgba(56,189,248,.35);
+  box-shadow:0 24px 60px rgba(0,0,0,.75);
+  display:grid;gap:12px;
+}
+.ob-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ob-pill{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(56,189,248,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.32)}
+.ob-x{background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.2);color:#cbd5e1;width:30px;height:30px;border-radius:10px;cursor:pointer;font-size:14px}
+.ob-ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(145deg,rgba(56,189,248,.2),rgba(46,230,176,.16));border:1px solid rgba(56,189,248,.35)}
+.ob-card h3{margin:0;font-size:17px;color:#f8fafc}
+.ob-card p{margin:0;font-size:13px;color:#cbd5e1;line-height:1.6}
+.ob-list{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(148,163,184,.14);font-size:12.5px;color:#e2e8f0}
+.ob-dots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.ob-dots i{width:8px;height:8px;border-radius:99px;background:rgba(148,163,184,.3);transition:all .2s}
+.ob-dots i.on{width:22px;background:#38bdf8}
+.ob-acts{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.ob-btn{flex:1;padding:10px 12px;border-radius:12px;font:700 13px var(--f-sans,system-ui);cursor:pointer;border:1px solid rgba(148,163,184,.22);background:rgba(255,255,255,.05);color:#e2e8f0}
+.ob-btn.pri{border:0;background:linear-gradient(135deg,#38bdf8,#2ee6b0);color:#04131c;font-weight:800}
+
+
+.ref-top-btn{
+  margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:36px;padding:0 11px;border-radius:11px;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(135deg,rgba(46,230,176,.18),rgba(56,189,248,.14));
+  border:1px solid rgba(46,230,176,.42);color:#6ee7b7;
+  font:800 12px/1 var(--f-sans,system-ui);box-shadow:0 4px 12px rgba(0,0,0,.22);
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.ref-top-btn:hover{border-color:#2ee6b0;background:linear-gradient(135deg,rgba(46,230,176,.28),rgba(56,189,248,.22));transform:translateY(-1px)}
+.ref-top-btn:active{transform:scale(.95)}
+.coffee-btn{margin-left:0!important}
+@media(min-width:721px){.ref-top-btn{margin-left:0;order:8}}
+
 </style>
 </head><body>
 <div id="gate" hidden></div>
 <header class="top"><div class="top-in">
 <div class="brand"><i></i><span>ORDER <b>FLOW</b></span></div>
+<button type="button" id="refTopBtn" class="ref-top-btn" title="ណែនាំមិត្តភក្តិ (+3 ថ្ងៃ VIP)" aria-label="ណែនាំមិត្តភក្តិ">🎁 ណែនាំ</button>
+<button type="button" id="pwaBtn" class="pwa-btn" title="ដំឡើងជា App លើទូរស័ព្ទ" aria-label="ដំឡើងជា App" hidden>📲 App</button>
 <button type="button" id="coffeeBtn" class="coffee-btn" title="Pay Coffee ☕ Admin" aria-label="Pay Coffee Admin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></button>
 <div class="owner" aria-label="Owner Chamrong"><span><i>Owner</i> <b>Chamrong</b></span></div>
 <div class="px"><div><div class="sym" id="pxmeta">XAU/USD</div><div class="val" id="px">—</div></div></div>
@@ -1750,6 +1809,7 @@ body[data-pg="chart"] .cxbar .seg .chip[aria-pressed="true"],#v-chart .cxbar .se
 <div class="seg" role="group" aria-label="Timeframe"><button class="chip tfb" data-tf="5min" aria-pressed="false">M5</button><button class="chip tfb" data-tf="15min" aria-pressed="true">M15</button><button class="chip tfb" data-tf="30min" aria-pressed="false">M30</button><button class="chip tfb" data-tf="1h" aria-pressed="false">H1</button><button class="chip tfb" data-tf="4h" aria-pressed="false">H4</button></div>
 <div class="cxg"><button class="cxb" id="c-zout" aria-label="បង្រួម"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><button class="cxb" id="c-zin" aria-label="ពង្រីក"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="cxb" id="c-live" aria-label="ទៅ Live"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div>
 <div class="cxg"><button class="cxb" id="c-ru" aria-label="វាស់" aria-pressed="false" title="វាស់ចម្ងាយ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button><button class="cxb" id="c-al" aria-label="ជូនដំណឹងតម្លៃ" aria-pressed="false" title="ជូនដំណឹងតម្លៃ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button><button class="cxb" id="c-an" aria-label="Analyst" aria-pressed="true" title="Analyst"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button></div>
+<details class="cxl" id="cx-tools"><summary class="cxb" style="border-color:rgba(56,189,248,.35);color:#7dd3fc">⚡ Tools</summary><div class="cxlp" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-width:220px"><button class="chip" id="c-rep" title="Market Replay Simulator">⏪ Replay</button><button class="chip" id="c-domt" title="Live DOM Ladder &amp; Tape">📊 DOM/Tape</button><button class="chip" id="c-shot" title="ថតរូប Share Card">📸 Share</button><button class="chip" id="c-split" title="បង្ហាញ 2 Timeframe ព្រមគ្នា">🪟 Split</button><button class="chip" id="c-voice" title="សំឡេងប្រាប់ដំណឹង">🔊 Voice</button><button class="chip" id="c-theme" title="ប្តូរពណ៌ Theme">🎨 Theme</button></div></details>
 <div class="seg" role="group" aria-label="ប្រភេទក្រាហ្វ"><button class="chip ctb" data-ct="candle" aria-pressed="true">Candles</button><button class="chip ctb" data-ct="fp" aria-pressed="false">FP</button><button class="chip ctb" data-ct="svp" aria-pressed="false">SVP</button><button class="chip ctb" data-ct="tpo" aria-pressed="false">TPO</button><button class="chip" id="c-heat" aria-pressed="true" title="Liquidity Heatmap">🔥 HEAT</button><button class="chip" id="c-abs" aria-pressed="true" title="Absorption & Footprint Clusters">◎ ABS</button><button class="chip" id="c-tape" aria-pressed="true" title="Speed of Tape, Trapped Traders &amp; Exhaustion">⚡ TAPE</button><button class="chip" id="c-stat" aria-pressed="true" title="ATAS Cluster Statistic Table">📊 STAT</button><button class="chip" id="c-vp2" aria-pressed="true" title="Volume Profile 2: Dual Total + Bid/Ask Split Profile">📊 VP2</button></div>
 <div class="cxg"><button class="cxb" id="c-focus" aria-pressed="false" title="Focus: បង្ហាញតែអ្វីសំខាន់">◎ Focus</button></div>
 <details class="cxl" id="cxl"><summary class="cxb">Layers</summary><div class="cxlp">
@@ -1834,7 +1894,7 @@ body[data-pg="chart"] .cxbar .seg .chip[aria-pressed="true"],#v-chart .cxbar .se
 <span class="tb-leg"><span><i style="background:#34d399"></i>Buy</span><span><i style="background:#fb7185"></i>Sell</span><span><i style="background:#f59e0b"></i>Abs</span><span><i style="background:#ef4444"></i>Wall</span></span>
 </div>
 <div class="chart-wrap">
-<div class="chart-box" id="chart"></div>
+<div class="split-wrap" id="split-wrap"><div class="chart-box" id="chart"></div><div class="split-pane" id="split-pane" hidden></div></div>
 <div class="tv-fabs">
   <button type="button" class="tv-fab" id="tv-auto" hidden title="តម្រឹមតម្លៃស្វ័យប្រវត្តិ (Auto)">Auto</button>
   <button type="button" class="tv-fab" id="tv-live" hidden title="ត្រឡប់ទៅទៀន Live ចុងក្រោយ">» Live</button>
@@ -2123,6 +2183,90 @@ body.cxs .top #status{display:none!important}
 .fast-kv i{font-style:normal;font-size:10.5px;color:var(--mut)}
 .fast-kv b{font:700 13px var(--f-num,monospace);color:var(--ink)}
 .fast-kv b.up{color:var(--up)}.fast-kv b.dn{color:var(--dn)}.fast-kv b.gd{color:var(--gold)}
+.fast-kv.cp-kv{cursor:pointer;position:relative;transition:transform .12s,border-color .15s}
+.fast-kv.cp-kv i{padding-right:22px}
+.fast-kv.cp-kv:active{transform:scale(.97)}
+.fast-kv.cp-kv::after{content:'📋';position:absolute;top:6px;right:8px;font-size:10px;opacity:.55;transition:opacity .15s}
+.fast-kv.cp-kv:hover::after{opacity:1}
+.fast-pre-alert{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;margin:8px 0 4px;border-radius:11px;border:1px solid rgba(250,204,21,.45);background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(56,189,248,.10));font-size:12px;color:#fef08a;animation:prePulse 2.2s ease-in-out infinite}
+.fast-pre-alert small{display:block;color:#cbd5e1;font-size:11px;margin-top:2px;line-height:1.4}
+.pwa-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:10px;border:1px solid rgba(46,230,176,.35);background:rgba(46,230,176,.12);color:#6ee7b7;font:700 11.5px/1 var(--f-sans,system-ui);cursor:pointer;white-space:nowrap;transition:transform .14s,background .15s}
+.pwa-btn:hover{background:rgba(46,230,176,.22)}.pwa-btn:active{transform:scale(.95)}
+.vip-exp-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;margin-bottom:8px;border-radius:12px;border:1px solid rgba(250,204,21,.42);background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(239,68,68,.08));font-size:12px;color:#fde68a}
+.vip-exp-banner button{padding:6px 11px;border-radius:9px;border:1px solid rgba(250,204,21,.55);background:rgba(245,158,11,.22);color:#fef3c7;font:700 11.5px var(--f-sans,system-ui);cursor:pointer;white-space:nowrap}
+.sent-bar-box{margin:8px 0 4px;padding:8px 11px;border-radius:11px;background:rgba(10,16,30,.68);border:1px solid rgba(148,163,184,.14)}
+.sent-bar-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px;color:#94a3b8}
+.sent-bar-track{height:7px;border-radius:999px;background:rgba(251,113,133,.82);overflow:hidden;display:flex}
+.sent-bar-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#2ee6b0);transition:width .45s cubic-bezier(.22,1,.36,1)}
+@keyframes roomFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+#rooms.rooms a{transition:transform .12s,background .18s,border-color .18s}
+#rooms.rooms a:active{transform:scale(.94)}
+.cx-anim{animation:roomFade .24s ease-out}
+.rep-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 10px;margin:4px 0 6px;border-radius:12px;border:1px solid rgba(56,189,248,.35);background:rgba(10,18,34,.92);font-size:11.5px;color:#e2e8f0}
+.rep-bar button{padding:5px 9px;border-radius:8px;border:1px solid rgba(148,163,184,.25);background:rgba(255,255,255,.05);color:#f1f5f9;font:700 11px var(--f-sans,system-ui);cursor:pointer}
+.rep-bar button.buy{background:rgba(16,185,129,.22);border-color:rgba(46,230,176,.5);color:#6ee7b7}
+.rep-bar button.sell{background:rgba(239,68,68,.22);border-color:rgba(251,113,133,.5);color:#fda4af}
+.rep-bar button.on{background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.55);color:#7dd3fc}
+.dt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:600px){.dt-grid{grid-template-columns:1fr}}
+.dt-pane{background:rgba(8,13,26,.78);border:1px solid rgba(148,163,184,.16);border-radius:12px;padding:9px;font-family:var(--f-num,monospace);font-size:11px}
+.dt-pane h4{margin:0 0 6px;font-size:11.5px;color:#7dd3fc;display:flex;justify-content:space-between}
+.dt-row{display:flex;justify-content:space-between;align-items:center;padding:2.5px 5px;border-radius:4px;position:relative;overflow:hidden;margin-bottom:2px}
+.dt-row i{position:absolute;top:0;bottom:0;right:0;opacity:.22;pointer-events:none}
+.dt-row span,.dt-row b{position:relative;z-index:1}
+html[data-theme="oled"],html[data-theme="oled"] body{background:#000000!important;--bg:#000000;--card:#05070c;--line:rgba(148,163,184,.16)}
+html[data-theme="oled"] .card,html[data-theme="oled"] .cxfast,html[data-theme="oled"] .chart-box{background:#030508!important}
+html[data-theme="classic"],html[data-theme="classic"] body{background:#131722!important;--bg:#131722;--card:#1e222d;--line:rgba(148,163,184,.2)}
+html[data-theme="classic"] .card,html[data-theme="classic"] .cxfast,html[data-theme="classic"] .chart-box{background:#1a1e29!important}
+.split-wrap{display:grid;grid-template-columns:1fr;gap:8px}
+.split-wrap.on{grid-template-columns:1.45fr 1fr}
+@media(max-width:900px){.split-wrap.on{grid-template-columns:1fr}}
+.split-pane{background:rgba(8,13,26,.85);border:1px solid rgba(56,189,248,.24);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:240px}
+.split-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;color:#7dd3fc}
+.split-hdr button{padding:3px 8px;border-radius:7px;border:1px solid rgba(148,163,184,.25);background:rgba(255,255,255,.05);color:#cbd5e1;font:700 10.5px var(--f-sans,system-ui);cursor:pointer}
+.split-hdr button.on{background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.55);color:#e0f7ff}
+.adm-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.adm-kpi{background:rgba(8,13,26,.78);border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.adm-kpi small{font-size:10.5px;color:#94a3b8}
+.adm-kpi b{font:800 18px var(--f-num,monospace);color:#f8fafc}
+.adm-bcast{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.adm-bcast input{flex:1;min-width:180px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:12px}
+.jrn-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+@media(max-width:520px){.jrn-kpis{grid-template-columns:repeat(2,1fr)}}
+.jrn-kpi{background:rgba(8,13,26,.78);border:1px solid rgba(148,163,184,.16);border-radius:10px;padding:8px 10px}
+.jrn-kpi small{display:block;font-size:10px;color:#94a3b8}
+.jrn-kpi b{font:800 15px var(--f-num,monospace);color:#f8fafc}
+.jrn-eq{background:rgba(6,10,20,.82);border:1px solid rgba(56,189,248,.22);border-radius:12px;padding:8px;margin:6px 0}
+.jrn-splits{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+@media(max-width:520px){.jrn-splits{grid-template-columns:1fr}}
+.jrn-box{background:rgba(8,13,26,.65);border:1px solid rgba(148,163,184,.14);border-radius:10px;padding:8px 10px;font-size:11px}
+.jrn-box b{display:block;margin-bottom:5px;color:#7dd3fc;font-size:11px}
+.jrn-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(148,163,184,.08);color:#cbd5e1}
+.jrn-row:last-child{border-bottom:none}
+.jrn-list{max-height:175px;overflow-y:auto;display:grid;gap:4px;margin-top:6px}
+.jrn-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.12);font-size:11px}
+/* Glassmorphism 2.0 & Refined Visual Hierarchy */
+.card,.cxfast,.ofc,.cxentry{border-color:rgba(255,255,255,.08)!important;box-shadow:0 14px 36px -14px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.05)!important}
+.pulse-box,.sent-bar-box,.fast-ai-exp,.eng7-c{border-color:rgba(255,255,255,.08)!important}
+.px .val,.hero-px,.fast-kv b,.adm-kpi b,.jrn-kpi b{font-variant-numeric:tabular-nums}
+/* Compact Start Signal Sub-Tabs */
+.sig-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;margin:8px 0 6px;border-radius:11px;background:rgba(8,13,26,.78);border:1px solid rgba(255,255,255,.08)}
+.sig-tab{padding:6px 8px;border-radius:8px;border:none;background:transparent;color:#94a3b8;font:700 11.5px var(--f-sans,system-ui);cursor:pointer;transition:background .16s,color .16s}
+.sig-tab.on{background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(46,230,176,.14));color:#e0f7ff;box-shadow:0 2px 8px -2px rgba(56,189,248,.35)}
+/* Price Flash Micro-Interaction */
+@keyframes pxFlashUp{0%{color:#2ee6b0;text-shadow:0 0 12px rgba(46,230,176,.6)}100%{color:inherit;text-shadow:none}}
+@keyframes pxFlashDn{0%{color:#fb7185;text-shadow:0 0 12px rgba(251,113,133,.6)}100%{color:inherit;text-shadow:none}}
+.px-up{animation:pxFlashUp .45s ease-out}
+.px-dn{animation:pxFlashDn .45s ease-out}
+/* Pro Chart Price Axis & Glow */
+#chart svg text{letter-spacing:-.01em}
+.chart-box{border-color:rgba(255,255,255,.08)!important;box-shadow:0 16px 40px -16px rgba(0,0,0,.8)!important}
+@keyframes prePulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.15)}50%{box-shadow:0 0 14px 1px rgba(250,204,21,.22)}}
+.fast-ai-exp{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(56,189,248,.28);background:linear-gradient(135deg,rgba(14,26,48,.78),rgba(10,18,34,.86));font-size:12px;line-height:1.55;color:#e2e8f0}
+.fast-ai-exp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:11.5px;font-weight:800;color:#7dd3fc}
+.fast-ai-exp ul{margin:0;padding-left:16px;display:grid;gap:3px}
+.fast-ai-exp li{color:#cbd5e1;font-size:11.5px}
+.fast-ai-exp li b{color:#f8fafc}
 .fast-pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
 .fast-p{font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);background:rgba(255,255,255,.02)}
 .fast-p.up{color:var(--up);border-color:color-mix(in srgb,var(--up) 40%,transparent);background:color-mix(in srgb,var(--up) 8%,transparent)}
@@ -3501,9 +3645,18 @@ const reset = () => store.set(KEY, { recs: [], ignored: [] });
 return { apply, rows, load, reset, reasonFor, rank, FINAL, NAME, tpStats, audit };
 })();
 window.__GHB = true;
+const _saveSnap = (symId, tfId, rows) => {
+  try { if (Array.isArray(rows) && rows.length >= 40) localStorage.setItem('of_snap_v1_' + symId + '_' + tfId, JSON.stringify({ ts: Date.now(), rows: rows.slice(-140) })); } catch (e) {}
+};
 async function loadLive(manual) {
-const myEp = (window.__symEpoch = window.__symEpoch || 1), mySym = SYM.id;
+const myEp = (window.__symEpoch = window.__symEpoch || 1), mySym = SYM.id, myTf = (S.cfg && S.cfg.tf) || '15min';
 if (S.loading && !manual) return;
+if (!S.candles || !S.candles.length) {
+  try {
+    const raw = localStorage.getItem('of_snap_v1_' + mySym + '_' + myTf);
+    if (raw) { const j = JSON.parse(raw); if (j && Array.isArray(j.rows) && j.rows.length >= 40) setData(j.rows, 'cached'); }
+  } catch (e) {}
+}
 S.loading = true; S.err = null; renderStatus();
 try {
 const key = await window.getTDKey();
@@ -3521,6 +3674,7 @@ for (const r of k) { const v = +r[5], ask = +r[9], bid = Math.max(0, v - ask); R
 if (myEp !== window.__symEpoch || mySym !== SYM.id) return;
 try { if (!S.d1 || Date.now() - (S.d1At || 0) > 3600000) { const dk = await bnJ(`/klines?symbol=${BN.sym}&interval=1d&limit=30`); if (Array.isArray(dk) && dk.length >= 9) { S.d1 = dk.map(r => ({ t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4] })); S.d1At = Date.now(); } } } catch (e1) { }
 S._bnSrc = true;
+_saveSnap(mySym, myTf, rows);
 setData(rows, 'live');
 return;
 }
@@ -3540,6 +3694,7 @@ try { if (!S.d1 || Date.now() - (S.d1At || 0) > 3600000) { CR.add(); const r = a
 if (myEp !== window.__symEpoch || mySym !== SYM.id) return;
 S._bnSrc = false;
 S.loading = false;
+_saveSnap(mySym, myTf, rows);
 setData(rows, 'live'); try { mtfScan(false); } catch (e) { }
 } catch (e) {
 const code = e && e.code; S.err = (ERR[code] || 'មិនអាចទាញទិន្នន័យ Live។ ') + ' [' + (code || 'error') + (e && e.message ? ': ' + String(e.message).slice(0, 140) : '') + ']';
@@ -4781,7 +4936,8 @@ function fpSVG(G) {
     const area = Math.max(40, Hh - pb - pt);
     let ts = niceTpoTick(A || (S.res && S.res.A), SYM.minTick, FP_CFG.tickMode);
     let rowH = ts / (hi - lo) * area;
-    while (rowH < 9.5 && ts < (hi - lo) * 0.35) { ts *= 2; rowH = ts / (hi - lo) * area; }
+    const minRowH = (mob && fpMode === 'bidask') ? 11.5 : 9.5;
+    while (rowH < minRowH && ts < (hi - lo) * 0.35) { ts *= 2; rowH = ts / (hi - lo) * area; }
     rowH = Math.max(4, rowH);
     const cw = Math.max(10, step * 0.90), half = cw / 2;
     const imbRatio = FP_CFG.imb || 3, fpMode = FP_CFG.mode || 'bidask';
@@ -4965,6 +5121,23 @@ function fpSVG(G) {
         if (yS2 > yS1 && yS1 < Hh - pb && yS2 > pt) {
           s += `<rect x="${xBid0.toFixed(1)}" y="${Math.max(pt, yS1).toFixed(1)}" width="${(cellW * 2 + 4).toFixed(1)}" height="${Math.max(4, Math.min(Hh - pb, yS2) - Math.max(pt, yS1)).toFixed(1)}" rx="2" fill="rgba(251,113,133,.14)" stroke="#fb7185" stroke-width="1"/>`;
           s += `<rect x="${(xAsk0 + cellW).toFixed(1)}" y="${Math.max(pt, yS1).toFixed(1)}" width="${Math.max(8, xEnd - (xAsk0 + cellW)).toFixed(1)}" height="${Math.max(3, Math.min(Hh - pb, yS2) - Math.max(pt, yS1)).toFixed(1)}" fill="rgba(251,113,133,.09)" stroke="rgba(251,113,133,.45)" stroke-width=".7" stroke-dasharray="3 3"/>`;
+        }
+      }
+      // Per-candle Absorption (ABS) & Delta Divergence (DIV) badges
+      if (barVol > 0 && step >= 22) {
+        const rng = Math.max(1e-9, x.h - x.l), bodyHi = Math.max(x.o, x.c), bodyLo = Math.min(x.o, x.c);
+        const upWick = (x.h - bodyHi) / rng, loWick = (bodyLo - x.l) / rng;
+        const isDivBear = x.c > x.o && delta < -barVol * 0.14;
+        const isDivBull = x.c < x.o && delta > barVol * 0.14;
+        const isAbsBull = loWick >= 0.45 && delta < -barVol * 0.05;
+        const isAbsBear = upWick >= 0.45 && delta > barVol * 0.05;
+        if (isAbsBear || isDivBear) {
+          const bY = Math.max(pt + 10, Y(x.h) - 5), lbl = isAbsBear ? 'ABS ▼' : 'DIV ▼';
+          s += `<rect x="${(cx - 17).toFixed(1)}" y="${(bY - 9).toFixed(1)}" width="34" height="11" rx="3" fill="rgba(127,29,29,.88)" stroke="#fb7185" stroke-width=".7"/><text x="${cx.toFixed(1)}" y="${(bY - 1.2).toFixed(1)}" text-anchor="middle" font-size="6.8" font-weight="800" fill="#fecdd3" font-family="${mono}">${lbl}</text>`;
+        }
+        if (isAbsBull || isDivBull) {
+          const bY = Math.min(Hh - pb - 22, Y(x.l) + 4), lbl = isAbsBull ? 'ABS ▲' : 'DIV ▲';
+          s += `<rect x="${(cx - 17).toFixed(1)}" y="${bY.toFixed(1)}" width="34" height="11" rx="3" fill="rgba(6,78,59,.88)" stroke="#2ee6b0" stroke-width=".7"/><text x="${cx.toFixed(1)}" y="${(bY + 7.8).toFixed(1)}" text-anchor="middle" font-size="6.8" font-weight="800" fill="#a7f3d0" font-family="${mono}">${lbl}</text>`;
         }
       }
       // Unfinished Auction (UA)
@@ -5158,6 +5331,36 @@ function ofProZonesSVG(G, _ofM) {
     return s;
   } catch (e) { console.error('ofProZonesSVG', e); return ''; }
 }
+function compVpSVG(G) {
+  try {
+    if (!CH.prof || CH.type === 'fp' || CH.type === 'tpo' || CH.type === 'svp') return '';
+    const { c, Y, xr, pt, Hh, pb, hi, lo } = G;
+    if (!c || c.length < 20 || hi <= lo) return '';
+    const B = 28, bins = new Array(B).fill(0), span = hi - lo;
+    for (let i = 0; i < c.length; i++) {
+      const q = c[i]; if (q.h < lo || q.l > hi) continue;
+      const bi = Math.max(0, Math.min(B - 1, Math.floor((q.c - lo) / span * B)));
+      bins[bi] += (q.v || Math.max(1e-6, q.h - q.l));
+    }
+    const mx = Math.max(1e-9, ...bins), pocI = bins.indexOf(mx);
+    const barMaxW = 34, rowH = Math.max(2, (Hh - pb - pt) / B);
+    let s = '<g style="pointer-events:none" opacity="0.72">';
+    for (let i = 0; i < B; i++) {
+      const bw = (bins[i] / mx) * barMaxW;
+      if (bw < 1.2) continue;
+      const y = Y(lo + ((i + 1) / B) * span);
+      if (y < pt || y > Hh - pb) continue;
+      const isP = i === pocI;
+      s += `<rect x="${(xr - bw).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.5, rowH - 1).toFixed(1)}" rx="1" fill="${isP ? '#fbbf24' : 'rgba(56,189,248,.34)'}"/>`;
+    }
+    const pocY = Y(lo + ((pocI + 0.5) / B) * span);
+    if (pocY >= pt && pocY <= Hh - pb) {
+      s += `<line x1="${(xr - 52).toFixed(1)}" x2="${xr}" y1="${pocY.toFixed(1)}" y2="${pocY.toFixed(1)}" stroke="#fbbf24" stroke-width=".9" stroke-dasharray="2 2"/>`;
+    }
+    return s + '</g>';
+  } catch (e) { return ''; }
+}
+
 function ofHudSVG(G, _ofM) {
   try {
     if (!OF_PRO_CFG.hud || !(CH.heat || CH.abs || CH.tape || CH.cvd || CH.type === 'fp')) return '';
@@ -5185,11 +5388,26 @@ function ofHudSVG(G, _ofM) {
       const skew = (mp - mid) / sp;
       wobiTxt = `WOBI ${wp >= 0 ? '+' : ''}${wp}% · μP ${skew >= 0.05 ? '▲' : skew <= -0.05 ? '▼' : '•'}`;
     }
+    let domDeltaTxt = '', whaleCnt = 0;
+    if (typeof BN !== 'undefined' && BN.heatHist && BN.heatHist.length >= 2) {
+      const curH = BN.heatHist[BN.heatHist.length - 1], prevH = BN.heatHist[Math.max(0, BN.heatHist.length - 5)];
+      const sumL = arr => (arr || []).slice(0, 12).reduce((t, x) => t + (x[1] || 0), 0);
+      const bDif = sumL(curH.bids) - sumL(prevH.bids), aDif = sumL(curH.asks) - sumL(prevH.asks);
+      const fD = v => (v >= 0 ? '+' : '') + (Math.abs(v) >= 10 ? Math.round(v) : v.toFixed(1));
+      domDeltaTxt = `DOM ${fD(bDif)}B / ${fD(aDif)}A`;
+    }
+    if (typeof BN !== 'undefined' && Array.isArray(BN.tape) && BN.tape.length) {
+      const cut = Date.now() - 60000;
+      const recT = BN.tape.filter(t => t.t >= cut);
+      const avgQ = recT.length ? recT.reduce((a, b) => a + (b.q || 0), 0) / recT.length : 0;
+      whaleCnt = recT.filter(t => (t.q || 0) >= Math.max(avgQ * 3.2, 0.25)).length;
+    }
     const hasRow2 = !!(wobiTxt || _ofM.div !== 0);
-    const w = mob ? 182 : 226, h = hasRow2 ? 38 : 28, x0 = pl + 6, y0 = pt + 6;
+    const hasRow3 = !!(domDeltaTxt || whaleCnt > 0);
+    const w = mob ? 188 : 236, h = hasRow3 ? 49 : hasRow2 ? 38 : 28, x0 = pl + 6, y0 = pt + 6;
     const barW = w - 12, buyW = Math.max(2, Math.round(barW * bPct / 100));
     let s = `<g style="pointer-events:none">`;
-    s += `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="7" fill="rgba(6,10,20,.88)" stroke="rgba(56,189,248,.28)" stroke-width=".75"/>`;
+    s += `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="7" fill="rgba(6,10,20,.90)" stroke="rgba(56,189,248,.32)" stroke-width=".75"/>`;
     s += `<text x="${x0 + 6}" y="${y0 + 11.5}" font-size="${mob ? 7.2 : 7.8}" font-weight="800" fill="${bPct >= 55 ? '#34d399' : bPct <= 45 ? '#fb7185' : '#e2e8f0'}" font-family="${mono}">BUY ${bPct}% · SELL ${sPct}%</text>`;
     s += `<text x="${x0 + w - 6}" y="${y0 + 11.5}" text-anchor="end" font-size="${mob ? 7.2 : 7.8}" font-weight="800" fill="${paceCol}" font-family="${mono}">⚡${pace.toFixed(1)}×${mob ? '' : ' · ' + stkStr}</text>`;
     if (mob) s += `<text x="${x0 + w - 42}" y="${y0 + 11.5}" text-anchor="end" font-size="6.8" font-weight="700" fill="#94a3b8" font-family="${mono}">${_ofM.stBuyTot || 0}▲/${_ofM.stSellTot || 0}▼</text>`;
@@ -5199,6 +5417,11 @@ function ofHudSVG(G, _ofM) {
       const divTxt = _ofM.div === 1 ? 'CVD DIV ▲' : _ofM.div === -1 ? 'CVD DIV ▼' : '';
       s += `<text x="${x0 + 6}" y="${y0 + 32}" font-size="7" font-weight="700" fill="#93c5fd" font-family="${mono}">${wobiTxt || 'LIVE TAPE'}</text>`;
       if (divTxt) s += `<text x="${x0 + w - 6}" y="${y0 + 32}" text-anchor="end" font-size="7" font-weight="800" fill="${_ofM.div === 1 ? '#2ee6b0' : '#fb7185'}" font-family="${mono}">${divTxt}</text>`;
+    }
+    if (hasRow3) {
+      const r3Y = hasRow2 ? y0 + 43.5 : y0 + 32;
+      s += `<text x="${x0 + 6}" y="${r3Y}" font-size="6.8" font-weight="700" fill="#a7f3d0" font-family="${mono}">${domDeltaTxt || 'LIVE STREAM'}</text>`;
+      if (whaleCnt > 0) s += `<text x="${x0 + w - 6}" y="${r3Y}" text-anchor="end" font-size="6.8" font-weight="800" fill="#fbbf24" font-family="${mono}">🐋 ${whaleCnt} Whale</text>`;
     }
     s += `</g>`;
     return s;
@@ -5357,7 +5580,7 @@ function heatSVG(G) {
     const area = Math.max(40, Hh - pb - pt), plotW = Math.max(40, xr - pl);
     const mono = 'JetBrains Mono,ui-monospace,monospace';
     const cols = end - st, rows = mob ? 88 : 128, binH = (hi - lo) / rows;
-    const opScale = CH.type === 'fp' ? 0.55 : 1.0;
+    const opScale = CH.type === 'fp' ? 0.42 : 0.72;
     const grid = Array.from({ length: cols }, () => new Float32Array(rows));
 
     // Helper: add Gaussian-smoothed horizontal liquidity band across [c0..c1)
@@ -5450,9 +5673,9 @@ function heatSVG(G) {
       if (v < cutLo) return [4, 12, 32, Math.round(v / cutLo * (HEAT_CFG.sens === 'low' ? 18 : 42) * opScale)];
       if (v < 0.34) { const f = (v - 0.14) / 0.20; return [Math.round(8 + f * 6), Math.round(45 + f * 105), Math.round(95 + f * 95), Math.round((55 + f * 65) * opScale)]; }
       if (v < 0.56) { const f = (v - 0.34) / 0.22; return [Math.round(14 + f * 220), Math.round(150 + f * 58), Math.round(190 - f * 155), Math.round((120 + f * 45) * opScale)]; }
-      if (v < 0.78) { const f = (v - 0.56) / 0.22; return [Math.round(234 + f * 15), Math.round(208 - f * 95), Math.round(35 - f * 15), Math.round((165 + f * 45) * opScale)]; }
+      if (v < 0.78) { const f = (v - 0.56) / 0.22; return [Math.round(234 + f * 15), Math.round(208 - f * 95), Math.round(35 - f * 15), Math.round((125 + f * 30) * opScale)]; }
       const f = (v - 0.78) / 0.22;
-      return [Math.round(249 - f * 10), Math.round(113 - f * 55), Math.round(20 + f * 35), Math.round((210 + f * 35) * opScale)];
+      return [Math.round(249 - f * 10), Math.round(113 - f * 55), Math.round(20 + f * 35), Math.round((150 + f * 25) * opScale)];
     };
 
     let s = '';
@@ -5474,21 +5697,7 @@ function heatSVG(G) {
       ctx.putImageData(img, 0, 0);
       const dataUrl = cv.toDataURL('image/png');
       s += `<image href="${dataUrl}" x="${pl}" y="${pt}" width="${candleSpanW.toFixed(1)}" height="${area}" preserveAspectRatio="none" clip-path="url(#cp)" style="pointer-events:none;image-rendering:auto"/>`;
-      // Extend live right-edge projection [xCandEnd .. xr] using latest column + live book
-      if (xr - xCandEnd > 4) {
-        const pCv = document.createElement('canvas');
-        pCv.width = 1; pCv.height = rows;
-        const pCtx = pCv.getContext('2d'), pImg = pCtx.createImageData(1, rows), pd = pImg.data;
-        const lc = grid[cols - 1];
-        for (let r = 0; r < rows; r++) {
-          const yIdx = rows - 1 - r;
-          const [R, Gc, B, A2] = lut(lc[r] / gMax);
-          const off = yIdx * 4;
-          pd[off] = R; pd[off + 1] = Gc; pd[off + 2] = B; pd[off + 3] = Math.round(A2 * 0.85);
-        }
-        pCtx.putImageData(pImg, 0, 0);
-        s += `<image href="${pCv.toDataURL('image/png')}" x="${xCandEnd.toFixed(1)}" y="${pt}" width="${(xr - xCandEnd).toFixed(1)}" height="${area}" preserveAspectRatio="none" clip-path="url(#cp)" style="pointer-events:none;image-rendering:auto"/>`;
-      }
+      // Right-edge open space kept clear so liquidity lines, VWAP, ABS & Volume Profile remain readable
     }
 
     // Highlight top 4 hottest resting liquidity walls + magnet shelves + L2 +WALL/PULL delta
@@ -5653,7 +5862,7 @@ function absBubblesSVG(G, _ofM) {
   } catch (e) { console.error('absBubblesSVG', e); return ''; }
 }
 function renderChart() {
-const r = S.res, c = S.candles, box = $('#chart');
+const r = S.res, _rawC = S.candles, c = (window.__replay && window.__replay.on && Array.isArray(_rawC) && _rawC.length >= 40) ? _rawC.slice(0, Math.max(40, Math.min(_rawC.length, window.__replay.idx))) : _rawC, box = $('#chart');
 if (!box) return;
 const _cxd = document.getElementById('cxd');
 const _paidChart = !window.__fastPaidOk || window.__fastPaidOk();
@@ -5879,7 +6088,7 @@ if ((CH.abs || CH.tape) && CH.type !== 'fp') s += ofProZonesSVG(G, _ofM);
 if (CH.abs && CH.type !== 'fp') s += absBubblesSVG(G, _ofM);
 if (CH.tape && CH.type !== 'fp') s += tapeExhSVG(G, _ofM);
 if (CH.stat) s += clusterStatSVG(G, _ofM);
-s += ofHudSVG(G, _ofM);
+s += compVpSVG(G); s += ofHudSVG(G, _ofM);
 if (CH.cvd) {
 const M = _ofM, y0 = Hh - pb + 8, y1 = Hh - MM - 24 - PH_RSI;
 const maxD = Math.max(1e-6, ...M.bars.map(b => Math.abs(b.delta)));
@@ -8336,75 +8545,126 @@ function bindFastRisk(el) {
 function fastMiniChartSVG(s) {
   const cAll = (typeof S !== 'undefined' && S.candles && S.candles.length) ? S.candles : [];
   if (cAll.length < 8) return '';
-  const c = cAll.slice(-34);
-  const W = 360, H = 148, pl = 10, pr = 10, pt = 14, pb = 20;
+  const c = cAll.slice(-42);
+  const W = 380, H = 192, pl = 8, pr = 52, pt = 12, pb = 22;
+  const xr = W - pr, yb = H - pb;
   let lo = Infinity, hi = -Infinity;
   c.forEach(q => { if (q.l < lo) lo = q.l; if (q.h > hi) hi = q.h; });
   if (s && !s.neutral && isFinite(s.sl) && isFinite(s.tp2)) {
-    lo = Math.min(lo, s.sl, s.entry || lo);
-    hi = Math.max(hi, s.tp2, s.tp1 || hi, s.entry || hi);
+    lo = Math.min(lo, s.sl, s.tp2, s.tp1 || lo, s.entry || lo);
+    hi = Math.max(hi, s.sl, s.tp2, s.tp1 || hi, s.entry || hi);
   }
-  const pad = Math.max(1e-6, (hi - lo) * 0.14);
+  const pad = Math.max(1e-6, (hi - lo) * 0.10);
   lo -= pad; hi += pad;
   const span = Math.max(1e-9, hi - lo);
-  const Y = p => pt + (1 - (p - lo) / span) * (H - pt - pb);
-  const step = (W - pl - pr) / c.length;
-  const maxV = Math.max(1, ...c.map(q => q.v || 1));
-  // Left-side translucent Volume Profile (10 bins)
-  const bins = new Array(10).fill(0);
-  c.forEach(q => {
-    const bi = Math.max(0, Math.min(9, Math.floor(((q.c - lo) / span) * 10)));
-    bins[bi] += (q.v || 1);
+  const Y = p => pt + (1 - (p - lo) / span) * (yb - pt);
+  const plotW = xr - pl, step = plotW / (c.length + 5);
+  const maxV = Math.max(1, ...c.map(q => q.v || Math.max(1e-6, q.h - q.l)));
+  const mono = 'JetBrains Mono,ui-monospace,monospace';
+
+  // 1. Horizontal Grid + Right Price Axis
+  let gridSvg = '';
+  for (let g = 0; g <= 4; g++) {
+    const pv = lo + (span * g) / 4;
+    const gy = Y(pv).toFixed(1);
+    gridSvg += `<line x1="${pl}" y1="${gy}" x2="${xr}" y2="${gy}" stroke="rgba(148,163,184,0.10)" stroke-dasharray="2 3"/>`
+      + `<text x="${W - 4}" y="${(+gy + 3).toFixed(1)}" text-anchor="end" font-size="8.2" fill="#64748b" font-family="${mono}">${pf(pv)}</text>`;
+  }
+
+  // 2. Bottom Time Axis
+  let timeSvg = `<line x1="${pl}" y1="${yb}" x2="${xr}" y2="${yb}" stroke="rgba(148,163,184,0.18)"/>`;
+  [0, Math.floor(c.length * 0.35), Math.floor(c.length * 0.7), c.length - 1].forEach(idx => {
+    const q = c[idx]; if (!q || !q.t) return;
+    const tx = (pl + idx * step + step * 0.5).toFixed(1);
+    const tm = new Date(q.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    timeSvg += `<text x="${tx}" y="${H - 6}" text-anchor="middle" font-size="8" fill="#64748b" font-family="${mono}">${tm}</text>`;
   });
-  const maxB = Math.max(1, ...bins);
-  const vpSvg = bins.map((v, i) => {
-    const y1 = H - pb - ((i + 1) / 10) * (H - pt - pb);
-    const bh = (H - pt - pb) / 10 - 1.5;
-    const bw = (v / maxB) * 58;
-    return `<rect x="${pl}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, bh).toFixed(1)}" rx="1.5" fill="rgba(46,230,176,0.18)"/>`;
-  }).join('');
-  // Smooth EMA curve
-  let ema = c[0].c, pts = [];
-  c.forEach((q, i) => {
-    ema = ema * 0.8 + q.c * 0.2;
-    pts.push(`${(pl + i * step + step * 0.5).toFixed(1)},${Y(ema).toFixed(1)}`);
-  });
-  const emaLine = `<polyline fill="none" stroke="rgba(56,189,248,0.75)" stroke-width="1.6" points="${pts.join(' ')}"/>`;
-  // Candlesticks + bottom volume bars
-  const cw = Math.max(2.6, step * 0.52);
+
+  // 3. Real Volume Profile + POC Line
+  let vpSvg = '';
+  const A = (S.res && S.res.A) || Math.max(1e-4, span * 0.08);
+  const vpRes = (typeof vpFor === 'function') ? vpFor(cAll, c, A) : null;
+  if (vpRes && vpRes.rows && vpRes.rows.length) {
+    const mxV = Math.max(1e-6, ...vpRes.rows.map(r => r.v));
+    vpRes.rows.forEach(r => {
+      if (r.p < lo || r.p > hi) return;
+      const ry = Y(r.p), bw = (r.v / mxV) * 44;
+      const isPoc = Math.abs(r.p - vpRes.pocP) < A * 0.15;
+      vpSvg += `<rect x="${pl}" y="${(ry - 2).toFixed(1)}" width="${bw.toFixed(1)}" height="3.6" rx="1" fill="${isPoc ? 'rgba(250,204,21,0.55)' : 'rgba(56,189,248,0.18)'}"/>`;
+    });
+    if (isFinite(vpRes.pocP) && vpRes.pocP > lo && vpRes.pocP < hi) {
+      const py = Y(vpRes.pocP).toFixed(1);
+      vpSvg += `<line x1="${pl}" y1="${py}" x2="${xr}" y2="${py}" stroke="rgba(250,204,21,0.55)" stroke-width="0.9" stroke-dasharray="4 3"/><text x="${pl + 4}" y="${(+py - 2.5).toFixed(1)}" font-size="7.5" font-weight="700" fill="#fbbf24" font-family="${mono}">POC</text>`;
+    }
+  }
+
+  // 4. Real EMA 20 / EMA 50 & Session VWAP
+  let indSvg = '';
+  if (typeof emaOf === 'function' && cAll.length > 50) {
+    const off = cAll.length - c.length;
+    const e20 = emaOf(cAll, 20), e50 = emaOf(cAll, 50);
+    const mkLine = (arr, col, op) => {
+      const pts = c.map((_, i) => `${(pl + i * step + step * 0.5).toFixed(1)},${Y(arr[off + i]).toFixed(1)}`).join(' ');
+      return `<polyline fill="none" stroke="${col}" stroke-width="1.2" opacity="${op}" points="${pts}"/>`;
+    };
+    indSvg += mkLine(e50, '#38bdf8', '0.55') + mkLine(e20, '#f59e0b', '0.75');
+  }
+  if (typeof OF !== 'undefined' && OF.vwapBands && cAll.length > 10) {
+    try {
+      const vw = OF.vwapBands(cAll);
+      const off = cAll.length - c.length;
+      if (vw && vw.v) {
+        const vPts = c.map((_, i) => isFinite(vw.v[off + i]) ? `${(pl + i * step + step * 0.5).toFixed(1)},${Y(vw.v[off + i]).toFixed(1)}` : '').filter(Boolean).join(' ');
+        if (vPts) indSvg += `<polyline fill="none" stroke="#22d3ee" stroke-width="1.15" stroke-dasharray="3 2" opacity="0.8" points="${vPts}"/>`;
+      }
+    } catch (e) {}
+  }
+
+  // 5. True Red/Green Candlesticks + Bottom Real Volume Bars
+  const cw = Math.max(2.6, step * 0.62);
   const candlesSvg = c.map((q, i) => {
     const x = pl + i * step + step * 0.5;
     const up = q.c >= q.o;
-    const col = up ? '#2ee6b0' : '#38bdf8';
+    const col = up ? '#2ee6b0' : '#fb7185';
     const yO = Y(q.o), yC = Y(q.c), yH = Y(q.h), yL = Y(q.l);
-    const bt = Math.min(yO, yC), bh = Math.max(1.8, Math.abs(yO - yC));
-    const vh = ((q.v || 1) / maxV) * 16;
-    return `<rect x="${(x - cw * 0.45).toFixed(1)}" y="${(H - pb + 3 + (16 - vh)).toFixed(1)}" width="${(cw * 0.9).toFixed(1)}" height="${Math.max(1.5, vh).toFixed(1)}" rx="1" fill="${up ? 'rgba(46,230,176,0.45)' : 'rgba(56,189,248,0.35)'}"/>`
-      + `<line x1="${x.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1" stroke-opacity="0.75"/>`
-      + `<rect x="${(x - cw / 2).toFixed(1)}" y="${bt.toFixed(1)}" width="${cw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.2" fill="${col}" fill-opacity="${up ? '0.92' : '0.68'}"/>`;
+    const bt = Math.min(yO, yC), bh = Math.max(1.6, Math.abs(yO - yC));
+    const vRaw = q.v || Math.max(1e-6, q.h - q.l);
+    const vh = (vRaw / maxV) * 18;
+    return `<rect x="${(x - cw * 0.42).toFixed(1)}" y="${(yb - vh).toFixed(1)}" width="${(cw * 0.84).toFixed(1)}" height="${Math.max(1.5, vh).toFixed(1)}" rx="0.8" fill="${up ? 'rgba(46,230,176,0.32)' : 'rgba(251,113,133,0.32)'}"/>`
+      + `<line x1="${x.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1"/>`
+      + `<rect x="${(x - cw / 2).toFixed(1)}" y="${bt.toFixed(1)}" width="${cw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${col}" fill-opacity="0.92"/>`;
   }).join('');
-  // Floating Entry / SL / TP1 / TP2 tags
-  const tag = (lbl, val, col, bg, xSide) => {
+
+  // 6. Risk:Reward Box + Clean Right-Aligned Signal Tags + Live Price Axis Pill
+  let tagsSvg = '', rrBoxSvg = '';
+  const tag = (lbl, val, col, bg) => {
     if (!isFinite(val)) return '';
-    const y = Math.max(14, Math.min(H - pb - 8, Y(val)));
-    const tx = xSide === 'left' ? 14 : W - 118;
-    return `<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W - pr}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.55"/>`
-      + `<g transform="translate(${tx},${(y - 9).toFixed(1)})"><rect width="104" height="17" rx="5" fill="${bg}" stroke="${col}" stroke-width="0.8"/><text x="6" y="11.5" fill="#f1f5f9" font-size="9" font-weight="700" font-family="ui-monospace,monospace">${lbl}: ${pf(val)}</text></g>`;
+    const y = Math.max(12, Math.min(yb - 10, Y(val)));
+    return `<line x1="${pl}" y1="${y.toFixed(1)}" x2="${xr}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="0.9" stroke-dasharray="3 3" stroke-opacity="0.65"/>`
+      + `<g transform="translate(${(xr - 94).toFixed(1)},${(y - 8).toFixed(1)})"><rect width="92" height="15" rx="4" fill="${bg}" stroke="${col}" stroke-width="0.75"/><text x="5" y="10.5" fill="#f8fafc" font-size="8.2" font-weight="700" font-family="${mono}">${lbl} ${pf(val)}</text></g>`;
   };
-  let tagsSvg = '';
   if (s && !s.neutral && isFinite(s.entry)) {
     const slPx = s.tp1Hit ? (s.trailSL || s.entry) : s.sl;
-    tagsSvg = tag('ENTRY', s.entry, '#38bdf8', 'rgba(15,32,64,0.9)', 'left')
-      + tag('SL', slPx, '#fb7185', 'rgba(64,16,28,0.9)', 'left')
-      + tag('TP1', s.tp1, '#2ee6b0', 'rgba(12,48,42,0.9)', 'right')
-      + tag('TP2', s.tp2, '#2ee6b0', 'rgba(12,48,42,0.9)', 'right');
-  } else {
-    const lastC = c[c.length - 1];
-    tagsSvg = tag('LIVE', lastC.c, '#38bdf8', 'rgba(15,32,64,0.88)', 'right');
+    const yEnt = Y(s.entry), ySl = Y(slPx), yTp2 = Y(s.tp2);
+    const xLast = pl + (c.length - 1) * step + step * 0.5;
+    const boxX = Math.max(pl + 24, xLast - step * 4), boxW = Math.max(24, xr - boxX);
+    const rTop = Math.min(yEnt, ySl), rH = Math.max(2, Math.abs(ySl - yEnt));
+    const gTop = Math.min(yEnt, yTp2), gH = Math.max(2, Math.abs(yTp2 - yEnt));
+    rrBoxSvg = `<rect x="${boxX.toFixed(1)}" y="${rTop.toFixed(1)}" width="${boxW.toFixed(1)}" height="${rH.toFixed(1)}" rx="2.5" fill="rgba(251,113,133,0.14)" stroke="rgba(251,113,133,0.35)" stroke-width="0.7"/>`
+      + `<rect x="${boxX.toFixed(1)}" y="${gTop.toFixed(1)}" width="${boxW.toFixed(1)}" height="${gH.toFixed(1)}" rx="2.5" fill="rgba(46,230,176,0.13)" stroke="rgba(46,230,176,0.35)" stroke-width="0.7"/>`;
+    tagsSvg = tag('ENTRY', s.entry, '#38bdf8', 'rgba(15,32,64,0.92)')
+      + tag('SL', slPx, '#fb7185', 'rgba(64,16,28,0.92)')
+      + tag('TP1', s.tp1, '#2ee6b0', 'rgba(12,48,42,0.92)')
+      + tag('TP2', s.tp2, '#fbbf24', 'rgba(54,38,10,0.92)');
   }
-  const lx = (pl + (c.length - 1) * step + step * 0.5).toFixed(1), ly = Y(c[c.length - 1].c).toFixed(1);
-  tagsSvg += `<circle cx="${lx}" cy="${ly}" r="5" fill="#38bdf8" fill-opacity="0.25"/><circle cx="${lx}" cy="${ly}" r="2.4" fill="#e0f7ff"/>`;
-  return `<div class="hero-mini"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(56,189,248,0.08)"/><stop offset="100%" stop-color="rgba(6,9,17,0.02)"/></linearGradient></defs><rect width="${W}" height="${H}" rx="12" fill="url(#hmBg)"/>${vpSvg}${emaLine}${candlesSvg}${tagsSvg}</svg></div>`;
+  const lastC = c[c.length - 1], upNow = lastC.c >= lastC.o;
+  const lx = (pl + (c.length - 1) * step + step * 0.5).toFixed(1), ly = Y(lastC.c).toFixed(1);
+  const pCol = upNow ? '#10b981' : '#ef4444';
+  tagsSvg += `<line x1="${lx}" y1="${ly}" x2="${xr}" y2="${ly}" stroke="${pCol}" stroke-width="0.8" stroke-dasharray="2 2"/>`
+    + `<circle cx="${lx}" cy="${ly}" r="4.5" fill="${pCol}" fill-opacity="0.28"/><circle cx="${lx}" cy="${ly}" r="2.2" fill="#f8fafc"/>`
+    + `<rect x="${xr + 2}" y="${(+ly - 8).toFixed(1)}" width="${pr - 4}" height="16" rx="4" fill="${pCol}"/><text x="${W - 4}" y="${(+ly + 3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="800" fill="#fff" font-family="${mono}">${pf(lastC.c)}</text>`;
+
+  return `<div class="hero-mini"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" rx="12" fill="rgba(6,10,20,0.86)"/>${gridSvg}${timeSvg}${vpSvg}${rrBoxSvg}${indSvg}${candlesSvg}${tagsSvg}</svg></div>`;
 }
 function fastPulseHTML(s) {
   const c28 = (typeof S !== 'undefined' && S.candles && S.candles.length) ? S.candles.slice(-28) : [];
@@ -8448,7 +8708,7 @@ function renderFastSignal() {
 const el = $('#cxfast'); if (!el) return;
 if (window.__sigVis && !window.__sigVis('fast')) { el.hidden = true; el.style.display = 'none'; el.innerHTML = ''; return; }
 el.hidden = false; el.removeAttribute('hidden'); el.style.display = '';
-if (window.__fastPaidOk && !window.__fastPaidOk()) {
+if ((window.__fastPaidOk && !window.__fastPaidOk()) || window.__forceVipPicker) {
   const inf = window.__fastSubInfo || { plan: 'none', until: 0 };
   const expired = inf.until > 0 && inf.until <= Date.now();
   const bill = window.__billCfg || { bank: 'ABA Bank / KHQR', accName: '', accNum: '', tg: '', botToken: '', chatId: '', vipChatId: '', pWeek: 5, pMonth: 15, pYear: 120, qr: '' };
@@ -8462,7 +8722,7 @@ if (window.__fastPaidOk && !window.__fastPaidOk()) {
   const pend = window.__myPayPending;
   el.className = 'cxfast';
   el.innerHTML = `<div class="fast-lock">
-    <div class="fast-h" style="margin-bottom:0"><div class="fast-t"><b>🔒 Start Signal · សមាជិក VIP</b><span class="fast-sub">${expired ? '⚠ គម្រោងរបស់អ្នកបានផុតកំណត់ហើយ — សូមជ្រើសរើសគម្រោងដើម្បីបន្ត' : 'ជ្រើសរើសកញ្ចប់ណាមួយខាងក្រោម ដើម្បីបង្ហាញ QR Code និងទូទាត់ប្រាក់'}</span></div></div>
+    <div class="fast-h" style="margin-bottom:0"><div class="fast-t"><b>${window.__forceVipPicker ? '🔄 បន្តគម្រោង VIP' : '🔒 Start Signal · សមាជិក VIP'}</b><span class="fast-sub">${window.__forceVipPicker ? 'ជ្រើសរើសកញ្ចប់ខាងក្រោមដើម្បីបន្ថែមថ្ងៃ VIP របស់អ្នក' : (expired ? '⚠ គម្រោងរបស់អ្នកបានផុតកំណត់ហើយ — សូមជ្រើសរើសគម្រោងដើម្បីបន្ត' : 'ជ្រើសរើសកញ្ចប់ណាមួយខាងក្រោម ដើម្បីបង្ហាញ QR Code និងទូទាត់ប្រាក់')}</span></div>${window.__forceVipPicker ? '<button type="button" class="vtoggle" id="vip-back-sig">← ត្រឡប់ទៅ Signal</button>' : ''}</div>
     <div class="fast-plans">${plans.map(p => {
       const isSel = curP && p.id === curP.id;
       return `<button type="button" class="fast-pl ${p.pop ? 'pop' : ''} ${p.yr ? 'yr' : ''} ${isSel ? 'sel' : ''}" data-vip="${p.id}">
@@ -8473,6 +8733,13 @@ if (window.__fastPaidOk && !window.__fastPaidOk()) {
         <div class="pl-cta">${isSel ? '✓ កំពុងជ្រើសរើស' : 'ជ្រើសរើសទិញ →'}</div>
       </button>`;
     }).join('')}</div>
+    ${(() => {
+      const em = window.__curEmail || '';
+      if (!em) return '';
+      const rUrl = location.origin + location.pathname + '?ref=' + encodeURIComponent(em);
+      const rCnt = Number(window.__myRefCount || 0);
+      return `<div class="ref-card"><div class="ref-row"><b>🎁 ណែនាំមិត្តភក្តិ (+3 ថ្ងៃ VIP ឥតគិតថ្លៃ)</b><span style="color:var(--mut);font-size:11px">បានណែនាំ៖ ${rCnt} នាក់</span></div><span style="color:var(--mut);font-size:11.5px;line-height:1.45">ចែករំលែកលីងខាងក្រោម៖ មិត្តភក្តិទទួលបានសាកល្បង ២៤ ម៉ោង ហើយអ្នកទទួលបាន +៣ ថ្ងៃ VIP ពេលគាត់ជាវកញ្ចប់។</span><div class="ref-row"><code style="font-size:11px;color:#7dd3fc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px">${esc(rUrl)}</code><button type="button" class="ref-cp" id="fast-ref-cp">📋 Copy Link</button></div></div>`;
+    })()}
     ${pend ? `<div class="pay-box" style="border-color:rgba(245,158,11,.45)"><b style="color:var(--gold)">⏳ កំពុងរង់ចាំ Admin ផ្ទៀងផ្ទាត់ (${esc(pend.planLbl || pend.plan)} · $${Number(pend.amount || 0).toFixed(2)})</b><span style="font-size:12px;color:var(--mut)">លេខប្រតិបត្តិការ៖ <code>${esc(pend.txId || 'Slip')}</code> · ពេល Admin អនុម័ត មុខងារ Start Signal នឹងបើកដោយស្វ័យប្រវត្តិ។</span></div>` : (!curP ? `<div class="vip-pick-hint">👆 សូមចុចជ្រើសរើសកញ្ចប់ខាងលើ (ប្រចាំសប្តាហ៍ · ប្រចាំខែ · ប្រចាំឆ្នាំ) ដើម្បីបង្ហាញ QR Code បង់ប្រាក់</div>` : `<div class="pay-box">
       <div class="pay-head">
         <div><b style="font-size:14px">💳 ទូទាត់ប្រាក់៖ ${curP.lbl} (${curP.dur})</b><div style="font-size:12px;color:#fbbf24;font-weight:700;margin-top:2px">ទឹកប្រាក់ត្រូវបង់៖ $${curP.price.toFixed(2)}</div></div>
@@ -8502,6 +8769,13 @@ if (window.__fastPaidOk && !window.__fastPaidOk()) {
       renderFastSignal();
     };
   });
+  const rcp = $('#fast-ref-cp');
+  if (rcp && window.__curEmail) rcp.onclick = () => {
+    const rUrl = location.origin + location.pathname + '?ref=' + encodeURIComponent(window.__curEmail);
+    if (navigator.clipboard) navigator.clipboard.writeText(rUrl).then(() => toast('ចម្លងលីងណែនាំមិត្តភក្តិរួច ✓')).catch(() => {});
+  };
+  const bkSig = $('#vip-back-sig');
+  if (bkSig) bkSig.onclick = () => { window.__forceVipPicker = false; renderFastSignal(); };
   const chgBtn = $('#pay-chg-plan');
   if (chgBtn) chgBtn.onclick = () => { window.__selVipPlan = ''; renderFastSignal(); };
   const cpBtn = $('#pay-cp');
@@ -8544,9 +8818,55 @@ const _rawS = FAST.cur, s = (_rawS && _rawS.sym && typeof SYM !== 'undefined' &&
 const btTxt = (() => {
   if (window.__isAdmin || !window.__fastSubInfo || !window.__fastSubInfo.until || !isFinite(window.__fastSubInfo.until)) return '';
   const dLeft = Math.max(1, Math.ceil((window.__fastSubInfo.until - Date.now()) / 86400000));
-  const pMap = { weekly: 'ប្រចាំសប្តាហ៍', monthly: 'ប្រចាំខែ', yearly: 'ប្រចាំឆ្នាំ' };
+  const pMap = { trial: 'សាកល្បង 24h', weekly: 'ប្រចាំសប្តាហ៍', monthly: 'ប្រចាំខែ', yearly: 'ប្រចាំឆ្នាំ' };
   return ' · ✓ VIP ' + (pMap[window.__fastSubInfo.plan] || '') + ' (នៅសល់ ' + dLeft + ' ថ្ងៃ)';
 })();
+const vipExpBanner = (() => {
+  if (window.__isAdmin || !window.__fastSubInfo || !window.__fastSubInfo.until || !isFinite(window.__fastSubInfo.until)) return '';
+  const remMs = window.__fastSubInfo.until - Date.now();
+  if (remMs <= 0 || remMs > 24 * 3600000) return '';
+  const hrs = Math.floor(remMs / 3600000), mins = Math.max(1, Math.floor((remMs % 3600000) / 60000));
+  const isTr = window.__fastSubInfo.plan === 'trial';
+  return `<div class="vip-exp-banner"><div><b>⏳ ${isTr ? 'សាកល្បង 24h ជិតផុតកំណត់!' : 'គម្រោង VIP ជិតផុតកំណត់!'}</b> <span style="color:#fde68a">នៅសល់ ${hrs} ម៉ោង ${mins} នាទី</span></div><button type="button" id="vip-renew-btn">🔄 បន្ត VIP ឥឡូវ</button></div>`;
+})();
+const sentBarHTML = s => {
+  const sc = s && isFinite(s.score) ? Number(s.score) : 0;
+  const domImb = (s && s.dom && isFinite(s.dom.wImb)) ? s.dom.wImb : 0;
+  const bull = Math.max(18, Math.min(86, Math.round(50 + sc * 0.36 + domImb * 0.14)));
+  const bear = 100 - bull;
+  return `<div class="sent-bar-box"><div class="sent-bar-top"><span>📊 ទំនោរសហគមន៍ (${esc(SYM.id)})</span><span><b style="color:var(--up)">${bull}% BUY</b> · <b style="color:var(--dn)">${bear}% SELL</b></span></div><div class="sent-bar-track"><div class="sent-bar-fill" style="width:${bull}%"></div></div></div>`;
+};
+const fastExplainHTML = s => {
+  if (!s) return '';
+  const dg = s.diag, fs = Array.isArray(s.factors) ? s.factors : [];
+  const bullets = [];
+  const dirLbl = s.dir === 1 ? 'ទិសដៅ BUY ▲' : s.dir === -1 ? 'ទិសដៅ SELL ▼' : 'ស្ថានភាពរង់ចាំ';
+  const sessTxt = s.sessLbl ? ' · Session ' + esc(s.sessLbl) : '';
+  bullets.push(`<b>រចនាសម្ព័ន្ធ (${esc(s.regime || 'TREND')}${sessTxt}):</b> ${dirLbl}${s.sqBars >= 3 ? ` · មាន <b>Squeeze ${s.sqBars} ទៀន</b> ជិតផ្ទុះកម្លាំង` : ''}`);
+  if (dg) {
+    const trParts = [];
+    if (dg.ema && dg.ema.align) trParts.push('EMA 9/21/50 ស្របទិសគ្នា');
+    else if (dg.ema && dg.ema.tangled) trParts.push('EMA កំពុងរួមចូលគ្នា (ប្រយ័ត្ន Range)');
+    if (dg.adx && dg.adx.val >= 20) trParts.push(`ADX ${Math.round(dg.adx.val)} កម្លាំងនិន្នាការច្បាស់`);
+    if (dg.st) trParts.push(`SuperTrend ${dg.st.dir === 1 ? 'Bullish' : 'Bearish'}`);
+    if (trParts.length) bullets.push(`<b>Trend & Momentum:</b> ${trParts.join(' · ')}`);
+    const valParts = [];
+    if (dg.amt && dg.amt.pos) valParts.push(`តម្លៃនៅ <b>${esc(dg.amt.pos)}</b>`);
+    if (dg.av && dg.av.above != null) valParts.push(dg.av.above ? 'លើខ្សែ Session AVWAP ▲' : 'ក្រោមខ្សែ Session AVWAP ▼');
+    if (valParts.length) bullets.push(`<b>Volume & Value:</b> ${valParts.join(' · ')}`);
+  }
+  const ofHits = fs.filter(f => /Absorb|Trapped|CVD|Δ|IMB|Sweep|Failed|Pinch|nPOC/i.test(f.name)).slice(0, 3).map(f => esc(f.name));
+  if (s.dom && (s.dom.ok || s.dom.bad || s.dom.wall)) {
+    ofHits.push(`DOM ${s.dom.wImb >= 0 ? 'Bid +' : 'Ask '}${s.dom.wImb}%${s.dom.wall ? ' (Wall ' + pf(s.dom.wall) + ')' : ''}`);
+  }
+  if (ofHits.length) bullets.push(`<b>Order Flow & DOM:</b> ${ofHits.join(' · ')}`);
+  if (s.state === 'WAIT' || s.neutral) {
+    bullets.push(`<b>ការណែនាំ៖</b> ${(s.hi15 && s.lo15) ? `រង់ចាំទៀនបិទបំបែក <b>${pf(s.hi15)}</b> (BUY) ឬ <b>${pf(s.lo15)}</b> (SELL) ជាមួយ Delta ស្របទិស` : 'រង់ចាំពិន្ទុ និងកម្លាំង Order Flow បញ្ជាក់បន្ថែមមុនចូល'}`);
+  } else if (isFinite(s.entry) && isFinite(s.sl) && isFinite(s.tp1)) {
+    bullets.push(`<b>ផែនការគ្រប់គ្រងហានិភ័យ៖</b> ដាក់ SL នៅ <b>${pf(s.sl)}</b> · ពេលដល់ TP1 (<b>${pf(s.tp1)}</b>) គួរបិទ 50% រួចរំកិល SL មក BE`);
+  }
+  return `<div class="fast-ai-exp"><div class="fast-ai-exp-h"><span>🤖 AI Setup Explainer · ការវិភាគហេតុផល</span><span style="color:#94a3b8;font-weight:600">${s.grade ? 'Grade ' + esc(s.grade) : (s.score >= 0 ? '+' : '') + s.score + '/100'}</span></div><ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`;
+};
 const histHTML = '';
 const mdNow = FAST.getMode();
 const gateNow = store.get('fast_gate', 'fast');
@@ -8556,10 +8876,22 @@ const _remSec = _lastT ? Math.max(0, Math.floor((_lastT + _tfMs - Date.now()) / 
 const _cdTxt = _lastT ? (' · ⏱ ' + Math.floor(_remSec / 60) + ':' + String(_remSec % 60).padStart(2, '0')) : '';
 const _curTf = (typeof S !== 'undefined' && S.cfg && S.cfg.tf) ? S.cfg.tf : '15min';
 const tfRowHTML = `<div class="fast-tf-row" role="group" aria-label="Timeframe">${[['5min','M5'],['15min','M15'],['30min','M30'],['1h','H1'],['4h','H4']].map(([k,lbl]) => `<button type="button" class="fast-tf-b${_curTf===k?' on':''}" data-fasttf="${k}">${lbl}</button>`).join('')}</div>`;
-const modesHTML = tfRowHTML + `<div class="fast-modes" id="fast-modes">${Object.values(FAST.MODES).map(m => `<button type="button" class="fast-m ${m.id === mdNow.id ? 'on' : ''}" data-m="${m.id}">${m.lbl}</button>`).join('')}<button type="button" class="fast-m ${gateNow === 'strict' ? 'on' : ''}" id="fast-gate-btn" title="Strict: ទាមទារ 2+ Engines ឬ Grade A+">${gateNow === 'strict' ? '🛡 Strict (2+ Eng)' : '⚡ Fast Mode'}</button><button type="button" class="fast-m ${store.get('fast_sw', false) ? 'on' : ''}" id="fast-sw-btn" title="អនុញ្ញាតឱ្យចូលផ្សារពេលទីផ្សារ Sideways">${store.get('fast_sw', false) ? '〰️ Sideways: បើក' : '〰️ Sideways: បិទ'}</button><button type="button" class="fast-m ${store.get('fast_auto', true) ? 'on' : ''}" id="fast-auto-btn" title="ស្កេនស្វ័យប្រវត្តិពេលទៀនថ្មី ឬ Breakout">${store.get('fast_auto', true) ? '🔄 Auto-Scan: បើក' : '🔄 Auto-Scan: បិទ'}</button></div>`;
+const modesHTML = tfRowHTML + `<div class="fast-modes" id="fast-modes">${Object.values(FAST.MODES).map(m => `<button type="button" class="fast-m ${m.id === mdNow.id ? 'on' : ''}" data-m="${m.id}">${m.lbl}</button>`).join('')}<button type="button" class="fast-m ${gateNow === 'strict' ? 'on' : ''}" id="fast-gate-btn" title="Strict: ទាមទារ 2+ Engines ឬ Grade A+">${gateNow === 'strict' ? '🛡 Strict (2+ Eng)' : '⚡ Fast Mode'}</button><button type="button" class="fast-m ${store.get('fast_sw', false) ? 'on' : ''}" id="fast-sw-btn" title="អនុញ្ញាតឱ្យចូលផ្សារពេលទីផ្សារ Sideways">${store.get('fast_sw', false) ? '〰️ Sideways: បើក' : '〰️ Sideways: បិទ'}</button><button type="button" class="fast-m ${store.get('fast_auto', true) ? 'on' : ''}" id="fast-auto-btn" title="ស្កេនស្វ័យប្រវត្តិពេលទៀនថ្មី ឬ Breakout">${store.get('fast_auto', true) ? '🔄 Auto-Scan: បើក' : '🔄 Auto-Scan: បិទ'}</button><button type="button" class="fast-m" id="fast-jrn-btn" title="កំណត់ត្រា Trade & Equity Curve">📊 Journal</button></div>`;
 const bindModes = () => {
   el.querySelectorAll('[data-fasttf]').forEach(btn => { btn.onclick = () => { const tf = btn.getAttribute('data-fasttf'); const b = document.querySelector('.tfb[data-tf="' + tf + '"]'); if (b) b.click(); }; });
   el.querySelectorAll('.fast-m[data-m]').forEach(btn => { btn.onclick = () => FAST.setMode(btn.getAttribute('data-m')); });
+  el.querySelectorAll('.sig-tab[data-st]').forEach(tb => {
+    tb.onclick = () => {
+      const k = tb.getAttribute('data-st');
+      window.__sigSubTab = k;
+      el.querySelectorAll('.sig-tab[data-st]').forEach(x => x.classList.toggle('on', x.getAttribute('data-st') === k));
+      el.querySelectorAll('.sig-pane[data-sp]').forEach(p => { p.hidden = p.getAttribute('data-sp') !== k; });
+    };
+  });
+  const jrnBtn = $('#fast-jrn-btn');
+  if (jrnBtn && window.__openTradeJournal) jrnBtn.onclick = () => window.__openTradeJournal();
+  const rnw = $('#vip-renew-btn');
+  if (rnw) rnw.onclick = () => { window.__forceVipPicker = true; renderFastSignal(); };
   const gb = $('#fast-gate-btn');
   if (gb) gb.onclick = () => { store.set('fast_gate', store.get('fast_gate', 'fast') === 'strict' ? 'fast' : 'strict'); renderFastSignal(); };
   const swb = $('#fast-sw-btn');
@@ -8573,7 +8905,7 @@ el.innerHTML = `${(() => {
   const _lpx = (S.candles && S.candles.length) ? S.candles[S.candles.length - 1].c : 0;
   const _fpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _lpx;
   const _chg = _fpx > 0 ? ((_lpx - _fpx) / _fpx * 100) : 0;
-  return `<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL · ${esc(SYM.name)} · READY</small><div class="hero-px-row"><b class="hero-px">${_lpx ? pf(_lpx) : '—'}</b><span class="hero-chg ${_chg >= 0 ? 'up' : 'dn'}">${_chg >= 0 ? '+' : ''}${_chg.toFixed(2)}%</span></div><span class="fast-sub">${esc(mdNow.sub)}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ Start Signal</button></div></div>${modesHTML}${fastMiniChartSVG(null)}${fastPulseHTML(null)}<details class="fast-opt"><summary>⚙ កត្តាវិភាគ &amp; ការគណនា (Risk)</summary>${btPill}${riskBar}</details>${histHTML}`;
+  return `${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL · ${esc(SYM.name)} · READY</small><div class="hero-px-row"><b class="hero-px">${_lpx ? pf(_lpx) : '—'}</b><span class="hero-chg ${_chg >= 0 ? 'up' : 'dn'}">${_chg >= 0 ? '+' : ''}${_chg.toFixed(2)}%</span></div><span class="fast-sub">${esc(mdNow.sub)}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ Start Signal</button></div></div>${modesHTML}${fastMiniChartSVG(null)}${fastPulseHTML(null)}${sentBarHTML(null)}<details class="fast-opt"><summary>⚙ កត្តាវិភាគ &amp; ការគណនា (Risk)</summary>${btPill}${riskBar}</details>${histHTML}`;
 })()}`;
 const b = $('#fast-start'); if (b) b.onclick = () => FAST.start();
 bindModes(); bindFastRisk(el);
@@ -8585,8 +8917,20 @@ const trigTxt = (s.hi15 && s.lo15) ? `រង់ចាំ Breakout លើ <b>${pf
 const _wlpx = (S.candles && S.candles.length) ? S.candles[S.candles.length - 1].c : 0;
 const _wfpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _wlpx;
 const _wchg = _wfpx > 0 ? ((_wlpx - _wfpx) / _wfpx * 100) : 0;
-el.innerHTML = `<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · WAIT</small><div class="hero-px-row"><b class="hero-px">${_wlpx ? pf(_wlpx) : '—'}</b><span class="hero-chg ${_wchg >= 0 ? 'up' : 'dn'}">${_wchg >= 0 ? '+' : ''}${_wchg.toFixed(2)}%</span></div><span class="fast-sub">${esc(s.waitReason || ('ពិន្ទុ ' + s.score + '/100 មិនទាន់គ្រប់លក្ខខណ្ឌ'))}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ ស្កេនម្តងទៀត</button>${window.__isAdmin ? '<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>' : ''}</div></div>${!s.active ? modesHTML : ''}
-${fastMiniChartSVG(s)}${fastPulseHTML(s)}${(s.checks && s.checks.length) ? `<div class="fast-pills" style="margin:6px 0 2px">${s.checks.map(ck => `<span class="fast-p ${ck.ok ? 'up' : 'dn'}">${ck.ok ? '✓' : '✕'} ${esc(ck.lbl)}</span>`).join('')}</div>` : ''}<p style="margin:4px 0 0;font-size:11.5px;color:var(--mut);line-height:1.45">🛡 <b>ការពារការចូលខុស៖</b> ${trigTxt}។</p><details class="fast-opt"><summary>⚙ កត្តាវិភាគ &amp; ការគណនា (${s.factors.length} កត្តា · Risk)</summary>${riskBar}<div class="fast-pills" style="margin-bottom:4px">
+el.innerHTML = `${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · WAIT</small><div class="hero-px-row"><b class="hero-px">${_wlpx ? pf(_wlpx) : '—'}</b><span class="hero-chg ${_wchg >= 0 ? 'up' : 'dn'}">${_wchg >= 0 ? '+' : ''}${_wchg.toFixed(2)}%</span></div><span class="fast-sub">${esc(s.waitReason || ('ពិន្ទុ ' + s.score + '/100 មិនទាន់គ្រប់លក្ខខណ្ឌ'))}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ ស្កេនម្តងទៀត</button>${window.__isAdmin ? '<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>' : ''}</div></div>${!s.active ? modesHTML : ''}
+${fastMiniChartSVG(s)}<div class="sig-tabs" data-sig-tabs><button type="button" class="sig-tab ${(window.__sigSubTab||'pulse')==='pulse'?'on':''}" data-st="pulse">📡 Pulse &amp; Sentiment</button><button type="button" class="sig-tab ${(window.__sigSubTab||'pulse')==='ai'?'on':''}" data-st="ai">🤖 AI Explainer</button></div>
+<div class="sig-pane" data-sp="pulse" ${(window.__sigSubTab||'pulse')==='pulse'?'':'hidden'}>${fastPulseHTML(s)}${sentBarHTML(s)}</div>
+<div class="sig-pane" data-sp="ai" ${(window.__sigSubTab||'pulse')==='ai'?'':'hidden'}>${fastExplainHTML(s)}</div>${(() => {
+  const absSc = Math.abs(Number(s.score || 0));
+  if (absSc < 55) return '';
+  const dirTxt = s.dir === 1 ? 'ទំនោរ BUY ▲' : s.dir === -1 ? 'ទំនោរ SELL ▼' : 'កំពុងសន្សំកម្លាំង';
+  const curBarT = (S.candles && S.candles.length) ? S.candles[S.candles.length - 1].t : 0;
+  if (absSc >= 65 && curBarT && window.__lastPreAlertBar !== curBarT) {
+    window.__lastPreAlertBar = curBarT;
+    if (store.get('snd', false) && typeof beep === 'function') { try { beep(660, 0.08); } catch (e) {} }
+  }
+  return `<div class="fast-pre-alert"><div><b>⚡ Setup ជិតរួចរាល់ (${absSc}/100 · ${dirTxt})</b><small>ត្រៀម Lot (${_rsk}% / $${_bal}) និងបើក MT4/MT5 រង់ចាំ — ខ្វះតែការបញ្ជាក់ Breakout ឬ Delta បន្តិចទៀត!</small></div><span class="fast-p" style="border-color:rgba(250,204,21,.5);color:#fef08a;white-space:nowrap">PRE-ALERT</span></div>`;
+})()}${(s.checks && s.checks.length) ? `<div class="fast-pills" style="margin:6px 0 2px">${s.checks.map(ck => `<span class="fast-p ${ck.ok ? 'up' : 'dn'}">${ck.ok ? '✓' : '✕'} ${esc(ck.lbl)}</span>`).join('')}</div>` : ''}<p style="margin:4px 0 0;font-size:11.5px;color:var(--mut);line-height:1.45">🛡 <b>ការពារការចូលខុស៖</b> ${trigTxt}។</p><details class="fast-opt"><summary>⚙ កត្តាវិភាគ &amp; ការគណនា (${s.factors.length} កត្តា · Risk)</summary>${riskBar}<div class="fast-pills" style="margin-bottom:4px">
   <span class="fast-p" style="border-color:var(--acc);color:var(--acc)">📡 ${esc(s.regime || 'TREND')}${s.sessLbl ? ' · ' + esc(s.sessLbl) : ''} · KER ${(s.ker || 0).toFixed(2)} · CHOP ${Math.round(s.chop || 50)}${s.sqBars >= 3 ? (' · 🔥 Squeeze ' + s.sqBars + 'b') : ''}</span>
   ${(() => {
       const dg = s.diag; if (!dg) return '';
@@ -8630,7 +8974,7 @@ el.className = 'cxfast ' + (buy ? 'buy' : 'sell');
 const _alpx = lastPx || s.entry;
 const _afpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _alpx;
 const _achg = _afpx > 0 ? ((_alpx - _afpx) / _afpx * 100) : 0;
-el.innerHTML = `<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · ${s.active ? 'ACTIVE' : esc(s.state)}</small><div class="hero-px-row"><b class="hero-px">${pf(_alpx)}</b><span class="hero-chg ${_achg >= 0 ? 'up' : 'dn'}">${_achg >= 0 ? '+' : ''}${_achg.toFixed(2)}%</span></div><span class="fast-sub">${strTxt} · ${stTxt}${btTxt}</span></div><div class="fast-acts">${s.active ? (`<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">🔒 កំពុងតាមដាន</span>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">■ លុប &amp; ទាញថ្មី</button>` : '')) : (`<button type="button" class="fast-btn" id="fast-start">▶ Start Signal ថ្មី</button>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>` : ''))}<button type="button" class="fast-btn cp" id="fast-cp">📋 Copy</button>${(window.__isAdmin && window.__billCfg && window.__billCfg.vipChatId) ? '<button type="button" class="fast-btn sec" id="fast-vip-send" title="ផ្ញើចូល Telegram VIP Group">📨 VIP</button>' : ''}</div></div>
+el.innerHTML = `${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · ${s.active ? 'ACTIVE' : esc(s.state)}</small><div class="hero-px-row"><b class="hero-px">${pf(_alpx)}</b><span class="hero-chg ${_achg >= 0 ? 'up' : 'dn'}">${_achg >= 0 ? '+' : ''}${_achg.toFixed(2)}%</span></div><span class="fast-sub">${strTxt} · ${stTxt}${btTxt}</span></div><div class="fast-acts">${s.active ? (`<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">🔒 កំពុងតាមដាន</span>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">■ លុប &amp; ទាញថ្មី</button>` : '')) : (`<button type="button" class="fast-btn" id="fast-start">▶ Start Signal ថ្មី</button>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>` : ''))}<button type="button" class="fast-btn cp" id="fast-cp">📋 Copy</button><button type="button" class="fast-btn sec" id="fast-share-btn" title="បង្កើតរូបភាព Share Card">📸 Share</button>${(window.__isAdmin && window.__billCfg && window.__billCfg.vipChatId) ? '<button type="button" class="fast-btn sec" id="fast-vip-send" title="ផ្ញើចូល Telegram VIP Group">📨 VIP</button>' : ''}</div></div>
 ${(() => {
     const c = S.candles; if (!c || c.length < 40) return '';
     const mtfD = (min) => {
@@ -8699,12 +9043,15 @@ ${(() => {
   </div>`;
   return `<div class="fast-pnl"><span>Risk <b class="dn">-$${riskUsd.toFixed(2)}</b> · TP2 <b class="gd">+$${(riskUsd * parseFloat(rr2)).toFixed(2)}</b></span>${domLine}<span style="color:${liveUsd >= 0 ? 'var(--up)' : 'var(--dn)'}">Live: <b>${liveUsd >= 0 ? '+' : ''}$${liveUsd.toFixed(2)} (${liveR >= 0 ? '+' : ''}${liveR.toFixed(2)}R)</b></span></div>${jHtml}`;
 })()}
-<div class="fast-grid">
-<div class="fast-kv"><i>Entry (${s.isLimit ? 'Pullback Limit' : 'Market'})</i><b>${pf(s.entry)}</b></div>
-<div class="fast-kv"><i>Stop Loss (SL)</i><b class="dn">${pf(s.tp1Hit ? (s.trailSL || s.entry) : s.sl)}</b></div>
-<div class="fast-kv"><i>TP1 (1:${(s.tp1R || 1).toFixed(1)}R)</i><b class="up">${pf(s.tp1)}</b></div>
-<div class="fast-kv"><i>TP2 (1:${rr2}R Liq)</i><b class="gd">${pf(s.tp2)}</b></div>
+${fastMiniChartSVG(s)}<div class="fast-grid">
+<div class="fast-kv cp-kv" data-copy-lbl="Entry" data-copy-px="${pf(s.entry)}" title="ចុចដើម្បី Copy Entry"><i>Entry (${s.isLimit ? 'Pullback Limit' : 'Market'})</i><b>${pf(s.entry)}</b></div>
+<div class="fast-kv cp-kv" data-copy-lbl="SL" data-copy-px="${pf(s.tp1Hit ? (s.trailSL || s.entry) : s.sl)}" title="ចុចដើម្បី Copy SL"><i>Stop Loss (SL)</i><b class="dn">${pf(s.tp1Hit ? (s.trailSL || s.entry) : s.sl)}</b></div>
+<div class="fast-kv cp-kv" data-copy-lbl="TP1" data-copy-px="${pf(s.tp1)}" title="ចុចដើម្បី Copy TP1"><i>TP1 (1:${(s.tp1R || 1).toFixed(1)}R)</i><b class="up">${pf(s.tp1)}</b></div>
+<div class="fast-kv cp-kv" data-copy-lbl="TP2" data-copy-px="${pf(s.tp2)}" title="ចុចដើម្បី Copy TP2"><i>TP2 (1:${rr2}R Liq)</i><b class="gd">${pf(s.tp2)}</b></div>
 </div>
+  <div class="sig-tabs" data-sig-tabs><button type="button" class="sig-tab ${(window.__sigSubTab||'ai')==='ai'?'on':''}" data-st="ai">🤖 AI Explainer</button><button type="button" class="sig-tab ${(window.__sigSubTab||'ai')==='pulse'?'on':''}" data-st="pulse">📡 Pulse &amp; Sentiment</button></div>
+  <div class="sig-pane" data-sp="ai" ${(window.__sigSubTab||'ai')==='ai'?'':'hidden'}>${fastExplainHTML(s)}</div>
+  <div class="sig-pane" data-sp="pulse" ${(window.__sigSubTab||'ai')==='pulse'?'':'hidden'}>${fastPulseHTML(s)}${sentBarHTML(s)}</div>
 ${riskBar}<div class="fast-pills" style="margin-bottom:4px">
   <span class="fast-p" style="border-color:var(--acc);color:var(--acc)">📡 ${esc(s.regime || 'TREND')}${s.sessLbl ? ' · ' + esc(s.sessLbl) : ''} · KER ${(s.ker || 0).toFixed(2)} · CHOP ${Math.round(s.chop || 50)}${s.sqBars >= 3 ? (' · 🔥 Squeeze ' + s.sqBars + 'b') : ''}</span>
   ${(() => {
@@ -8741,6 +9088,17 @@ if (bcp) bcp.onclick = () => {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('ចម្លង Order Ticket រួច ✓')).catch(() => toast(txt));
   else toast(txt);
 };
+el.querySelectorAll('[data-copy-px]').forEach(card => {
+  card.onclick = () => {
+    const val = card.getAttribute('data-copy-px') || '';
+    const lbl = card.getAttribute('data-copy-lbl') || 'Price';
+    if (!val) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(() => toast('ចម្លង ' + lbl + ': ' + val + ' រួច ✓')).catch(() => toast(lbl + ': ' + val));
+    else toast(lbl + ': ' + val);
+  };
+});
+const fsh = $('#fast-share-btn');
+if (fsh && window.__makeShareCard) fsh.onclick = () => window.__makeShareCard(s);
 const bv = $('#fast-vip-send');
 if (bv && window.__sendVipSignalTG) bv.onclick = () => {
   if (window.__tgSentVip) window.__tgSentVip.delete((s.ts || 0) + ':START:' + (s.state || ''));
@@ -9173,7 +9531,8 @@ if (typeof OF !== 'undefined' && OF.barInfo && S.res) {
 const bi = OF.barInfo(S.candles, i, S.res.A);
 const f0 = v => { const av = Math.abs(v); if (av < 0.005) return '0'; if (av >= 1000) return (v / 1000).toFixed(1) + 'k'; if (av >= 10) return Math.round(v); return v.toFixed(1); };
 const bPct = bi.vol > 0 ? Math.round((bi.ask / bi.vol) * 100) : 50;
-ofTxt = ` &nbsp;|&nbsp; Vol <b>${f0(bi.vol)}</b> · <span style="color:${bi.delta >= 0 ? 'var(--up)' : 'var(--dn)'}">Δ${bi.delta > 0 ? '+' : ''}${f0(bi.delta)}</span> · <span style="color:#94a3b8">${bPct}%B</span>`;
+const dPctX = bi.vol > 0 ? Math.round((bi.delta / bi.vol) * 100) : 0;
+ofTxt = ` &nbsp;|&nbsp; Vol <b>${f0(bi.vol)}</b> · <span style="color:${bi.delta >= 0 ? 'var(--up)' : 'var(--dn)'}">Δ${bi.delta > 0 ? '+' : ''}${f0(bi.delta)} (${dPctX >= 0 ? '+' : ''}${dPctX}%)</span> · <span style="color:#94a3b8">${bPct}%B</span>`;
 }
 if (xt) xt.innerHTML = `<b>${NYF2(k.t)} NY</b> · ${PPF(k.t)} KH &nbsp; O ${pf(k.o, 2)} &nbsp; H ${pf(k.h, 2)} &nbsp; L ${pf(k.l, 2)} &nbsp; C ${pf(k.c, 2)} &nbsp; <span style="color:${k.c >= k.o ? 'var(--up)' : 'var(--dn)'}">${k.c >= k.o ? '+' : ''}${(k.c - k.o).toFixed(2)}</span>${ofTxt}`; };
 const clr = () => { const x = box.querySelector('#xh'), t = box.querySelector('#xh-t'); if (x) x.style.display = 'none'; if (t) t.textContent = ''; };
@@ -9574,10 +9933,35 @@ function subOwnAllowed(email) {
   unsubOwn = onSnapshot(doc(db, 'allowed', norm(email)), snap => {
     if (!snap.exists() || snap.data().active === false) { logout(); return; }
     const d = snap.data() || {};
-    window.__fastSubInfo = { plan: d.fastPlan || 'none', until: Number(d.fastUntil || 0) }; if (window.__fastPaidOk()) { window.__myPayPending = null; try { localStorage.removeItem('fast_pay_pend_' + norm(email)); } catch (e) { } }
+    window.__fastSubInfo = { plan: d.fastPlan || 'none', until: Number(d.fastUntil || 0) };
+    if (d.prefs && typeof d.prefs === 'object' && !window.__prefsHydrated) {
+      window.__prefsHydrated = true;
+      try {
+        const lTs = Number(localStorage.getItem('of_prefs_ts') || 0);
+        if (Number(d.prefsTs || 0) > lTs) {
+          Object.entries(d.prefs).forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v)));
+          localStorage.setItem('of_prefs_ts', String(d.prefsTs));
+        }
+      } catch (e) {}
+    } window.__myRefCount = Number(d.refCount || 0); if (window.__fastPaidOk()) { window.__myPayPending = null; try { localStorage.removeItem('fast_pay_pend_' + norm(email)); } catch (e) { } }
     try { if (window.refreshAllSignals) window.refreshAllSignals(); else if (window.renderFastSignal) window.renderFastSignal(); } catch (e) { }
   }, () => { });
 }
+let _syncTm = null;
+window.__cloudSyncSave = () => {
+  if (!cur || !cur.email) return;
+  clearTimeout(_syncTm);
+  _syncTm = setTimeout(async () => {
+    try {
+      const keys = ['tf','cht','ofbal','ofrisk','fast_mode','fast_gate','chliq','chz','chp','chheat','chabs','chtape','chstat','chvp2','chvwap','che','chcvd','chrsi'];
+      const prefs = {};
+      keys.forEach(k => { const v = localStorage.getItem(k); if (v != null) try { prefs[k] = JSON.parse(v); } catch (e) { prefs[k] = v; } });
+      const ts = Date.now();
+      localStorage.setItem('of_prefs_ts', String(ts));
+      await setDoc(doc(db, 'allowed', norm(cur.email)), { prefs, prefsTs: ts }, { merge: true });
+    } catch (e) {}
+  }, 2500);
+};
 window.__sigCfg = { ict: true, of: true, fast: true };
 window.__sigVis = k => !!window.__isAdmin || !window.__sigCfg || window.__sigCfg[k] !== false;
 function subSigCfg() {
@@ -9665,15 +10049,50 @@ async function roleOf(u) {
 }
 const noperm = () => MSG.noperm + ' [' + lastErr + ' · ' + (auth.currentUser ? auth.currentUser.email : '') + ']';
 
+try {
+  const _rp = new URLSearchParams(location.search).get('ref');
+  if (_rp && isGmail(norm(_rp))) localStorage.setItem('of_ref_by', norm(_rp));
+} catch (e) { }
+
+async function rewardReferrerIfAny(buyerEmail) {
+  try {
+    const bRef = doc(db, 'allowed', norm(buyerEmail)), bSnap = await getDoc(bRef);
+    if (!bSnap.exists()) return;
+    const bd = bSnap.data() || {};
+    const rb = norm(bd.referredBy || '');
+    if (!rb || bd.refRewarded || rb === norm(buyerEmail)) return;
+    const rRef = doc(db, 'allowed', rb), rSnap = await getDoc(rRef);
+    if (rSnap.exists()) {
+      const rd = rSnap.data() || {};
+      const rBase = Math.max(Date.now(), Number(rd.fastUntil || 0));
+      const nextPlan = (rd.fastPlan && rd.fastPlan !== 'none' && rd.fastPlan !== 'trial') ? rd.fastPlan : 'weekly';
+      await setDoc(rRef, { fastPlan: nextPlan, fastUntil: rBase + 3 * 86400000, refCount: Number(rd.refCount || 0) + 1 }, { merge: true });
+    }
+    await setDoc(bRef, { refRewarded: true }, { merge: true });
+  } catch (e) { }
+}
+
 async function activateVerifiedUser(u) {
   const email = norm(u.email);
-  await setDoc(doc(db, 'allowed', email), {
-    email,
-    active: true,
-    selfSignup: true,
-    verified: true,
-    createdAt: Date.now()
-  }, { merge: true });
+  const uRef = doc(db, 'allowed', email);
+  let exData = null;
+  try { const ex = await getDoc(uRef); if (ex.exists()) exData = ex.data() || {}; } catch (e) { }
+  const payload = { email, active: true, selfSignup: true, verified: true };
+  if (!exData) {
+    payload.createdAt = Date.now();
+    payload.fastPlan = 'trial';
+    payload.fastUntil = Date.now() + 86400000;
+    payload.trialUsed = true;
+    try {
+      const rb = norm(localStorage.getItem('of_ref_by') || '');
+      if (rb && isGmail(rb) && rb !== email) { payload.referredBy = rb; payload.refRewarded = false; }
+    } catch (e) { }
+  } else if (!exData.trialUsed && (!exData.fastPlan || exData.fastPlan === 'none') && !(Number(exData.fastUntil || 0) > 0)) {
+    payload.fastPlan = 'trial';
+    payload.fastUntil = Date.now() + 86400000;
+    payload.trialUsed = true;
+  }
+  await setDoc(uRef, payload, { merge: true });
   return await roleOf(u);
 }
 
@@ -9776,6 +10195,8 @@ function renderGate(mode = 'login', pendingUser = null, prefillEmail = '') {
   const pwWrap = mkPw(pw);
   const pw2 = isSignUp ? el('input', { type: 'password', autocomplete: 'new-password', placeholder: 'វាយលេខសម្ងាត់ម្តងទៀត', required: '' }) : null;
   const pw2Wrap = pw2 ? mkPw(pw2) : null;
+  let refDef = ''; try { refDef = localStorage.getItem('of_ref_by') || ''; } catch (e) { }
+  const refIn = isSignUp ? el('input', { type: 'email', placeholder: 'Gmail អ្នកណែនាំ (បើមាន)', value: refDef }) : null;
   const btn = el('button', { class: 'btn', type: 'submit' }, isSignUp ? 'បង្កើតគណនី & ផ្ញើសារផ្ទៀងផ្ទាត់' : 'ចូលប្រើ');
   const forgot = !isSignUp ? el('button', { type: 'button', style: 'background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;margin-top:12px;width:100%;cursor:pointer;text-decoration:underline', onclick: async () => {
     const e = norm(em.value); if (!isGmail(e)) return say('បញ្ចូល Gmail របស់អ្នកជាមុន។');
@@ -9789,7 +10210,7 @@ function renderGate(mode = 'login', pendingUser = null, prefillEmail = '') {
     el('label', {}, 'Gmail'), em,
     el('label', {}, isSignUp ? 'លេខសម្ងាត់ (យ៉ាងតិច ៨ តួ)' : 'លេខសម្ងាត់'), pwWrap
   ];
-  if (isSignUp) children.push(el('label', {}, 'បញ្ជាក់លេខសម្ងាត់'), pw2Wrap);
+  if (isSignUp) children.push(el('label', {}, 'បញ្ជាក់លេខសម្ងាត់'), pw2Wrap, el('label', {}, '🎁 អ្នកណែនាំ (បើមាន · សាកល្បង VIP 24h)'), refIn);
   children.push(btn, msg, forgot);
   const form = el('form', { class: 'gcard', novalidate: '' }, ...children);
   form.onsubmit = async ev => {
@@ -9803,6 +10224,9 @@ function renderGate(mode = 'login', pendingUser = null, prefillEmail = '') {
       btn.disabled = true; authChecking = true; say('កំពុងបង្កើតគណនី និងផ្ញើសារផ្ទៀងផ្ទាត់…', true);
       try {
         try { await setPersistence(auth, browserLocalPersistence); } catch (pe) { }
+        if (refIn && norm(refIn.value) && isGmail(norm(refIn.value)) && norm(refIn.value) !== e) {
+          try { localStorage.setItem('of_ref_by', norm(refIn.value)); } catch (re) { }
+        }
         const c = await createUserWithEmailAndPassword(auth, e, p);
         try { await sendEmailVerification(c.user); } catch (ve) { }
         authChecking = false;
@@ -9874,6 +10298,7 @@ function enter(u, role) {
   try { if (window.FAST) { if (window.FAST.reloadSym) window.FAST.reloadSym(); if (window.FAST.syncSub) window.FAST.syncSub(); } if (window.renderFastSignal) window.renderFastSignal(); } catch (e) { }
   if (!started) { started = true; window.startApp(); } else if (window.refreshView) window.refreshView();
   window.dispatchEvent(new Event('resize'));
+  try { if (!localStorage.getItem('of_onboard_v1') && typeof window.openOnboarding === 'function') setTimeout(window.openOnboarding, 650); } catch (e) { }
 }
 async function logout() {
   const c = $('#who'), br = document.querySelector('.top .brand');
@@ -9999,7 +10424,7 @@ function mountAdmin() {
         const now = Date.now(), until = Number(u.fastUntil || 0), plan = u.fastPlan || 'none';
         const activeVip = plan !== 'none' && until > now;
         const expiredVip = plan !== 'none' && until > 0 && until <= now;
-        const pLbl = { weekly: 'សប្តាហ៍', monthly: 'ខែ', yearly: 'ឆ្នាំ' }[plan] || 'VIP';
+        const pLbl = { trial: 'សាកល្បង 24h', weekly: 'សប្តាហ៍', monthly: 'ខែ', yearly: 'ឆ្នាំ' }[plan] || 'VIP';
         const dLeft = activeVip ? Math.max(1, Math.ceil((until - now) / 86400000)) : 0;
         const badgeCls = activeVip ? 'on' : expiredVip ? 'exp' : 'off';
         const badgeTxt = activeVip ? ('✓ ' + pLbl + ' · នៅសល់ ' + dLeft + ' ថ្ងៃ (' + new Date(until).toLocaleDateString('en-GB') + ')') : expiredVip ? '⚠ ផុតកំណត់' : 'មិនទាន់បង់ប្រាក់';
@@ -10022,7 +10447,7 @@ function mountAdmin() {
               try {
                 const base = Math.max(Date.now(), Number(u.fastUntil || 0));
                 await updateDoc(doc(db, 'allowed', id), { fastPlan: pendReq.plan || 'monthly', fastUntil: base + (Number(pendReq.days || 30) * 86400000) });
-                await updateDoc(doc(db, 'history', pendReq._id), { status: 'approved', approvedAt: Date.now() });
+                await updateDoc(doc(db, 'history', pendReq._id), { status: 'approved', approvedAt: Date.now() }); await rewardReferrerIfAny(u.email);
                 say('✓ Confirm បង់ប្រាក់ $' + Number(pendReq.amount || 0).toFixed(2) + ' និងបើក VIP ឱ្យ ' + u.email + ' រួចរាល់!', true);
               } catch (e) { say('Confirm មិនបាន៖ ' + ((e && e.code) || 'error')); bt.disabled = false; }
             } }, '✓ Confirm ($' + Number(pendReq.amount || 0).toFixed(2) + ')'),
@@ -10122,7 +10547,7 @@ function mountAdmin() {
                 const prevU = uSnap.exists() ? Number(uSnap.data().fastUntil || 0) : 0;
                 const base = Math.max(Date.now(), prevU);
                 await setDoc(uRef, { email: norm(r.email), active: true, fastPlan: r.plan || 'monthly', fastUntil: base + (Number(r.days || 30) * 86400000) }, { merge: true });
-                await updateDoc(doc(db, 'history', r._id), { status: 'approved', approvedAt: Date.now() });
+                await updateDoc(doc(db, 'history', r._id), { status: 'approved', approvedAt: Date.now() }); await rewardReferrerIfAny(r.email);
                 qMsg.className = 'gmsg ok'; qMsg.textContent = 'បានអនុម័ត និងបើក VIP ឱ្យ ' + r.email + ' ✓';
               } catch (e) { qMsg.className = 'gmsg err'; qMsg.textContent = 'អនុម័តមិនបាន។'; bt.disabled = false; }
             } }, '✓ អនុម័ត & បើក VIP'),
@@ -10259,7 +10684,42 @@ function mountAdmin() {
     })(),
     el('div', { class: 'card', style: 'margin-top:14px' }, el('h3', { style: 'margin:0 0 10px' }, 'Twelve Data API key'), key, el('div', { style: 'margin-top:10px' }, ksave), kmsg));
   $('#v-settings').after(sec);
+  const dashBox = el('div', { id: 'adm-dash-wrap' });
+  sec.insertBefore(dashBox, sec.querySelector('.adm-card, table') ? sec.querySelector('.adm-card, table').parentNode : sec.children[1]);
   const renderRows = () => {
+    const now = Date.now(), bCfg = window.__billCfg || { pWeek: 5, pMonth: 15, pYear: 120 };
+    let paidCnt = 0, trialCnt = 0, revEst = 0;
+    allowedDocs.forEach(d => {
+      const x = d.data() || {}, pl = x.fastPlan || 'none', un = Number(x.fastUntil || 0);
+      if (un > now) {
+        if (pl === 'trial') trialCnt++;
+        else if (pl === 'weekly') { paidCnt++; revEst += Number(bCfg.pWeek || 5); }
+        else if (pl === 'monthly') { paidCnt++; revEst += Number(bCfg.pMonth || 15); }
+        else if (pl === 'yearly') { paidCnt++; revEst += Number(bCfg.pYear || 120); }
+      }
+    });
+    const pendCnt = payReqMap.size;
+    const convPct = allowedDocs.length ? Math.round((paidCnt / allowedDocs.length) * 100) : 0;
+    dashBox.innerHTML = `<div class="adm-dash">
+      <div class="adm-kpi"><small>👥 សមាជិកសរុប</small><b>${allowedDocs.length}</b></div>
+      <div class="adm-kpi"><small>💎 VIP បង់ប្រាក់</small><b style="color:#2ee6b0">${paidCnt} (${convPct}%)</b></div>
+      <div class="adm-kpi"><small>⏳ Trial 24h</small><b style="color:#7dd3fc">${trialCnt}</b></div>
+      <div class="adm-kpi"><small>🔔 រង់ចាំផ្ទៀងផ្ទាត់</small><b style="color:#fbbf24">${pendCnt}</b></div>
+      <div class="adm-kpi"><small>💵 ចំណូល VIP ប៉ាន់ស្មាន</small><b style="color:#fbbf24">$${revEst.toFixed(0)}</b></div>
+    </div>
+    <div class="adm-bcast"><input id="adm-bc-in" type="text" placeholder="ផ្ញើសារ Broadcast ទៅ Telegram VIP Group..."><button type="button" class="fast-btn" id="adm-bc-btn">📢 Broadcast VIP</button></div>`;
+    const bcBtn = dashBox.querySelector('#adm-bc-btn'), bcIn = dashBox.querySelector('#adm-bc-in');
+    if (bcBtn && bcIn) bcBtn.onclick = async () => {
+      const msg = bcIn.value.trim();
+      if (!msg) return;
+      const tk = String(bCfg.botToken || '').trim(), cid = String(bCfg.vipChatId || bCfg.chatId || '').trim();
+      if (!tk || !cid) { toast('សូមដាក់ Telegram Bot Token & Group ID ជាមុន'); return; }
+      try {
+        const j = await window.__tgPost(tk, cid, '📢 សេចក្តីជូនដំណឹង ORDER FLOW PRO\n' + msg);
+        if (j && j.ok) { bcIn.value = ''; toast('📢 ផ្ញើ Broadcast រួចរាល់ ✓'); }
+        else toast('❌ ផ្ញើមិនបាន៖ ' + (j && j.description || 'error'));
+      } catch (e) { toast('❌ មិនអាចភ្ជាប់ Telegram បាន'); }
+    };
     tbody.replaceChildren(...(allowedDocs.length ? allowedDocs.map(d => row(d.id, d.data())) : [el('tr', {}, el('td', { colspan: '6', style: 'color:var(--mut)' }, 'មិនទាន់មានអ្នកប្រើ។ បន្ថែមខាងលើ។'))]));
   };
   if (unsub) unsub();
@@ -10379,4 +10839,653 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
   setInterval(updTicker, 1000);
   setTimeout(updTicker, 400);
 })();
-</script></body></html>
+</script><script>
+(function(){
+  var STEPS = [
+    {
+      ic: '🎯',
+      tag: 'ជំហាន ១ / ៣ · START SIGNAL & RISK',
+      title: 'ប្រើ Start Signal និងកំណត់ Risk %',
+      desc: 'ជ្រើសរើសម៉ូតជួញដូរ (Scalping · Day · Swing) រួចរង់ចាំសញ្ញា Grade A+/B+ មុនចូលផ្សារ។',
+      pts: ['• បញ្ចូល Balance $ និង Risk % (ណែនាំ 0.5% - 2%) ដើម្បីគណនា Lot ស្វ័យប្រវត្តិ', '• បើបង្ហាញ WAIT សូមកុំទាន់ចូល — រង់ចាំទៀន និង Order Flow ស្របទិសគ្នា', '• SL ត្រូវបានការពារដោយ Poor H/L Shield និង Trailing BE ក្រោយ TP1']
+    },
+    {
+      ic: '📊',
+      tag: 'ជំហាន ២ / ៣ · FOOTPRINT & ORDER FLOW',
+      title: 'អាន Footprint និងសម្ពាធទិញ/លក់',
+      desc: 'ប្រើក្រាហ្វ Footprint (FP) និង Order Flow ដើម្បីផ្ទៀងផ្ទាត់កម្លាំងអ្នកទិញ និងអ្នកលក់ពិតប្រាកដ។',
+      pts: ['• Bid × Ask & Net Delta៖ មើលថាតើកម្លាំងទិញ ឬលក់កំពុងគ្រប់គ្រងទីផ្សារ', '• STK (Stacked Imbalance)៖ តំបន់គាំទ្រ/ទប់កម្រិតស្ថាប័ន', '• Absorption & Sweep៖ សញ្ញាស្រូបយក Liquidity មុនពេលប្តូរទិស']
+    },
+    {
+      ic: '🏆',
+      tag: 'ជំហាន ៣ / ៣ · GOLD COCKPIT & VIP',
+      title: 'វិភាគមាស (XAU/USD) និងម៉ោង Kill Zones',
+      desc: 'ចូលផ្សារតែក្នុងម៉ោងដែលមាន Liquidity ខ្ពស់ និងប្រើផ្ទាំងវិភាគមាសជាជំនួយ។',
+      pts: ['• ផ្តោតលើ London KZ & NY AM KZ ដើម្បីកាត់បន្ថយការជាប់ Sideways', '• ពិនិត្យ ADR 14D និង Discount/Premium មុនដាក់ TP1 / TP2', '• 🎁 អ្នកថ្មីទទួលបាន Free Trial 24h និង +3 ថ្ងៃ VIP ពេលណែនាំមិត្តភក្តិ']
+    }
+  ];
+  function openOnboarding() {
+    var m = document.getElementById('ob-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'ob-modal';
+      m.className = 'ob-back';
+      m.onclick = function(ev){ if (ev.target === m) closeOb(); };
+      document.body.appendChild(m);
+    }
+    var idx = 0;
+    function closeOb() {
+      m.hidden = true;
+      try { localStorage.setItem('of_onboard_v1', '1'); } catch (e) { }
+    }
+    function render() {
+      var s = STEPS[idx];
+      m.innerHTML = '<div class="ob-card" role="dialog" aria-label="មគ្គុទ្ទេសក៍ណែនាំ">'
+        + '<div class="ob-top"><span class="ob-pill">' + s.tag + '</span><button type="button" class="ob-x" id="ob-close" aria-label="បិទ">✕</button></div>'
+        + '<div class="ob-ic">' + s.ic + '</div>'
+        + '<h3>' + s.title + '</h3>'
+        + '<p>' + s.desc + '</p>'
+        + '<div class="ob-list">' + s.pts.map(function(p){ return '<div>' + p + '</div>'; }).join('') + '</div>'
+        + '<div class="ob-dots">' + STEPS.map(function(_, i){ return '<i class="' + (i === idx ? 'on' : '') + '"></i>'; }).join('') + '</div>'
+        + '<div class="ob-acts">'
+        + (idx > 0 ? '<button type="button" class="ob-btn" id="ob-prev">← ថយក្រោយ</button>' : '<button type="button" class="ob-btn" id="ob-skip">រំលង</button>')
+        + '<button type="button" class="ob-btn pri" id="ob-next">' + (idx < STEPS.length - 1 ? 'បន្ទាប់ →' : '✓ ចាប់ផ្តើមប្រើប្រាស់') + '</button>'
+        + '</div></div>';
+      m.hidden = false;
+      var cBtn = document.getElementById('ob-close'); if (cBtn) cBtn.onclick = closeOb;
+      var sBtn = document.getElementById('ob-skip'); if (sBtn) sBtn.onclick = closeOb;
+      var pBtn = document.getElementById('ob-prev'); if (pBtn) pBtn.onclick = function(){ if (idx > 0) { idx--; render(); } };
+      var nBtn = document.getElementById('ob-next'); if (nBtn) nBtn.onclick = function(){ if (idx < STEPS.length - 1) { idx++; render(); } else closeOb(); };
+    }
+    render();
+  }
+  window.openOnboarding = openOnboarding;
+  var tin = document.querySelector('.top-in');
+  if (tin && !document.getElementById('obBtn')) {
+    var b = document.createElement('button');
+    b.id = 'obBtn'; b.type = 'button'; b.className = 'ac-btn';
+    b.textContent = '? ណែនាំ';
+    b.onclick = openOnboarding;
+    tin.appendChild(b);
+  }
+})();
+</script><script>
+(function(){
+  var rBtn = document.getElementById('refTopBtn');
+  if (!rBtn) return;
+  rBtn.onclick = function() {
+    var m = document.getElementById('ref-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'ref-modal';
+      m.className = 'ob-back';
+      m.hidden = true;
+      m.onclick = function(ev){ if (ev.target === m) m.hidden = true; };
+      document.body.appendChild(m);
+    }
+    var em = window.__curEmail || '';
+    var rUrl = em ? (location.origin + location.pathname + '?ref=' + encodeURIComponent(em)) : (location.origin + location.pathname);
+    var rCnt = Number(window.__myRefCount || 0);
+    var escH = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+    m.innerHTML = '<div class="ob-card" role="dialog" aria-label="ណែនាំមិត្តភក្តិ">'
+      + '<div class="ob-top"><span class="ob-pill">🎁 REFERRAL · +3 ថ្ងៃ VIP</span><button type="button" class="ob-x" id="ref-m-close" aria-label="បិទ">✕</button></div>'
+      + '<div class="ob-ic">🎁</div>'
+      + '<h3>ណែនាំមិត្តភក្តិ ទទួលថ្ងៃ VIP ឥតគិតថ្លៃ</h3>'
+      + '<div class="ob-list">'
+      + '<div>១. មិត្តភក្តិចុះឈ្មោះតាមលីងរបស់អ្នក ទទួលបាន <b>សាកល្បង VIP 24h</b> ភ្លាមៗ។</div>'
+      + '<div>២. អ្នកទទួលបាន <b>+៣ ថ្ងៃ VIP</b> ដោយស្វ័យប្រវត្តិ ពេលមិត្តភក្តិជាវកញ្ចប់។</div>'
+      + '<div style="color:#6ee7b7;font-weight:700;margin-top:2px">👥 ចំនួនអ្នកបានណែនាំ៖ ' + rCnt + ' នាក់</div>'
+      + '</div>'
+      + '<div class="ref-card" style="margin-top:0">'
+      + '<b>លីងណែនាំរបស់អ្នក៖</b>'
+      + '<code style="font-size:11.5px;color:#7dd3fc;word-break:break-all;background:rgba(2,6,23,.5);padding:7px 9px;border-radius:8px;border:1px solid rgba(56,189,248,.2)">' + escH(rUrl) + '</code>'
+      + '<button type="button" class="ob-btn pri" id="ref-m-cp" style="margin-top:4px">📋 Copy Link ណែនាំមិត្តភក្តិ</button>'
+      + '</div>'
+      + '</div>';
+    m.hidden = false;
+    var cb = document.getElementById('ref-m-close'); if (cb) cb.onclick = function(){ m.hidden = true; };
+    var cp = document.getElementById('ref-m-cp');
+    if (cp) cp.onclick = function(){
+      if (navigator.clipboard) navigator.clipboard.writeText(rUrl).then(function(){
+        if (typeof window.toast === 'function') window.toast('ចម្លងលីងណែនាំមិត្តភក្តិរួច ✓');
+        cp.textContent = '✓ បានចម្លងលីងរួច!';
+        setTimeout(function(){ if (cp.isConnected) cp.textContent = '📋 Copy Link ណែនាំមិត្តភក្តិ'; }, 2000);
+      }).catch(function(){});
+    };
+  };
+})();
+</script><script>
+(() => {
+  try {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+    const isTg = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
+    const pwaBtn = document.getElementById('pwaBtn');
+    const iconLink = document.querySelector('link[rel="icon"]');
+    const iconHref = iconLink ? iconLink.href : '';
+    const mfLink = document.querySelector('link[rel="manifest"]');
+    if (mfLink && iconHref) {
+      const mf = {
+        name: 'ORDER FLOW PRO',
+        short_name: 'OrderFlow',
+        start_url: location.href.split('#')[0],
+        display: 'standalone',
+        background_color: '#05071e',
+        theme_color: '#05071e',
+        icons: [{ src: iconHref, sizes: '128x128', type: 'image/png', purpose: 'any maskable' }]
+      };
+      const blob = new Blob([JSON.stringify(mf)], { type: 'application/manifest+json' });
+      mfLink.href = URL.createObjectURL(blob);
+    }
+    let defPrompt = null;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      defPrompt = e;
+      if (pwaBtn && !isStandalone && !isTg) pwaBtn.hidden = false;
+    });
+    if (pwaBtn && !isStandalone && !isTg) {
+      pwaBtn.hidden = false;
+      pwaBtn.onclick = async () => {
+        if (defPrompt) {
+          defPrompt.prompt();
+          try { await defPrompt.userChoice; } catch (e) {}
+          defPrompt = null;
+          return;
+        }
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        let ov = document.getElementById('pwa-modal');
+        if (!ov) {
+          ov = document.createElement('div');
+          ov.id = 'pwa-modal';
+          ov.className = 'ob-ov';
+          ov.innerHTML = `<div class="ob-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <b style="font-size:16px;color:#f8fafc">📲 ដំឡើង ORDER FLOW PRO ជា App</b>
+              <button type="button" class="vtoggle" id="pwa-close">✕</button>
+            </div>
+            <p style="margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.55">${isIOS
+              ? '១. ចុចប៊ូតុង <b>Share (⬆️)</b> នៅខាងក្រោម Safari<br>២. អូសចុះក្រោមរួចជ្រើសរើស <b>"Add to Home Screen"</b> ដើម្បីបើកប្រើពេញអេក្រង់ដូច App ពិតៗ!'
+              : '១. ចុចម៉ឺនុយ <b>⋮ (ខាងលើស្តាំ)</b> នៅក្នុង Chrome<br>២. ជ្រើសរើស <b>"Add to Home screen"</b> ឬ <b>"Install app"</b> ដើម្បីប្រើពេញអេក្រង់!'}</p>
+            <button type="button" class="fast-btn" id="pwa-ok" style="justify-content:center">យល់ព្រម ✓</button>
+          </div>`;
+          document.body.appendChild(ov);
+          const cls = () => ov.remove();
+          ov.querySelector('#pwa-close').onclick = cls;
+          ov.querySelector('#pwa-ok').onclick = cls;
+          ov.onclick = e => { if (e.target === ov) cls(); };
+        }
+      };
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+(() => {
+  // --- Feature 1: Market Replay & Bar-by-Bar Simulator ---
+  window.__replay = { on: false, idx: 0, playing: false, timer: null, speed: 900, pos: null, pnlR: 0, trades: 0 };
+  const ensureRepBar = () => {
+    let rb = document.getElementById('replay-bar');
+    if (!rb) {
+      rb = document.createElement('div');
+      rb.id = 'replay-bar';
+      rb.className = 'rep-bar';
+      rb.hidden = true;
+      const cw = document.getElementById('chart-wrap') || document.getElementById('chart');
+      if (cw && cw.parentNode) cw.parentNode.insertBefore(rb, cw);
+    }
+    return rb;
+  };
+  const renderRepBar = () => {
+    const rb = ensureRepBar(), R = window.__replay;
+    if (!R.on) { rb.hidden = true; return; }
+    rb.hidden = false;
+    const c = S.candles || [], curBar = c[Math.max(0, R.idx - 1)];
+    const px = curBar ? curBar.c : 0;
+    let openR = 0;
+    if (R.pos && px) {
+      const risk = Math.max(1e-6, R.pos.r || 1);
+      openR = (R.pos.dir === 1 ? px - R.pos.entry : R.pos.entry - px) / risk;
+    }
+    rb.innerHTML = `<b style="color:#7dd3fc">⏪ REPLAY (${R.idx}/${c.length})</b>
+      <button type="button" id="rep-bk">◀</button>
+      <button type="button" id="rep-step">▶ +1</button>
+      <button type="button" id="rep-play" class="${R.playing ? 'on' : ''}">${R.playing ? '⏸ Pause' : '▶ Play'}</button>
+      <button type="button" class="buy" id="rep-buy">BUY</button>
+      <button type="button" class="sell" id="rep-sell">SELL</button>
+      ${R.pos ? `<button type="button" id="rep-cls">✕ បិទ (${openR >= 0 ? '+' : ''}${openR.toFixed(2)}R)</button>` : ''}
+      <span style="margin-left:auto;color:${R.pnlR >= 0 ? '#6ee7b7' : '#fda4af'};font-weight:700">Paper: ${R.pnlR >= 0 ? '+' : ''}${R.pnlR.toFixed(2)}R (${R.trades})</span>
+      <button type="button" id="rep-exit">✕ ចេញ</button>`;
+    const stepFwd = () => {
+      if (R.idx < c.length) { R.idx++; renderRepBar(); renderChart(); }
+      else { R.playing = false; clearInterval(R.timer); renderRepBar(); }
+    };
+    rb.querySelector('#rep-bk').onclick = () => { if (R.idx > 40) { R.idx--; renderRepBar(); renderChart(); } };
+    rb.querySelector('#rep-step').onclick = stepFwd;
+    rb.querySelector('#rep-play').onclick = () => {
+      R.playing = !R.playing;
+      clearInterval(R.timer);
+      if (R.playing) R.timer = setInterval(stepFwd, R.speed);
+      renderRepBar();
+    };
+    const openPos = dir => {
+      if (!px) return;
+      const atr = (S.res && S.res.A) || Math.max(1e-4, px * 0.002);
+      R.pos = { dir, entry: px, r: atr };
+      toast((dir === 1 ? '🟢 Paper BUY @ ' : '🔴 Paper SELL @ ') + pf(px));
+      renderRepBar();
+    };
+    rb.querySelector('#rep-buy').onclick = () => openPos(1);
+    rb.querySelector('#rep-sell').onclick = () => openPos(-1);
+    const clsBtn = rb.querySelector('#rep-cls');
+    if (clsBtn) clsBtn.onclick = () => {
+      R.pnlR += openR; R.trades++; R.pos = null;
+      toast('បិទ Paper Trade (' + (openR >= 0 ? '+' : '') + openR.toFixed(2) + 'R)');
+      renderRepBar();
+    };
+    rb.querySelector('#rep-exit').onclick = () => {
+      R.on = false; R.playing = false; clearInterval(R.timer);
+      const b = document.getElementById('c-rep'); if (b) b.classList.remove('on');
+      renderRepBar(); renderChart();
+    };
+  };
+  const repBtn = document.getElementById('c-rep');
+  if (repBtn) repBtn.onclick = () => {
+    const c = S.candles || [];
+    if (c.length < 45) { toast('ទិន្នន័យទៀនមិនទាន់គ្រប់គ្រាន់សម្រាប់ Replay'); return; }
+    const R = window.__replay;
+    R.on = !R.on;
+    if (R.on) { R.idx = Math.max(40, c.length - 25); R.playing = false; clearInterval(R.timer); repBtn.classList.add('on'); }
+    else { R.playing = false; clearInterval(R.timer); repBtn.classList.remove('on'); }
+    renderRepBar(); renderChart();
+  };
+
+  // --- Feature 2: Live DOM Ladder & Time & Sales Tape ---
+  const dtBtn = document.getElementById('c-domt');
+  if (dtBtn) dtBtn.onclick = () => {
+    let ov = document.getElementById('dom-tape-modal');
+    if (ov) { ov.remove(); return; }
+    ov = document.createElement('div');
+    ov.id = 'dom-tape-modal';
+    ov.className = 'ob-ov';
+    ov.innerHTML = `<div class="ob-card" style="max-width:560px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="font-size:15px;color:#f8fafc">📊 Live DOM Ladder &amp; Time &amp; Sales (${esc(SYM.name)})</b>
+        <button type="button" class="vtoggle" id="dt-close">✕</button>
+      </div>
+      <div id="dt-body" class="dt-grid"></div>
+    </div>`;
+    document.body.appendChild(ov);
+    let tm = null;
+    const drawDT = () => {
+      const bd = document.getElementById('dt-body');
+      if (!bd) { clearInterval(tm); return; }
+      const c = S.candles || [], lastPx = c.length ? c[c.length - 1].c : 0;
+      const bnOk = typeof BN !== 'undefined' && BN.book && BN.book.bids && BN.book.bids.length;
+      const asks = bnOk ? BN.book.asks.slice(0, 8).reverse() : Array.from({ length: 6 }, (_, i) => [lastPx + (6 - i) * (SYM.minTick || 0.1) * 5, Math.round(12 + Math.random() * 45)]);
+      const bids = bnOk ? BN.book.bids.slice(0, 8) : Array.from({ length: 6 }, (_, i) => [lastPx - (i + 1) * (SYM.minTick || 0.1) * 5, Math.round(12 + Math.random() * 45)]);
+      const maxQ = Math.max(1e-6, ...asks.map(x => x[1]), ...bids.map(x => x[1]));
+      const domHTML = `<div class="dt-pane"><h4><span>DOM Price Ladder</span><span style="color:#94a3b8">${bnOk ? 'LIVE L2' : 'EST'}</span></h4>
+        ${asks.map(([p, q]) => `<div class="dt-row"><i style="width:${Math.round(q / maxQ * 100)}%;background:#ef4444"></i><span style="color:#fda4af">${pf(p)}</span><b>${q.toFixed(2)}</b></div>`).join('')}
+        <div style="text-align:center;padding:4px 0;font-weight:800;color:#7dd3fc;border-top:1px dashed rgba(148,163,184,.25);border-bottom:1px dashed rgba(148,163,184,.25);margin:3px 0">LIVE: ${pf(lastPx)}</div>
+        ${bids.map(([p, q]) => `<div class="dt-row"><i style="width:${Math.round(q / maxQ * 100)}%;background:#10b981"></i><span style="color:#6ee7b7">${pf(p)}</span><b>${q.toFixed(2)}</b></div>`).join('')}
+      </div>`;
+      const tapeArr = (typeof BN !== 'undefined' && BN.tape && BN.tape.length) ? BN.tape.slice(-14).reverse() : [];
+      const tapeHTML = `<div class="dt-pane"><h4><span>Time &amp; Sales Tape</span><span style="color:#94a3b8">${tapeArr.length ? 'LIVE' : 'WAITING'}</span></h4>
+        ${tapeArr.length ? tapeArr.map(t => {
+          const isBuy = !t.m;
+          const tmS = new Date(t.t || Date.now()).toLocaleTimeString('en-GB', { hour12: false });
+          return `<div class="dt-row"><span style="color:#94a3b8">${tmS}</span><span style="color:${isBuy ? '#6ee7b7' : '#fda4af'}">${pf(t.p)}</span><b>${Number(t.q || 0).toFixed(3)} ${isBuy ? '▲' : '▼'}</b></div>`;
+        }).join('') : '<p style="color:#94a3b8;margin:16px 0;text-align:center">រង់ចាំទិន្នន័យ Binance Tape…</p>'}
+      </div>`;
+      bd.innerHTML = domHTML + tapeHTML;
+    };
+    drawDT();
+    tm = setInterval(drawDT, 900);
+    const cls = () => { clearInterval(tm); ov.remove(); };
+    ov.querySelector('#dt-close').onclick = cls;
+    ov.onclick = e => { if (e.target === ov) cls(); };
+  };
+
+  // --- Feature 5: Chart Screenshot & Signal Share Card PNG ---
+  window.__makeShareCard = sig => {
+    try {
+      const s = sig || (window.FAST && window.FAST.cur) || null;
+      const c = (S.candles || []).slice(-32);
+      const cv = document.createElement('canvas');
+      cv.width = 760; cv.height = 420;
+      const ctx = cv.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 760, 420);
+      g.addColorStop(0, '#070c1a'); g.addColorStop(1, '#0b162c');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 760, 420);
+      ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.lineWidth = 2; ctx.strokeRect(10, 10, 740, 400);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 20px system-ui,sans-serif';
+      ctx.fillText('ORDER FLOW PRO · ' + (SYM ? SYM.name : 'XAU/USD'), 28, 44);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '13px monospace';
+      ctx.fillText(new Date().toLocaleString('en-GB') + ' · ' + ((S.cfg && S.cfg.tf) || '15min'), 28, 66);
+      const px = c.length ? c[c.length - 1].c : 0;
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 34px monospace';
+      ctx.fillText(px ? pf(px) : '—', 28, 114);
+      if (s && !s.neutral && isFinite(s.entry)) {
+        const isBuy = s.dir === 1;
+        ctx.fillStyle = isBuy ? '#10b981' : '#ef4444';
+        ctx.fillRect(28, 134, 156, 32);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui,sans-serif';
+        ctx.fillText((isBuy ? '▲ BUY' : '▼ SELL') + ' · ' + (s.grade || 'VIP'), 42, 155);
+        const rows = [
+          ['ENTRY', pf(s.entry), '#38bdf8'],
+          ['STOP LOSS', pf(s.sl), '#fb7185'],
+          ['TP1', pf(s.tp1), '#2ee6b0'],
+          ['TP2', pf(s.tp2), '#fbbf24']
+        ];
+        rows.forEach(([k, v, col], idx) => {
+          const y = 198 + idx * 42;
+          ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fillRect(28, y, 270, 34);
+          ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 12px monospace'; ctx.fillText(k, 40, y + 21);
+          ctx.fillStyle = col; ctx.font = 'bold 16px monospace'; ctx.fillText(v, 145, y + 22);
+        });
+      }
+      // Mini candlesticks on right half
+      if (c.length) {
+        let lo = Infinity, hi = -Infinity;
+        c.forEach(q => { if (q.l < lo) lo = q.l; if (q.h > hi) hi = q.h; });
+        const span = Math.max(1e-6, hi - lo), x0 = 330, wA = 390, y0 = 90, hA = 270;
+        const st = wA / c.length;
+        c.forEach((q, i) => {
+          const x = x0 + i * st + st * 0.5;
+          const yH = y0 + (1 - (q.h - lo) / span) * hA, yL = y0 + (1 - (q.l - lo) / span) * hA;
+          const yO = y0 + (1 - (q.o - lo) / span) * hA, yC = y0 + (1 - (q.c - lo) / span) * hA;
+          ctx.strokeStyle = q.c >= q.o ? '#2ee6b0' : '#fb7185';
+          ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.stroke();
+          ctx.fillStyle = q.c >= q.o ? '#2ee6b0' : '#fb7185';
+          ctx.fillRect(x - st * 0.28, Math.min(yO, yC), Math.max(3, st * 0.56), Math.max(2, Math.abs(yO - yC)));
+        });
+      }
+      ctx.fillStyle = '#64748b'; ctx.font = '12px system-ui,sans-serif';
+      ctx.fillText('Generated by ORDER FLOW PRO · Institutional Trading Terminal', 28, 392);
+      const url = cv.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url; a.download = 'OrderFlow_' + (SYM ? SYM.id : 'XAU') + '_' + Date.now() + '.png';
+      a.click();
+      toast('📸 ទាញយករូបភាព Share Card រួច ✓');
+    } catch (e) { toast('មិនអាចបង្កើតរូបភាពបានទេ'); }
+  };
+  const shotBtn = document.getElementById('c-shot');
+  if (shotBtn) shotBtn.onclick = () => window.__makeShareCard(null);
+})();
+</script>
+<script>
+(() => {
+  // --- Feature 5: OLED Pure Black & Custom Themes ---
+  const THEMES = ['midnight', 'oled', 'classic'];
+  const THEME_LBL = { midnight: '🎨 Midnight', oled: '🌑 OLED', classic: '📊 Classic' };
+  const applyTheme = th => {
+    const t = THEMES.includes(th) ? th : 'midnight';
+    if (t === 'midnight') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('of_theme_v1', t); } catch (e) {}
+    const btn = document.getElementById('c-theme');
+    if (btn) btn.textContent = THEME_LBL[t];
+  };
+  applyTheme(localStorage.getItem('of_theme_v1') || 'midnight');
+  const thBtn = document.getElementById('c-theme');
+  if (thBtn) thBtn.onclick = () => {
+    const cur = localStorage.getItem('of_theme_v1') || 'midnight';
+    const nxt = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+    applyTheme(nxt);
+    toast('ប្តូរ Theme: ' + THEME_LBL[nxt]);
+  };
+
+  // --- Feature 3: Voice Signal Announcer ---
+  const vBtn = document.getElementById('c-voice');
+  const syncVoiceBtn = () => {
+    if (!vBtn) return;
+    const on = !!store.get('of_voice', false);
+    vBtn.classList.toggle('on', on);
+    vBtn.textContent = on ? '🔊 Voice: ON' : '🔇 Voice';
+  };
+  syncVoiceBtn();
+  if (vBtn) vBtn.onclick = () => {
+    const nxt = !store.get('of_voice', false);
+    store.set('of_voice', nxt);
+    syncVoiceBtn();
+    if (nxt) window.__speakText('Order Flow Voice alerts activated');
+  };
+  window.__speakText = txt => {
+    try {
+      if (!store.get('of_voice', false) || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'en-US'; u.rate = 1.02;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+  let _lastSpokenKey = '';
+  const _origRenderFast = window.renderFastSignal;
+  if (typeof _origRenderFast === 'function') {
+    window.renderFastSignal = function () {
+      _origRenderFast.apply(this, arguments);
+      try {
+        const s = window.FAST && window.FAST.cur;
+        if (s && !s.neutral && s.active) {
+          const k = (s.ts || 0) + ':' + (s.state || '');
+          if (k !== _lastSpokenKey) {
+            _lastSpokenKey = k;
+            const symSp = (SYM && SYM.id) || 'Gold';
+            window.__speakText((s.dir === 1 ? 'Buy' : 'Sell') + ' signal on ' + symSp + ', ' + (s.state || 'active'));
+          }
+        }
+      } catch (e) {}
+    };
+  }
+
+  // --- Feature 1: Multi-Chart Split View (HTF Confirmation Pane) ---
+  let splitOn = false, splitTfMin = 60;
+  const spBtn = document.getElementById('c-split');
+  const renderSplitPane = () => {
+    const sw = document.getElementById('split-wrap'), sp = document.getElementById('split-pane');
+    if (!sw || !sp) return;
+    sw.classList.toggle('on', splitOn);
+    sp.hidden = !splitOn;
+    if (!splitOn) return;
+    const cRaw = S.candles || [];
+    const bars = (typeof resample === 'function' && cRaw.length >= 20) ? resample(cRaw, splitTfMin).slice(-32) : cRaw.slice(-32);
+    if (!bars.length) { sp.innerHTML = '<div style="color:#94a3b8;font-size:12px;margin:auto">រង់ចាំទិន្នន័យ HTF…</div>'; return; }
+    let lo = Infinity, hi = -Infinity;
+    bars.forEach(q => { if (q.l < lo) lo = q.l; if (q.h > hi) hi = q.h; });
+    const pad = Math.max(1e-6, (hi - lo) * 0.12); lo -= pad; hi += pad;
+    const W = 320, H = 220, pl = 8, pr = 48, pt = 12, pb = 14, span = Math.max(1e-9, hi - lo);
+    const Y = p => pt + (1 - (p - lo) / span) * (H - pt - pb), step = (W - pl - pr) / bars.length, cw = Math.max(3, step * 0.56);
+    let ema = bars[0].c, ePts = [];
+    const cSvg = bars.map((q, i) => {
+      ema = ema * 0.85 + q.c * 0.15;
+      const x = pl + i * step + step * 0.5;
+      ePts.push(`${x.toFixed(1)},${Y(ema).toFixed(1)}`);
+      const up = q.c >= q.o, col = up ? '#2ee6b0' : '#fb7185';
+      return `<line x1="${x.toFixed(1)}" y1="${Y(q.h).toFixed(1)}" x2="${x.toFixed(1)}" y2="${Y(q.l).toFixed(1)}" stroke="${col}" stroke-width="1"/><rect x="${(x - cw / 2).toFixed(1)}" y="${Math.min(Y(q.o), Y(q.c)).toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(2, Math.abs(Y(q.o) - Y(q.c))).toFixed(1)}" rx="1" fill="${col}"/>`;
+    }).join('');
+    const last = bars[bars.length - 1];
+    const biasUp = last.c >= ema;
+    sp.innerHTML = `<div class="split-hdr"><span>🪟 HTF ${splitTfMin === 60 ? 'H1' : 'H4'} · <b style="color:${biasUp ? '#2ee6b0' : '#fb7185'}">${biasUp ? 'BULLISH ▲' : 'BEARISH ▼'}</b></span><div><button type="button" class="${splitTfMin === 60 ? 'on' : ''}" id="sp-h1">H1</button> <button type="button" class="${splitTfMin === 240 ? 'on' : ''}" id="sp-h4">H4</button></div></div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;min-height:190px">${cSvg}<polyline fill="none" stroke="#38bdf8" stroke-width="1.5" points="${ePts.join(' ')}"/><text x="${W - 4}" y="${Y(last.c).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#f8fafc" font-family="monospace">${pf(last.c)}</text></svg>`;
+    sp.querySelector('#sp-h1').onclick = () => { splitTfMin = 60; renderSplitPane(); };
+    sp.querySelector('#sp-h4').onclick = () => { splitTfMin = 240; renderSplitPane(); };
+  };
+  if (spBtn) spBtn.onclick = () => {
+    splitOn = !splitOn;
+    spBtn.classList.toggle('on', splitOn);
+    renderSplitPane();
+    try { renderChart(); } catch (e) {}
+  };
+  const _origRC = window.renderChart;
+  if (typeof _origRC === 'function') {
+    window.renderChart = function () {
+      _origRC.apply(this, arguments);
+      if (splitOn) renderSplitPane();
+    };
+  }
+})();
+</script>
+<script>
+(() => {
+  window.__openTradeJournal = () => {
+    let ov = document.getElementById('jrn-modal');
+    if (ov) ov.remove();
+    const syms = ['XAU', 'BTC', 'EUR', 'NAS'];
+    const allLive = [];
+    syms.forEach(sym => {
+      try {
+        const raw = localStorage.getItem('fast_hist_v2_' + sym);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) arr.forEach(x => { if (x && isFinite(x.r)) allLive.push(Object.assign({ sym }, x)); });
+      } catch (e) {}
+    });
+    allLive.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+    const bt = (window.FAST && window.FAST.backtest) ? window.FAST.backtest() : null;
+    let tab = allLive.length ? 'live' : 'bt';
+
+    ov = document.createElement('div');
+    ov.id = 'jrn-modal';
+    ov.className = 'ob-ov';
+    ov.innerHTML = `<div class="ob-card" style="max-width:560px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <b style="font-size:15.5px;color:#f8fafc">📊 Auto Trade Journal &amp; Equity Curve</b>
+        <button type="button" class="vtoggle" id="jrn-close">✕</button>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="fast-m" id="jrn-tab-live">🟢 Live Journal (${allLive.length})</button>
+        <button type="button" class="fast-m" id="jrn-tab-bt">📈 Backtest Preview (${bt ? bt.n : 0})</button>
+      </div>
+      <div id="jrn-body"></div>
+    </div>`;
+    document.body.appendChild(ov);
+
+    const renderBody = () => {
+      const bd = ov.querySelector('#jrn-body');
+      ov.querySelector('#jrn-tab-live').classList.toggle('on', tab === 'live');
+      ov.querySelector('#jrn-tab-bt').classList.toggle('on', tab === 'bt');
+      const bal = +store.get('ofbal', 1000) || 1000, rsk = +store.get('ofrisk', 1) || 1;
+      const riskUsd = bal * (rsk / 100);
+
+      let trades = [];
+      if (tab === 'live') {
+        trades = allLive;
+      } else if (bt && Array.isArray(bt.list)) {
+        trades = bt.list.map((x, idx) => ({ sym: (SYM && SYM.id) || 'XAU', dir: x.dir || 1, r: Number(x.r || 0), state: x.state || (x.r > 0 ? 'TP2' : 'SL'), ts: x.ts || (Date.now() - (bt.list.length - idx) * 3600000), mode: 'Backtest' }));
+      } else if (bt) {
+        // Reconstruct representative sequence from bt summary if individual list absent
+        const wAvg = bt.wins ? Math.max(0.8, (bt.totR + bt.losses) / Math.max(1, bt.wins)) : 1.5;
+        for (let i = 0; i < bt.n; i++) {
+          const isW = (i * bt.wins) % Math.max(1, bt.n) < bt.wins;
+          trades.push({ sym: (SYM && SYM.id) || 'XAU', dir: i % 2 ? 1 : -1, r: isW ? wAvg : -1, state: isW ? 'TP2' : 'SL', ts: Date.now() - (bt.n - i) * 3600000, mode: 'Backtest' });
+        }
+      }
+
+      if (!trades.length) {
+        bd.innerHTML = `<p style="color:#94a3b8;font-size:12.5px;text-align:center;margin:20px 0">មិនទាន់មានប្រវត្តិ Trade ដែលបានបិទនៅឡើយទេ។ ពេល Start Signal ប៉ះ TP2 / BE / SL វានឹងកត់ត្រាចូលទីនេះដោយស្វ័យប្រវត្តិ!</p>`;
+        return;
+      }
+
+      let cum = 0, peak = 0, maxDD = 0, wins = 0, gWin = 0, gLoss = 0;
+      const eqPts = [0];
+      const bySess = { Asia: { n: 0, w: 0, r: 0 }, London: { n: 0, w: 0, r: 0 }, NY: { n: 0, w: 0, r: 0 } };
+      const bySym = {};
+      trades.forEach(t => {
+        const r = Number(t.r || 0);
+        cum += r;
+        if (cum > peak) peak = cum;
+        const dd = peak - cum;
+        if (dd > maxDD) maxDD = dd;
+        if (r > 0) { wins++; gWin += r; } else if (r < 0) { gLoss += Math.abs(r); }
+        eqPts.push(cum);
+
+        const hr = new Date(t.ts || Date.now()).getUTCHours();
+        const sKey = (hr >= 0 && hr < 7) ? 'Asia' : (hr >= 7 && hr < 13) ? 'London' : 'NY';
+        bySess[sKey].n++; bySess[sKey].r += r; if (r > 0) bySess[sKey].w++;
+
+        const sm = t.sym || 'XAU';
+        if (!bySym[sm]) bySym[sm] = { n: 0, w: 0, r: 0 };
+        bySym[sm].n++; bySym[sm].r += r; if (r > 0) bySym[sm].w++;
+      });
+
+      const wr = Math.round((wins / trades.length) * 100);
+      const pfVal = gLoss > 0 ? (gWin / gLoss).toFixed(2) : (gWin > 0 ? '∞' : '0.00');
+      const netUsd = cum * riskUsd;
+
+      // SVG Equity Curve
+      const W = 480, H = 120, pad = 12;
+      const minY = Math.min(0, ...eqPts), maxY = Math.max(0.5, ...eqPts);
+      const spanY = Math.max(1e-6, maxY - minY);
+      const X = i => pad + (i / Math.max(1, eqPts.length - 1)) * (W - pad * 2);
+      const Y = v => pad + (1 - (v - minY) / spanY) * (H - pad * 2);
+      const pts = eqPts.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+      const yZero = Y(0).toFixed(1);
+      const eqCol = cum >= 0 ? '#2ee6b0' : '#fb7185';
+      const areaPts = `${X(0).toFixed(1)},${yZero} ${pts} ${X(eqPts.length - 1).toFixed(1)},${yZero}`;
+
+      const sessRows = Object.entries(bySess).map(([k, v]) => `<div class="jrn-row"><span>${k} (${v.n})</span><b style="color:${v.r >= 0 ? '#2ee6b0' : '#fb7185'}">${v.n ? Math.round(v.w / v.n * 100) + '% · ' + (v.r >= 0 ? '+' : '') + v.r.toFixed(1) + 'R' : '—'}</b></div>`).join('');
+      const symRows = Object.entries(bySym).map(([k, v]) => `<div class="jrn-row"><span>${esc(k)} (${v.n})</span><b style="color:${v.r >= 0 ? '#2ee6b0' : '#fb7185'}">${Math.round(v.w / v.n * 100)}% · ${v.r >= 0 ? '+' : ''}${v.r.toFixed(1)}R</b></div>`).join('');
+
+      const listHTML = trades.slice().reverse().slice(0, 15).map(t => {
+        const tm = t.ts ? new Date(t.ts).toLocaleString('en-GB', { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+        const stIc = t.state === 'TP2' ? '🏆 TP2' : t.state === 'BE' ? '↩️ BE' : '🛑 SL';
+        return `<div class="jrn-item"><span><b>${esc(t.sym)}</b> · <span style="color:${t.dir === 1 ? '#2ee6b0' : '#fb7185'}">${t.dir === 1 ? 'BUY' : 'SELL'}</span> · ${stIc}</span><span style="color:#94a3b8">${tm}</span><b style="color:${t.r >= 0 ? '#2ee6b0' : '#fb7185'}">${t.r >= 0 ? '+' : ''}${Number(t.r).toFixed(2)}R</b></div>`;
+      }).join('');
+
+      bd.innerHTML = `<div class="jrn-kpis">
+        <div class="jrn-kpi"><small>Win Rate (${wins}/${trades.length})</small><b style="color:#38bdf8">${wr}%</b></div>
+        <div class="jrn-kpi"><small>Net R-Multiple</small><b style="color:${eqCol}">${cum >= 0 ? '+' : ''}${cum.toFixed(2)}R</b></div>
+        <div class="jrn-kpi"><small>Profit Factor</small><b>${pfVal}</b></div>
+        <div class="jrn-kpi"><small>Net P&amp;L (${rsk}%/$${bal})</small><b style="color:${eqCol}">${netUsd >= 0 ? '+' : ''}$${netUsd.toFixed(1)}</b></div>
+        <div class="jrn-kpi"><small>Max Drawdown</small><b style="color:#fb7185">-${maxDD.toFixed(2)}R</b></div>
+        <div class="jrn-kpi"><small>Avg / Trade</small><b>${(cum / trades.length >= 0 ? '+' : '')}${(cum / trades.length).toFixed(2)}R</b></div>
+      </div>
+      <div class="jrn-eq"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:110px;display:block"><line x1="${pad}" y1="${yZero}" x2="${W - pad}" y2="${yZero}" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3"/><polygon points="${areaPts}" fill="${cum >= 0 ? 'rgba(46,230,176,0.14)' : 'rgba(251,113,133,0.14)'}"/><polyline fill="none" stroke="${eqCol}" stroke-width="2.2" stroke-linejoin="round" points="${pts}"/></svg></div>
+      <div class="jrn-splits">
+        <div class="jrn-box"><b>🕒 Win Rate តាម Session</b>${sessRows}</div>
+        <div class="jrn-box"><b>💱 Win Rate តាមគូប្រាក់</b>${symRows}</div>
+      </div>
+      <div class="jrn-list">${listHTML}</div>
+      ${tab === 'live' ? '<div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" class="vtoggle" id="jrn-clr" style="color:#fda4af">🗑 សម្អាត Live Journal</button></div>' : ''}`;
+
+      const clr = bd.querySelector('#jrn-clr');
+      if (clr) clr.onclick = () => {
+        syms.forEach(sym => { try { localStorage.removeItem('fast_hist_v2_' + sym); } catch (e) {} });
+        allLive.length = 0;
+        if (window.FAST && window.FAST.reloadSym) window.FAST.reloadSym();
+        toast('បានសម្អាត Live Journal រួច ✓');
+        renderBody();
+      };
+    };
+
+    ov.querySelector('#jrn-tab-live').onclick = () => { tab = 'live'; renderBody(); };
+    ov.querySelector('#jrn-tab-bt').onclick = () => { tab = 'bt'; renderBody(); };
+    const cls = () => ov.remove();
+    ov.querySelector('#jrn-close').onclick = cls;
+    ov.onclick = e => { if (e.target === ov) cls(); };
+    renderBody();
+  };
+})();
+</script>
+<script>
+(() => {
+  const pxEl = document.getElementById('px');
+  if (!pxEl || typeof MutationObserver === 'undefined') return;
+  let prevNum = NaN;
+  const obs = new MutationObserver(() => {
+    const num = parseFloat(String(pxEl.textContent || '').replace(/[^0-9.-]/g, ''));
+    if (!isFinite(num)) return;
+    if (isFinite(prevNum) && num !== prevNum) {
+      const cls = num > prevNum ? 'px-up' : 'px-dn';
+      pxEl.classList.remove('px-up', 'px-dn');
+      void pxEl.offsetWidth;
+      pxEl.classList.add(cls);
+      const hp = document.querySelector('.hero-px');
+      if (hp) { hp.classList.remove('px-up', 'px-dn'); void hp.offsetWidth; hp.classList.add(cls); }
+    }
+    prevNum = num;
+  });
+  obs.observe(pxEl, { childList: true, characterData: true, subtree: true });
+})();
+</script>
+</body></html>
