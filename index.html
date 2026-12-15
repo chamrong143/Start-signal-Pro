@@ -53,7 +53,7 @@
 }
 
 </style>
-<title>ORDER FLOW PRO v5.2</title>
+<title>ORDER FLOW PRO v6.0</title>
 <meta name="theme-color" content="#05071e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8835,6 +8835,17 @@ FAST.tick();
 const _bal = +store.get('ofbal', 1000) || 1000, _rsk = +store.get('ofrisk', 1) || 1;
 const riskBar = `<div class="fast-risk"><label>Balance $ <input id="fast-bal" type="number" min="10" step="50" value="${_bal}"></label><label>Risk % <input id="fast-rsk" type="number" min="0.1" max="20" step="0.25" value="${_rsk}"></label><span class="rsk-pre"><button type="button" class="${_rsk===0.5?'on':''}" data-rsk="0.5">0.5%</button><button type="button" class="${_rsk===1?'on':''}" data-rsk="1">1%</button><button type="button" class="${_rsk===2?'on':''}" data-rsk="2">2%</button></span><span style="margin-left:auto;font-size:11px">🔔 ${!!store.get('snd', false) ? 'សំឡេង បើក' : 'បើកសំឡេងក្នុង Layers'}</span></div>`;
 const _rawS = FAST.cur, s = (_rawS && _rawS.sym && typeof SYM !== 'undefined' && _rawS.sym !== SYM.id) ? null : _rawS, hist = FAST.hist;
+try {
+  if (typeof SYM !== 'undefined' && S.candles && S.candles.length) {
+    const _lc = S.candles[S.candles.length - 1], _fc = S.candles[Math.max(0, S.candles.length - 96)];
+    const _pct = _fc && _fc.o ? ((_lc.c - _fc.o) / _fc.o) * 100 : 0;
+    localStorage.setItem('of_scan_v1_' + SYM.id, JSON.stringify({
+      sym: SYM.id, px: _lc.c, pct: _pct,
+      dir: s ? s.dir : 0, active: !!(s && s.active && !s.neutral),
+      score: s && isFinite(s.score) ? s.score : 0, ts: Date.now()
+    }));
+  }
+} catch (e) {}
 const btTxt = (() => {
   if (window.__isAdmin || !window.__fastSubInfo || !window.__fastSubInfo.until || !isFinite(window.__fastSubInfo.until)) return '';
   const dLeft = Math.max(1, Math.ceil((window.__fastSubInfo.until - Date.now()) / 86400000));
@@ -8896,7 +8907,7 @@ const _remSec = _lastT ? Math.max(0, Math.floor((_lastT + _tfMs - Date.now()) / 
 const _cdTxt = _lastT ? (' · ⏱ ' + Math.floor(_remSec / 60) + ':' + String(_remSec % 60).padStart(2, '0')) : '';
 const _curTf = (typeof S !== 'undefined' && S.cfg && S.cfg.tf) ? S.cfg.tf : '15min';
 const tfRowHTML = `<div class="fast-tf-row" role="group" aria-label="Timeframe">${[['5min','M5'],['15min','M15'],['30min','M30'],['1h','H1'],['4h','H4']].map(([k,lbl]) => `<button type="button" class="fast-tf-b${_curTf===k?' on':''}" data-fasttf="${k}">${lbl}</button>`).join('')}</div>`;
-const modesHTML = tfRowHTML + `<div class="fast-modes" id="fast-modes">${Object.values(FAST.MODES).map(m => `<button type="button" class="fast-m ${m.id === mdNow.id ? 'on' : ''}" data-m="${m.id}">${m.lbl}</button>`).join('')}<button type="button" class="fast-m ${gateNow === 'strict' ? 'on' : ''}" id="fast-gate-btn" title="Strict: ទាមទារ 2+ Engines ឬ Grade A+">${gateNow === 'strict' ? '🛡 Strict (2+ Eng)' : '⚡ Fast Mode'}</button><button type="button" class="fast-m ${store.get('fast_sw', false) ? 'on' : ''}" id="fast-sw-btn" title="អនុញ្ញាតឱ្យចូលផ្សារពេលទីផ្សារ Sideways">${store.get('fast_sw', false) ? '〰️ Sideways: បើក' : '〰️ Sideways: បិទ'}</button><button type="button" class="fast-m ${store.get('fast_auto', true) ? 'on' : ''}" id="fast-auto-btn" title="ស្កេនស្វ័យប្រវត្តិពេលទៀនថ្មី ឬ Breakout">${store.get('fast_auto', true) ? '🔄 Auto-Scan: បើក' : '🔄 Auto-Scan: បិទ'}</button><button type="button" class="fast-m" id="fast-jrn-btn" title="កំណត់ត្រា Trade & Equity Curve">📊 Journal</button></div>`;
+const modesHTML = tfRowHTML + `<div class="fast-modes" id="fast-modes">${Object.values(FAST.MODES).map(m => `<button type="button" class="fast-m ${m.id === mdNow.id ? 'on' : ''}" data-m="${m.id}">${m.lbl}</button>`).join('')}<button type="button" class="fast-m ${gateNow === 'strict' ? 'on' : ''}" id="fast-gate-btn" title="Strict: ទាមទារ 2+ Engines ឬ Grade A+">${gateNow === 'strict' ? '🛡 Strict (2+ Eng)' : '⚡ Fast Mode'}</button><button type="button" class="fast-m ${store.get('fast_sw', false) ? 'on' : ''}" id="fast-sw-btn" title="អនុញ្ញាតឱ្យចូលផ្សារពេលទីផ្សារ Sideways">${store.get('fast_sw', false) ? '〰️ Sideways: បើក' : '〰️ Sideways: បិទ'}</button><button type="button" class="fast-m ${store.get('fast_auto', true) ? 'on' : ''}" id="fast-auto-btn" title="ស្កេនស្វ័យប្រវត្តិពេលទៀនថ្មី ឬ Breakout">${store.get('fast_auto', true) ? '🔄 Auto-Scan: បើក' : '🔄 Auto-Scan: បិទ'}</button><button type="button" class="fast-m" id="fast-jrn-btn" title="កំណត់ត្រា Trade & Equity Curve">📊 Journal</button><button type="button" class="fast-m" id="fast-al-btn" title="គ្រប់គ្រង Price Alerts">🔔 Alerts${CH.alerts.length ? ` (${CH.alerts.length})` : ''}</button></div>`;
 const bindModes = () => {
   el.querySelectorAll('[data-fasttf]').forEach(btn => { btn.onclick = () => { const tf = btn.getAttribute('data-fasttf'); const b = document.querySelector('.tfb[data-tf="' + tf + '"]'); if (b) b.click(); }; });
   el.querySelectorAll('.fast-m[data-m]').forEach(btn => { btn.onclick = () => FAST.setMode(btn.getAttribute('data-m')); });
@@ -8910,6 +8921,8 @@ const bindModes = () => {
   });
   const jrnBtn = $('#fast-jrn-btn');
   if (jrnBtn && window.__openTradeJournal) jrnBtn.onclick = () => window.__openTradeJournal();
+  const alBtn = $('#fast-al-btn');
+  if (alBtn && window.__openPriceAlerts) alBtn.onclick = () => window.__openPriceAlerts();
   const rnw = $('#vip-renew-btn');
   if (rnw) rnw.onclick = () => { window.__forceVipPicker = true; renderFastSignal(); };
   const gb = $('#fast-gate-btn');
@@ -10080,7 +10093,7 @@ async function rewardReferrerIfAny(buyerEmail) {
     if (!bSnap.exists()) return;
     const bd = bSnap.data() || {};
     const rb = norm(bd.referredBy || '');
-    if (!rb || bd.refRewarded || rb === norm(buyerEmail)) return;
+    if (!rb || bd.refRewarded || bd.refRejected || rb === norm(buyerEmail)) return;
     const rRef = doc(db, 'allowed', rb), rSnap = await getDoc(rRef);
     if (rSnap.exists()) {
       const rd = rSnap.data() || {};
@@ -10400,7 +10413,7 @@ function mountAdmin() {
   const em = el('input', { type: 'email', placeholder: 'user@gmail.com', autocomplete: 'off' });
   const pw = el('input', { type: 'text', placeholder: 'យ៉ាងតិច ៨ តួ', autocomplete: 'off' });
   const gen = el('button', { type: 'button', class: 'sm', onclick: () => { pw.value = genPw(); } }, 'បង្កើតស្វ័យប្រវត្តិ');
-  const out = el('div'), tbody = el('tbody'), armed = new Set(), openVis = new Set(), visitMap = new Map(), payReqMap = new Map(); let allowedDocs = [];
+  const out = el('div'), tbody = el('tbody'), armed = new Set(), openVis = new Set(), openRef = new Set(), visitMap = new Map(), payReqMap = new Map(); let allowedDocs = [], refMap = new Map(), prevPendRefCnt = -1;
   const add = el('button', { class: 'btn', type: 'submit' }, '＋ បន្ថែមអ្នកប្រើ');
   const form = el('form', { class: 'addrow', novalidate: '' }, el('div', {}, el('label', {}, 'Gmail'), em), el('div', {}, el('label', {}, 'លេខសម្ងាត់'), pw, el('div', { style: 'margin-top:6px' }, gen)), add);
   form.onsubmit = async ev => {
@@ -10446,7 +10459,45 @@ function mountAdmin() {
       if (open) openVis.add(id); else openVis.delete(id);
       togBtn.textContent = open ? 'បិទម៉ោង ▲' : 'មើលម៉ោង ▾';
     } }, openVis.has(id) ? 'បិទម៉ោង ▲' : 'មើលម៉ោង ▾') : null;
-    return el('tr', {}, el('td', { class: 'em' }, u.email, u.selfSignup ? el('span', { class: 'ubadge', style: 'margin-left:6px;background:rgba(56,189,248,.14);color:#38bdf8' }, 'Sign Up') : null), el('td', {}, el('span', { class: 'ubadge ' + (u.active === false ? 'off' : 'on') }, u.active === false ? 'បិទ' : 'សកម្ម')),
+    const uEm = norm(u.email);
+    const myRefs = refMap.get(uEm) || [];
+    const myRefRewarded = myRefs.filter(x => x.refRewarded).length;
+    const myRefPending = myRefs.filter(x => !x.refRewarded && !x.refRejected).length;
+    const refDet = myRefs.length ? el('div', { class: 'vdet', hidden: !openRef.has(id), style: 'margin-top:6px' },
+      ...myRefs.map(rf => {
+        const stTxt = rf.refRewarded ? '✓ បានផ្តល់ 3 ថ្ងៃ' : rf.refRejected ? '✕ មិនផ្តល់' : '⏳ រង់ចាំ Confirm';
+        const stCol = rf.refRewarded ? '#2ee6b0' : rf.refRejected ? '#fda4af' : '#fbbf24';
+        return el('div', { class: 'vdet-row', style: 'display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap' },
+          el('span', { style: 'font-size:11.5px' }, rf.email, el('small', { style: 'color:var(--mut);margin-left:5px' }, new Date(rf.createdAt || 0).toLocaleDateString('en-GB'))),
+          el('span', { style: 'display:inline-flex;align-items:center;gap:6px' },
+            el('span', { style: 'font-size:11px;font-weight:700;color:' + stCol }, stTxt),
+            (!rf.refRewarded && !rf.refRejected) ? el('button', { type: 'button', class: 'vtoggle', style: 'color:#2ee6b0;border-color:rgba(46,230,176,.4)', onclick: async ev => {
+              const bt = ev.currentTarget; bt.disabled = true;
+              try {
+                const rRef = doc(db, 'allowed', id), rSnap = await getDoc(rRef);
+                const rd = rSnap.exists() ? (rSnap.data() || {}) : u;
+                const rBase = Math.max(Date.now(), Number(rd.fastUntil || 0));
+                const nextPlan = (rd.fastPlan && rd.fastPlan !== 'none' && rd.fastPlan !== 'trial') ? rd.fastPlan : 'weekly';
+                await updateDoc(rRef, { fastPlan: nextPlan, fastUntil: rBase + 3 * 86400000, refCount: myRefRewarded + 1 });
+                await updateDoc(doc(db, 'allowed', rf._id), { refRewarded: true, refRewardedAt: Date.now() });
+                say('✓ បាន Confirm ផ្តល់ Free 3 ថ្ងៃឱ្យ ' + u.email + ' (ណែនាំ ' + rf.email + ') រួចរាល់!', true);
+              } catch (e) { say('Confirm មិនបាន៖ ' + ((e && e.code) || 'error')); bt.disabled = false; }
+            } }, '✓ ផ្តល់ 3 ថ្ងៃ') : null
+          )
+        );
+      })
+    ) : null;
+    const refTog = myRefs.length ? el('button', { type: 'button', class: 'vtoggle', style: 'margin-left:6px;color:' + (myRefPending ? '#fbbf24' : '#2ee6b0') + ';border-color:' + (myRefPending ? 'rgba(251,191,36,.45)' : 'rgba(46,230,176,.35)'), onclick: () => {
+      const open = refDet.hidden;
+      refDet.hidden = !open;
+      if (open) openRef.add(id); else openRef.delete(id);
+      refTog.textContent = '🎁 ណែនាំ ' + myRefs.length + ' នាក់' + (myRefPending ? ' (⏳' + myRefPending + ')' : '') + (open ? ' ▲' : ' ▾');
+    } }, '🎁 ណែនាំ ' + myRefs.length + ' នាក់' + (myRefPending ? ' (⏳' + myRefPending + ')' : '') + (openRef.has(id) ? ' ▲' : ' ▾')) : null;
+    const refByEl = u.referredBy ? el('div', { style: 'font-size:11px;color:var(--mut);margin-top:3px' },
+      '↳ ណែនាំដោយ៖ ', el('b', { style: 'color:#7dd3fc' }, u.referredBy),
+      el('span', { style: 'margin-left:6px;color:' + (u.refRewarded ? '#2ee6b0' : u.refRejected ? '#fda4af' : '#fbbf24') }, u.refRewarded ? '✓ បានផ្តល់ 3 ថ្ងៃ' : u.refRejected ? '✕ មិនផ្តល់' : '⏳ រង់ចាំ Confirm')
+    ) : null;
+    return el('tr', {}, el('td', { class: 'em' }, el('div', {}, u.email, u.selfSignup ? el('span', { class: 'ubadge', style: 'margin-left:6px;background:rgba(56,189,248,.14);color:#38bdf8' }, 'Sign Up') : null, refTog), refByEl, refDet), el('td', {}, el('span', { class: 'ubadge ' + (u.active === false ? 'off' : 'on') }, u.active === false ? 'បិទ' : 'សកម្ម')),
       el('td', {}, el('div', { class: 'vstat' }, el('span', { class: 'vbadge' + (cnt ? '' : ' zero') }, 'ថ្ងៃនេះ ' + cnt + ' ដង'), el('span', { class: 'vtime' }, lastTxt), togBtn), det),
       (() => {
         const now = Date.now(), until = Number(u.fastUntil || 0), plan = u.fastPlan || 'none';
@@ -10717,15 +10768,31 @@ function mountAdmin() {
   const renderRows = () => {
     const now = Date.now(), bCfg = window.__billCfg || { pWeek: 5, pMonth: 15, pYear: 120 };
     let paidCnt = 0, trialCnt = 0, revEst = 0;
+    refMap = new Map();
+    const docByEm = new Map();
+    const pendingRefs = [];
     allowedDocs.forEach(d => {
-      const x = d.data() || {}, pl = x.fastPlan || 'none', un = Number(x.fastUntil || 0);
+      const x = d.data() || {}, em = norm(x.email || d.id);
+      docByEm.set(em, { _id: d.id, ...x });
+      const pl = x.fastPlan || 'none', un = Number(x.fastUntil || 0);
       if (un > now) {
         if (pl === 'trial') trialCnt++;
         else if (pl === 'weekly') { paidCnt++; revEst += Number(bCfg.pWeek || 5); }
         else if (pl === 'monthly') { paidCnt++; revEst += Number(bCfg.pMonth || 15); }
         else if (pl === 'yearly') { paidCnt++; revEst += Number(bCfg.pYear || 120); }
       }
+      const rb = norm(x.referredBy || '');
+      if (rb && rb !== em) {
+        if (!refMap.has(rb)) refMap.set(rb, []);
+        const rec = { _id: d.id, email: em, createdAt: x.createdAt || 0, refRewarded: !!x.refRewarded, refRejected: !!x.refRejected, referredBy: rb };
+        refMap.get(rb).push(rec);
+        if (!x.refRewarded && !x.refRejected) pendingRefs.push(rec);
+      }
     });
+    if (prevPendRefCnt >= 0 && pendingRefs.length > prevPendRefCnt) {
+      toast('🎁 មានការណែនាំ User ថ្មី! សូមពិនិត្យ Confirm Free 3 ថ្ងៃ');
+    }
+    prevPendRefCnt = pendingRefs.length;
     const pendCnt = payReqMap.size;
     const convPct = allowedDocs.length ? Math.round((paidCnt / allowedDocs.length) * 100) : 0;
     dashBox.innerHTML = `<div class="adm-dash">
@@ -10733,9 +10800,52 @@ function mountAdmin() {
       <div class="adm-kpi"><small>💎 VIP បង់ប្រាក់</small><b style="color:#2ee6b0">${paidCnt} (${convPct}%)</b></div>
       <div class="adm-kpi"><small>⏳ Trial 24h</small><b style="color:#7dd3fc">${trialCnt}</b></div>
       <div class="adm-kpi"><small>🔔 រង់ចាំផ្ទៀងផ្ទាត់</small><b style="color:#fbbf24">${pendCnt}</b></div>
+      <div class="adm-kpi"><small>🎁 Confirm ណែនាំ</small><b style="color:${pendingRefs.length ? '#fbbf24' : '#2ee6b0'}">${pendingRefs.length}</b></div>
       <div class="adm-kpi"><small>💵 ចំណូល VIP ប៉ាន់ស្មាន</small><b style="color:#fbbf24">$${revEst.toFixed(0)}</b></div>
     </div>
+    <div id="adm-ref-queue"></div>
     <div class="adm-bcast"><input id="adm-bc-in" type="text" placeholder="ផ្ញើសារ Broadcast ទៅ Telegram VIP Group..."><button type="button" class="fast-btn" id="adm-bc-btn">📢 Broadcast VIP</button></div>`;
+    const refQ = dashBox.querySelector('#adm-ref-queue');
+    if (refQ && pendingRefs.length) {
+      refQ.replaceChildren(el('div', { class: 'card', style: 'margin:10px 0;border:1px solid rgba(251,191,36,.45);background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(15,23,42,.85))' },
+        el('h3', { style: 'margin:0 0 4px;color:#fbbf24' }, '🎁 ការណែនាំមិត្តភក្តិថ្មី · រង់ចាំ Admin Confirm Free 3 ថ្ងៃ (' + pendingRefs.length + ')'),
+        el('p', { class: 'lead', style: 'margin:0 0 10px;font-size:12.5px' }, 'ពិនិត្យមើលថា User ណាបានណែនាំ User ណា រួចចុច Confirm ដើម្បីផ្តល់ Free VIP 3 ថ្ងៃឱ្យអ្នកណែនាំ។'),
+        el('div', { style: 'display:grid;gap:8px' }, ...pendingRefs.map(rf => {
+          const refUser = docByEm.get(rf.referredBy);
+          const refList = refMap.get(rf.referredBy) || [];
+          const rewCnt = refList.filter(x => x.refRewarded).length;
+          return el('div', { class: 'pay-req', style: 'border-color:rgba(251,191,36,.35)' },
+            el('div', { style: 'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap' },
+              el('span', {}, el('b', { style: 'color:#7dd3fc' }, rf.referredBy), ' ➔ បានណែនាំ ', el('b', { style: 'color:#2ee6b0' }, rf.email)),
+              el('span', { style: 'font-size:11.5px;color:#fbbf24;font-weight:700' }, 'ធ្លាប់ណែនាំសរុប ' + refList.length + ' នាក់ (Free ' + rewCnt + ' ដង)')
+            ),
+            el('div', { style: 'font-size:11.5px;color:var(--mut)' }, 'ចុះឈ្មោះថ្ងៃ៖ ' + new Date(rf.createdAt || 0).toLocaleString('en-GB')),
+            el('div', { class: 'acts' },
+              el('button', { type: 'button', class: 'vip-confirm-btn', onclick: async ev => {
+                const bt = ev.currentTarget; bt.disabled = true;
+                try {
+                  if (refUser) {
+                    const rRef = doc(db, 'allowed', refUser._id);
+                    const rBase = Math.max(Date.now(), Number(refUser.fastUntil || 0));
+                    const nextPlan = (refUser.fastPlan && refUser.fastPlan !== 'none' && refUser.fastPlan !== 'trial') ? refUser.fastPlan : 'weekly';
+                    await updateDoc(rRef, { fastPlan: nextPlan, fastUntil: rBase + 3 * 86400000, refCount: rewCnt + 1 });
+                  }
+                  await updateDoc(doc(db, 'allowed', rf._id), { refRewarded: true, refRewardedAt: Date.now() });
+                  say('✓ បាន Confirm ផ្តល់ Free 3 ថ្ងៃឱ្យ ' + rf.referredBy + ' (ណែនាំ ' + rf.email + ') រួចរាល់!', true);
+                } catch (e) { say('Confirm មិនបាន៖ ' + ((e && e.code) || 'error')); bt.disabled = false; }
+              } }, '✓ Confirm ផ្តល់ Free 3 ថ្ងៃ'),
+              el('button', { type: 'button', class: 'danger', onclick: async ev => {
+                const bt = ev.currentTarget; bt.disabled = true;
+                try {
+                  await updateDoc(doc(db, 'allowed', rf._id), { refRejected: true, refRejectedAt: Date.now() });
+                  say('បានបដិសេធការផ្តល់ Free 3 ថ្ងៃសម្រាប់ ' + rf.referredBy, true);
+                } catch (e) { say('បដិសេធមិនបាន៖ ' + ((e && e.code) || 'error')); bt.disabled = false; }
+              } }, '✕ មិនផ្តល់ (បដិសេធ)')
+            )
+          );
+        }))
+      ));
+    }
     const bcBtn = dashBox.querySelector('#adm-bc-btn'), bcIn = dashBox.querySelector('#adm-bc-in');
     if (bcBtn && bcIn) bcBtn.onclick = async () => {
       const msg = bcIn.value.trim();
@@ -10830,17 +10940,73 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
 })();
 </script><script>
 (function(){
+  var _bgScanTs = 0;
+  function pollBgMarkets(){
+    var now = Date.now();
+    if (document.hidden || now - _bgScanTs < 20000) return;
+    _bgScanTs = now;
+    try {
+      fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22PAXGUSDT%22%5D')
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(arr){
+          if (!Array.isArray(arr)) return;
+          arr.forEach(function(t){
+            var k = t.symbol === 'BTCUSDT' ? 'BTC' : (t.symbol === 'PAXGUSDT' ? 'XAU' : '');
+            if (!k || (typeof SYM !== 'undefined' && SYM.id === k)) return;
+            var prev = {};
+            try { prev = JSON.parse(localStorage.getItem('of_scan_v1_' + k) || '{}') || {}; } catch (e) {}
+            prev.sym = k;
+            prev.pct = Number(t.priceChangePercent || prev.pct || 0);
+            if (!prev.px) prev.px = Number(t.lastPrice || 0);
+            prev.bgTs = Date.now();
+            try { localStorage.setItem('of_scan_v1_' + k, JSON.stringify(prev)); } catch (e) {}
+          });
+        }).catch(function(){});
+    } catch (e) {}
+  }
+  function nextKzInfo(now){
+    var d = new Date(now);
+    var utcM = d.getUTCHours() * 60 + d.getUTCMinutes();
+    var kzs = [
+      { n: 'London KZ', s: 7 * 60, e: 10 * 60 },
+      { n: 'NY AM KZ', s: 12 * 60, e: 15 * 60 },
+      { n: 'NY PM KZ', s: 18 * 60, e: 20 * 60 }
+    ];
+    for (var i = 0; i < kzs.length; i++) {
+      if (utcM >= kzs[i].s && utcM < kzs[i].e) {
+        return { active: true, name: kzs[i].n, rem: kzs[i].e - utcM };
+      }
+    }
+    var best = null, bestDiff = 9999;
+    for (var j = 0; j < kzs.length; j++) {
+      var diff = (kzs[j].s - utcM + 1440) % 1440;
+      if (diff > 0 && diff < bestDiff) { bestDiff = diff; best = kzs[j]; }
+    }
+    return { active: false, name: best ? best.n : 'London KZ', rem: bestDiff };
+  }
+  function isNewsWin(now){
+    var d = new Date(now);
+    var day = d.getUTCDay();
+    if (day === 0 || day === 6) return false;
+    var khM = ((d.getUTCHours() + 7) % 24) * 60 + d.getUTCMinutes();
+    return (khM >= 19*60+20 && khM <= 19*60+45) || (khM >= 20*60+20 && khM <= 20*60+45) || (khM >= 50 && khM <= 80);
+  }
+  function fmtMins(m){
+    var h = Math.floor(m / 60), r = m % 60;
+    return h > 0 ? (h + 'h ' + r + 'm') : (r + 'm');
+  }
   function updTicker(){
     if (document.hidden) return;
+    pollBgMarkets();
     var box = document.getElementById('of-ticker');
     if (!box) return;
     var curSym = (typeof SYM !== 'undefined' && SYM.id) ? SYM.id : 'XAU';
+    var syms = [['XAU','XAU/USD'],['BTC','BTC/USD'],['EUR','EUR/USD'],['NAS','NAS100']];
     if (!box.dataset.init) {
-      var syms = [['XAU','XAU/USD'],['BTC','BTC/USD'],['EUR','EUR/USD'],['NAS','NAS100']];
       var btns = syms.map(function(p){
         return '<button type="button" class="of-tk-sym" data-tksym="'+p[0]+'">'+p[1]+'</button>';
       }).join('');
-      box.innerHTML = '<div class="of-tk-syms">'+btns+'</div><div class="of-tk-meta"><span class="of-tk-kz" id="tk-kz"></span><span id="tk-kh"></span><span id="tk-ny"></span></div>';
+      box.innerHTML = '<div class="of-tk-syms">'+btns+'</div><div class="of-tk-meta"><span class="of-tk-kz" id="tk-kz"></span><span id="tk-news"></span><span id="tk-kh"></span><span id="tk-ny"></span></div>';
       box.querySelectorAll('[data-tksym]').forEach(function(b){
         b.onclick = function(){
           var sel = document.getElementById('symSel');
@@ -10849,19 +11015,38 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
       });
       box.dataset.init = '1';
     }
+    var labels = { XAU:'XAU/USD', BTC:'BTC/USD', EUR:'EUR/USD', NAS:'NAS100' };
     box.querySelectorAll('[data-tksym]').forEach(function(b){
-      b.classList.toggle('on', b.getAttribute('data-tksym') === curSym);
+      var id = b.getAttribute('data-tksym');
+      b.classList.toggle('on', id === curSym);
+      var sc = null;
+      try { sc = JSON.parse(localStorage.getItem('of_scan_v1_' + id) || 'null'); } catch (e) {}
+      var badge = '';
+      if (sc && sc.active && (Date.now() - (sc.ts || 0) < 3600000)) {
+        badge = sc.dir === 1 ? ' <span style="color:#2ee6b0">▲</span>' : ' <span style="color:#fb7185">▼</span>';
+      } else if (sc && Math.abs(sc.score || 0) >= 55 && (Date.now() - (sc.ts || 0) < 3600000)) {
+        badge = ' <span style="color:#fbbf24">⚡</span>';
+      }
+      var pctTxt = (sc && isFinite(sc.pct) && Math.abs(sc.pct) >= 0.05) ? (' <small style="opacity:.78;color:' + (sc.pct >= 0 ? '#2ee6b0' : '#fb7185') + '">' + (sc.pct >= 0 ? '+' : '') + sc.pct.toFixed(1) + '%</small>') : '';
+      b.innerHTML = (labels[id] || id) + badge + pctTxt;
     });
     var now = Date.now();
-    var khEl = document.getElementById('tk-kh'), nyEl = document.getElementById('tk-ny'), kzEl = document.getElementById('tk-kz');
+    var khEl = document.getElementById('tk-kh'), nyEl = document.getElementById('tk-ny'), kzEl = document.getElementById('tk-kz'), nwEl = document.getElementById('tk-news');
     if (khEl) khEl.textContent = '🇰🇭 ' + new Date(now).toLocaleTimeString('en-GB',{timeZone:'Asia/Phnom_Penh',hour:'2-digit',minute:'2-digit',second:'2-digit'});
     if (nyEl) nyEl.textContent = '🗽 NY ' + new Date(now).toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
+    if (nwEl) {
+      var nw = isNewsWin(now);
+      nwEl.innerHTML = nw ? '<span style="background:rgba(251,113,133,.16);color:#fda4af;border:1px solid rgba(251,113,133,.35);padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:700">⚠ US News Window</span>' : '';
+    }
     if (kzEl) {
       var kzRes = (typeof zoneAt === 'function') ? zoneAt(now) : null;
       var kz = (kzRes && kzRes.zone) ? kzRes.zone : (kzRes && kzRes.name ? kzRes : null);
       var closed = (typeof marketClosedAt === 'function') ? marketClosedAt(now) : false;
+      var nkz = nextKzInfo(now);
       kzEl.className = 'of-tk-kz' + (closed || !kz ? ' off' : '');
-      kzEl.innerHTML = '<i></i>' + (closed ? 'ទីផ្សារបិទ' : kz ? kz.name : 'Off-Peak Session');
+      if (closed) kzEl.innerHTML = '<i></i>ទីផ្សារបិទ';
+      else if (kz) kzEl.innerHTML = '<i></i>' + kz.name + ' · សល់ ' + fmtMins(nkz.rem);
+      else kzEl.innerHTML = '<i></i>Off-Peak · ' + nkz.name + ' ក្នុង ' + fmtMins(nkz.rem);
     }
   }
   setInterval(updTicker, 1000);
@@ -11514,6 +11699,74 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
     prevNum = num;
   });
   obs.observe(pxEl, { childList: true, characterData: true, subtree: true });
+})();
+</script>
+<script>
+(() => {
+  window.__openPriceAlerts = () => {
+    let ov = document.getElementById('al-modal');
+    if (ov) ov.remove();
+    const curPx = (typeof S !== 'undefined' && S.candles && S.candles.length) ? S.candles[S.candles.length - 1].c : 0;
+    const symId = (typeof SYM !== 'undefined' && SYM.id) ? SYM.id : 'XAU';
+    const dec = symId === 'EUR' ? 5 : (symId === 'BTC' || symId === 'NAS' ? 1 : 2);
+    ov = document.createElement('div');
+    ov.id = 'al-modal';
+    ov.className = 'jrn-back';
+    ov.innerHTML = `<div class="jrn-card" style="max-width:460px">
+      <div class="jrn-hdr">
+        <div class="jrn-title"><b>🔔 Price Alerts · ${esc(symId)}</b><span style="font-size:11px;color:#94a3b8">តម្លៃបច្ចុប្បន្ន៖ <b style="color:#f8fafc">${curPx ? pf(curPx, dec) : '—'}</b></span></div>
+        <button type="button" class="vtoggle" id="al-close">✕ បិទ</button>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div style="display:flex;gap:6px">
+          <input id="al-px-in" type="number" step="any" placeholder="បញ្ចូលតម្លៃ Alert..." value="${curPx ? curPx.toFixed(dec) : ''}" style="flex:1;padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.85);color:#f8fafc;font-weight:700">
+          <button type="button" class="fast-btn" id="al-add-btn" style="padding:8px 14px">+ បន្ថែម</button>
+        </div>
+        ${curPx ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${[-0.01, -0.005, 0.005, 0.01].map(pct => {
+          const tgt = (curPx * (1 + pct)).toFixed(dec);
+          return `<button type="button" class="vtoggle al-pre" data-px="${tgt}" style="font-size:11px">${pct > 0 ? '+' : ''}${(pct*100).toFixed(1)}% (${tgt})</button>`;
+        }).join('')}</div>` : ''}
+        <div id="al-list" style="display:grid;gap:6px;max-height:220px;overflow-y:auto"></div>
+      </div>
+    </div>`;
+    document.body.appendChild(ov);
+    const renderList = () => {
+      const box = ov.querySelector('#al-list');
+      const arr = (typeof CH !== 'undefined' && Array.isArray(CH.alerts)) ? CH.alerts : [];
+      if (!arr.length) {
+        box.innerHTML = '<div style="text-align:center;padding:18px;color:#94a3b8;font-size:12px">មិនទាន់មាន Alert ទេ · បញ្ចូលតម្លៃខាងលើ ឬចុចលើក្រាហ្វ</div>';
+      } else {
+        box.innerHTML = arr.map((a, idx) => `<div class="jrn-item"><span><b style="color:${a.dir > 0 ? '#2ee6b0' : '#fb7185'}">${a.dir > 0 ? '▲ ឡើងដល់' : '▼ ចុះដល់'}</b> <b>${pf(a.p, dec)}</b></span><button type="button" class="vtoggle al-del" data-i="${idx}" style="color:#fda4af;padding:3px 8px">✕ លុប</button></div>`).join('');
+        box.querySelectorAll('.al-del').forEach(b => {
+          b.onclick = () => {
+            CH.alerts.splice(Number(b.getAttribute('data-i')), 1);
+            store.set('alerts', CH.alerts);
+            try { renderChart(); renderFastSignal(); } catch (e) {}
+            renderList();
+          };
+        });
+      }
+    };
+    const addVal = val => {
+      const pVal = parseFloat(val);
+      if (!isFinite(pVal) || pVal <= 0) return toast('សូមបញ្ចូលតម្លៃត្រឹមត្រូវ');
+      CH.alerts.push({ p: Number(pVal.toFixed(dec)), dir: curPx && pVal < curPx ? -1 : 1 });
+      store.set('alerts', CH.alerts);
+      toast('🔔 បានដាក់ Alert នៅ ' + pf(pVal, dec));
+      try { renderChart(); renderFastSignal(); } catch (e) {}
+      renderList();
+    };
+    ov.querySelector('#al-add-btn').onclick = () => addVal(ov.querySelector('#al-px-in').value);
+    ov.querySelectorAll('.al-pre').forEach(b => { b.onclick = () => addVal(b.getAttribute('data-px')); });
+    ov.querySelector('#al-close').onclick = () => ov.remove();
+    ov.onclick = e => { if (e.target === ov) ov.remove(); };
+    renderList();
+  };
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 })();
 </script>
 </body></html>
