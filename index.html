@@ -53,7 +53,7 @@
 }
 
 </style>
-<title>ORDER FLOW PRO v6.5</title>
+<title>ORDER FLOW PRO v6.11</title>
 <meta name="theme-color" content="#05071e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1809,7 +1809,7 @@ body[data-pg="chart"] .cxbar .seg .chip[aria-pressed="true"],#v-chart .cxbar .se
 <div class="seg" role="group" aria-label="Timeframe"><button class="chip tfb" data-tf="5min" aria-pressed="false">M5</button><button class="chip tfb" data-tf="15min" aria-pressed="true">M15</button><button class="chip tfb" data-tf="30min" aria-pressed="false">M30</button><button class="chip tfb" data-tf="1h" aria-pressed="false">H1</button><button class="chip tfb" data-tf="4h" aria-pressed="false">H4</button></div>
 <div class="cxg"><button class="cxb" id="c-zout" aria-label="បង្រួម"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><button class="cxb" id="c-zin" aria-label="ពង្រីក"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="cxb" id="c-live" aria-label="ទៅ Live"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div>
 <div class="cxg"><button class="cxb" id="c-ru" aria-label="វាស់" aria-pressed="false" title="វាស់ចម្ងាយ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button><button class="cxb" id="c-al" aria-label="ជូនដំណឹងតម្លៃ" aria-pressed="false" title="ជូនដំណឹងតម្លៃ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button><button class="cxb" id="c-an" aria-label="Analyst" aria-pressed="true" title="Analyst"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button></div>
-<details class="cxl" id="cx-tools"><summary class="cxb" style="border-color:rgba(56,189,248,.35);color:#7dd3fc">⚡ Tools</summary><div class="cxlp" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-width:220px"><button class="chip" id="c-rep" title="Market Replay Simulator">⏪ Replay</button><button class="chip" id="c-domt" title="Live DOM Ladder &amp; Tape">📊 DOM/Tape</button><button class="chip" id="c-shot" title="ថតរូប Share Card">📸 Share</button><button class="chip" id="c-split" title="បង្ហាញ 2 Timeframe ព្រមគ្នា">🪟 Split</button><button class="chip" id="c-voice" title="សំឡេងប្រាប់ដំណឹង">🔊 Voice</button><button class="chip" id="c-theme" title="ប្តូរពណ៌ Theme">🎨 Theme</button><button class="chip" id="c-calc" title="ម៉ាស៊ីនគិតលេខ Lot Size & Risk/Reward">🧮 Lot Calc</button></div></details>
+<button type="button" class="cxb" id="c-rep-top" aria-label="Market Replay" title="⏪ Market Replay Simulator" style="color:#7dd3fc">⏪</button><details class="cxl" id="cx-tools"><summary class="cxb" style="border-color:rgba(56,189,248,.35);color:#7dd3fc">⚡ Tools</summary><div class="cxlp" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-width:220px"><button class="chip" id="c-rep" title="Market Replay Simulator">⏪ Replay</button><button class="chip" id="c-domt" title="Live DOM Ladder &amp; Tape">📊 DOM/Tape</button><button class="chip" id="c-shot" title="ថតរូប Share Card">📸 Share</button><button class="chip" id="c-split" title="បង្ហាញ 2 Timeframe ព្រមគ្នា">🪟 Split</button><button class="chip" id="c-voice" title="សំឡេងប្រាប់ដំណឹង">🔊 Voice</button><button class="chip" id="c-theme" title="ប្តូរពណ៌ Theme">🎨 Theme</button><button class="chip" id="c-calc" title="ម៉ាស៊ីនគិតលេខ Lot Size & Risk/Reward">🧮 Lot Calc</button></div></details>
 <div class="seg" role="group" aria-label="ប្រភេទក្រាហ្វ"><button class="chip ctb" data-ct="candle" aria-pressed="true">Candles</button><button class="chip ctb" data-ct="fp" aria-pressed="false">FP</button><button class="chip ctb" data-ct="svp" aria-pressed="false">SVP</button><button class="chip ctb" data-ct="tpo" aria-pressed="false">TPO</button><button class="chip" id="c-heat" aria-pressed="true" title="Liquidity Heatmap">🔥 HEAT</button><button class="chip" id="c-abs" aria-pressed="true" title="Absorption & Footprint Clusters">◎ ABS</button><button class="chip" id="c-tape" aria-pressed="true" title="Speed of Tape, Trapped Traders &amp; Exhaustion">⚡ TAPE</button><button class="chip" id="c-stat" aria-pressed="true" title="ATAS Cluster Statistic Table">📊 STAT</button><button class="chip" id="c-vp2" aria-pressed="true" title="Volume Profile 2: Dual Total + Bid/Ask Split Profile">📊 VP2</button></div>
 <div class="cxg"><button class="cxb" id="c-focus" aria-pressed="false" title="Focus: បង្ហាញតែអ្វីសំខាន់">◎ Focus</button></div>
 <details class="cxl" id="cxl"><summary class="cxb">Layers</summary><div class="cxlp">
@@ -5895,7 +5895,7 @@ function absBubblesSVG(G, _ofM) {
   } catch (e) { console.error('absBubblesSVG', e); return ''; }
 }
 function renderChart() {
-const r = S.res, _rawC = S.candles, c = (window.__replay && window.__replay.on && Array.isArray(_rawC) && _rawC.length >= 40) ? _rawC.slice(0, Math.max(40, Math.min(_rawC.length, window.__replay.idx))) : _rawC, box = $('#chart');
+const r = S.res, _rawC = (window.__replay && window.__replay.on && Array.isArray(window.__replay.candles) && window.__replay.candles.length >= 40) ? window.__replay.candles : S.candles, c = (window.__replay && window.__replay.on && Array.isArray(_rawC) && _rawC.length >= 40) ? _rawC.slice(0, Math.max(40, Math.min(_rawC.length, window.__replay.idx))) : _rawC, box = $('#chart');
 if (!box) return;
 const _cxd = document.getElementById('cxd');
 const _paidChart = !window.__fastPaidOk || window.__fastPaidOk();
@@ -5937,6 +5937,7 @@ const planOn = false;
 let hi = Math.max(...show.map(x => x.h)), lo = Math.min(...show.map(x => x.l));
 if (planOn) { hi = Math.max(hi, ...top.tps.map(t => t.p)); lo = Math.min(lo, top.sl); }
 if (S.of && S.of.live && !histOff && store.get('of_on', 1) && (!window.__sigVis || window.__sigVis('of'))) { hi = Math.max(hi, S.of.entry, S.of.sl, S.of.tp1); lo = Math.min(lo, S.of.entry, S.of.sl, S.of.tp1); }
+if (window.__replay && window.__replay.on && window.__replay.pos) { const _rp = window.__replay.pos; hi = Math.max(hi, _rp.entry, _rp.sl, _rp.tp); lo = Math.min(lo, _rp.entry, _rp.sl, _rp.tp); }
 const pad = Math.max((hi - lo) * .06, (SYM.minTick || 0.01) * 2); hi += pad; lo -= pad;
 if (CH.yAuto === undefined) CH.yAuto = true;
 if (!CH.yAuto) { const mid = (hi + lo) / 2, half = ((hi - lo) / 2) / Math.max(0.35, Math.min(3.5, CH.yZoom || 1)); hi = mid + half + (CH.yOff || 0); lo = mid - half + (CH.yOff || 0); }
@@ -6151,6 +6152,21 @@ for (let i = m0; i < n; i += sp) d += (d ? 'L' : 'M') + mX(i).toFixed(1) + ' ' +
 const vx0 = mX(Math.max(m0, st)), vx1 = Math.max(vx0 + 8, mX(Math.min(n - 1, end - 1)));
 s += `<g style="pointer-events:none"><rect x="${mx0}" y="${my0 - 4}" width="${mx1 - mx0}" height="${my1 - my0 + 8}" rx="9" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.06)"/><path d="${d}L${mX(n - 1).toFixed(1)} ${my1}L${mX(m0).toFixed(1)} ${my1}Z" fill="url(#gMM)"/><path d="${d}" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".9" stroke-linejoin="round"/><rect x="${vx0}" y="${my0 - 4}" width="${vx1 - vx0}" height="${my1 - my0 + 8}" rx="7" fill="rgba(235,187,85,.10)" stroke="var(--gold)" stroke-opacity=".8"/></g>`;
 CH.geo.mm = { x0: mx0, x1: mx1, y0: my0 - 6, m0, cnt, n }; }
+if (window.__replay && window.__replay.on && window.__replay.pos) {
+  const _rp = window.__replay.pos;
+  const _ye = Y(_rp.entry), _ys = Y(_rp.sl), _yt = Y(_rp.tp);
+  const _x0 = pl, _w = xr - pl;
+  s += `<g clip-path="url(#cp)">
+    <rect x="${_x0}" y="${Math.min(_ye, _yt)}" width="${_w}" height="${Math.abs(_yt - _ye)}" fill="rgba(46,230,176,.11)"/>
+    <rect x="${_x0}" y="${Math.min(_ye, _ys)}" width="${_w}" height="${Math.abs(_ys - _ye)}" fill="rgba(255,93,108,.11)"/>
+    <line x1="${_x0}" x2="${xr}" y1="${_yt}" y2="${_yt}" stroke="#2ee6b0" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <line x1="${_x0}" x2="${xr}" y1="${_ye}" y2="${_ye}" stroke="#38bdf8" stroke-width="1.6"/>
+    <line x1="${_x0}" x2="${xr}" y1="${_ys}" y2="${_ys}" stroke="#ff5d6c" stroke-width="1.4" stroke-dasharray="5 3"/>
+  </g>`;
+  s += tag(_rp.tp, 'TP ' + pf(_rp.tp), '#16a34a', '#fff');
+  s += tag(_rp.entry, (_rp.dir === 1 ? 'BUY ' : 'SELL ') + pf(_rp.entry), '#0284c7', '#fff');
+  s += tag(_rp.sl, 'SL ' + pf(_rp.sl), '#dc2626', '#fff');
+}
 s += `<g id="xh" style="display:none;pointer-events:none"><line id="xh-l" y1="${pt}" y2="${Hh - pb}" stroke="var(--mut)" stroke-dasharray="3 3"/><line id="xh-h" x1="${pl}" x2="${xr}" stroke="var(--mut)" stroke-dasharray="3 3"/><rect id="xh-pb" x="${xr}" width="${pr - 2}" height="18" rx="3" fill="var(--ink)"/><text id="xh-pt" x="${xr + 5}" font-size="${mob ? 10 : 11}" font-weight="800" fill="var(--surface)" font-family="${mono}"></text><rect id="xh-tb" y="${Hh - pb + 2}" width="46" height="18" rx="4" fill="var(--ink)"/><text id="xh-tt" y="${Hh - pb + 15}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--surface)" font-family="${mono}"></text></g></svg>`;
 const f0 = show[0].o, lk = c[n - 1], dl = lk.c - f0, dp = dl / f0 * 100, tfL = ({ '5min': 'M5', '15min': 'M15', '30min': 'M30', '1h': 'H1', '4h': 'H4' })[S.cfg.tf] || S.cfg.tf;
 const _hm = ofBarMetrics(c, st, end, A), _hl = _hm.last, _hf = v => Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v), _hImb = _hl && (_hl.bid > 0 || _hl.ask > 0) ? (Math.max(_hl.ask, _hl.bid) / Math.max(1, Math.min(_hl.ask, _hl.bid))).toFixed(1) + 'x' : '1.0x';
@@ -7680,9 +7696,14 @@ if (pre.h1d || pre.h4d || (hctx && hctx.d1dir)) {
   else if (mSum === 1) fMTF = 5;
   else if (mSum === -1) fMTF = -5;
 }
-score += fST + fMC + fMTF;
+// Anti-Collinearity Cap: cap combined lagging trend indicators (EMA/ADX + RSI + SuperTrend + MACD) at ±32
+const _rawTrend = f1 + f3 + fST + fMC;
+const _capTrend = Math.max(-32, Math.min(32, _rawTrend));
+const _trendAdj = _capTrend - _rawTrend;
+score += fST + fMC + _trendAdj + fMTF;
 factors.push({ name: 'SuperTrend ' + (st.dir === 1 ? '↑' : '↓'), s: fST });
 factors.push({ name: 'MACD Hist', s: fMC });
+if (_trendAdj !== 0) factors.push({ name: 'Anti-Collinearity Cap', s: _trendAdj });
 if (md.id === 'swing' && Math.abs(fMTF) >= 12) { const bonus = fMTF > 0 ? 6 : -6; fMTF += bonus; score += bonus; }
 if (fMTF !== 0) factors.push({ name: 'MTF H1/H4/D1', s: fMTF });
 
@@ -7814,13 +7835,16 @@ else if (!inSession) { score = Math.round(score * _sp.mult); factors.push({ name
 else if (a < 0.62 * avgA) { score = Math.round(score * 0.60); factors.push({ name: 'Low ATR Chop', s: 0 }); }
 else { factors.push({ name: _sp.lbl + ' ✓', s: score >= 0 ? 6 : -6 }); score += (score >= 0 ? 6 : -6); }
 
-// V10 Anti-Chase Extension Penalty
+// V10+ Anti-Chase Extension Penalty (EMA21 + VWAP distance)
 const d0 = score >= 0 ? 1 : -1;
 const ext21 = d0 * (x.c - e21[i]) / a;
+const extVwap = d0 * (x.c - vNow) / a;
 const net3Atr = d0 * (x.c - c[Math.max(0, i - 3)].o) / a;
-if ((ext21 > 1.85 || net3Atr > 2.25 || barAtr > 1.85) && !sqFireBull && !sqFireBear) {
-  score -= d0 * 14;
-  factors.push({ name: 'Over-Extended ⚠', s: -d0 * 14 });
+const isOverExt = (ext21 > 1.75 || extVwap > 2.10 || net3Atr > 2.25 || barAtr > 1.85) && !sqFireBull && !sqFireBear;
+if (isOverExt) {
+  const pen = (ext21 > 2.35 || extVwap > 2.65) ? 26 : 18;
+  score -= d0 * pen;
+  factors.push({ name: 'Late Entry / Over-Ext ⚠', s: -d0 * pen });
 }
 score = Math.max(-100, Math.min(100, score));
 const dir = score >= 0 ? 1 : -1, absS = Math.abs(score);
@@ -8974,7 +8998,21 @@ el.innerHTML = `${(() => {
   const _lpx = (S.candles && S.candles.length) ? S.candles[S.candles.length - 1].c : 0;
   const _fpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _lpx;
   const _chg = _fpx > 0 ? ((_lpx - _fpx) / _fpx * 100) : 0;
-  return `${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL · ${esc(SYM.name)} · READY</small><div class="hero-px-row"><b class="hero-px">${_lpx ? pf(_lpx) : '—'}</b><span class="hero-chg ${_chg >= 0 ? 'up' : 'dn'}">${_chg >= 0 ? '+' : ''}${_chg.toFixed(2)}%</span></div><span class="fast-sub">${esc(mdNow.sub)}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ Start Signal</button></div></div>${modesHTML}${fastMiniChartSVG(null)}${fastPulseHTML(null)}${sentBarHTML(null)}<details class="fast-opt"><summary>⚙ កត្តាវិភាគ &amp; ការគណនា (Risk)</summary>${btPill}${riskBar}</details>${histHTML}`;
+  return `${(() => {
+  let dayR = 0, dayN = 0;
+  try {
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const startDay = t0.getTime();
+    ['XAU', 'BTC', 'EUR', 'NAS'].forEach(sym => {
+      const arr = JSON.parse(localStorage.getItem('fast_hist_v2_' + sym) || '[]');
+      if (Array.isArray(arr)) arr.forEach(x => { if (x && x.ts >= startDay && isFinite(x.r)) { dayR += Number(x.r); dayN++; } });
+    });
+  } catch (e) {}
+  if (dayN > 0 && dayR <= -2.0) {
+    return `<div class="vip-exp-banner" style="border-color:rgba(251,113,133,.5);background:linear-gradient(90deg,rgba(251,113,133,.16),rgba(15,23,42,.85))"><div><b style="color:#fda4af">🛡 Daily Risk Guard៖ ខាតថ្ងៃនេះ ${dayR.toFixed(2)}R</b> <span style="color:#fecdd3;font-size:11.5px">គួរផ្អាកជួញដូរ ឬប្រើ Lot 0.5× ដើម្បីការពារគណនី</span></div></div>`;
+  }
+  return '';
+})()}${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL · ${esc(SYM.name)} · READY</small><div class="hero-px-row"><b class="hero-px">${_lpx ? pf(_lpx) : '—'}</b><span class="hero-chg ${_chg >= 0 ? 'up' : 'dn'}">${_chg >= 0 ? '+' : ''}${_chg.toFixed(2)}%</span></div><span class="fast-sub">${esc(mdNow.sub)}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ Start Signal</button></div></div>${modesHTML}${fastMiniChartSVG(null)}${fastPulseHTML(null)}${sentBarHTML(null)}<details class="fast-opt"><summary>⚙ កត្តាវិភាគ &amp; ការគណនា (Risk)</summary>${btPill}${riskBar}</details>${histHTML}`;
 })()}`;
 const b = $('#fast-start'); if (b) b.onclick = () => FAST.start();
 bindModes(); bindFastRisk(el);
@@ -8986,7 +9024,21 @@ const trigTxt = (s.hi15 && s.lo15) ? `រង់ចាំ Breakout លើ <b>${pf
 const _wlpx = (S.candles && S.candles.length) ? S.candles[S.candles.length - 1].c : 0;
 const _wfpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _wlpx;
 const _wchg = _wfpx > 0 ? ((_wlpx - _wfpx) / _wfpx * 100) : 0;
-el.innerHTML = `${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · WAIT</small><div class="hero-px-row"><b class="hero-px">${_wlpx ? pf(_wlpx) : '—'}</b><span class="hero-chg ${_wchg >= 0 ? 'up' : 'dn'}">${_wchg >= 0 ? '+' : ''}${_wchg.toFixed(2)}%</span></div><span class="fast-sub">${esc(s.waitReason || ('ពិន្ទុ ' + s.score + '/100 មិនទាន់គ្រប់លក្ខខណ្ឌ'))}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ ស្កេនម្តងទៀត</button>${window.__isAdmin ? '<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>' : ''}</div></div>${!s.active ? modesHTML : ''}
+el.innerHTML = `${(() => {
+  let dayR = 0, dayN = 0;
+  try {
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const startDay = t0.getTime();
+    ['XAU', 'BTC', 'EUR', 'NAS'].forEach(sym => {
+      const arr = JSON.parse(localStorage.getItem('fast_hist_v2_' + sym) || '[]');
+      if (Array.isArray(arr)) arr.forEach(x => { if (x && x.ts >= startDay && isFinite(x.r)) { dayR += Number(x.r); dayN++; } });
+    });
+  } catch (e) {}
+  if (dayN > 0 && dayR <= -2.0) {
+    return `<div class="vip-exp-banner" style="border-color:rgba(251,113,133,.5);background:linear-gradient(90deg,rgba(251,113,133,.16),rgba(15,23,42,.85))"><div><b style="color:#fda4af">🛡 Daily Risk Guard៖ ខាតថ្ងៃនេះ ${dayR.toFixed(2)}R</b> <span style="color:#fecdd3;font-size:11.5px">គួរផ្អាកជួញដូរ ឬប្រើ Lot 0.5× ដើម្បីការពារគណនី</span></div></div>`;
+  }
+  return '';
+})()}${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · WAIT</small><div class="hero-px-row"><b class="hero-px">${_wlpx ? pf(_wlpx) : '—'}</b><span class="hero-chg ${_wchg >= 0 ? 'up' : 'dn'}">${_wchg >= 0 ? '+' : ''}${_wchg.toFixed(2)}%</span></div><span class="fast-sub">${esc(s.waitReason || ('ពិន្ទុ ' + s.score + '/100 មិនទាន់គ្រប់លក្ខខណ្ឌ'))}${btTxt}</span></div><div class="fast-acts"><button type="button" class="fast-btn" id="fast-start">▶ ស្កេនម្តងទៀត</button>${window.__isAdmin ? '<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>' : ''}</div></div>${!s.active ? modesHTML : ''}
 ${fastMiniChartSVG(s)}<div class="sig-tabs" data-sig-tabs><button type="button" class="sig-tab ${(window.__sigSubTab||'pulse')==='pulse'?'on':''}" data-st="pulse">📡 Pulse &amp; Sentiment</button><button type="button" class="sig-tab ${(window.__sigSubTab||'pulse')==='ai'?'on':''}" data-st="ai">🤖 AI Explainer</button></div>
 <div class="sig-pane" data-sp="pulse" ${(window.__sigSubTab||'pulse')==='pulse'?'':'hidden'}>${fastPulseHTML(s)}${sentBarHTML(s)}</div>
 <div class="sig-pane" data-sp="ai" ${(window.__sigSubTab||'pulse')==='ai'?'':'hidden'}>${fastExplainHTML(s)}</div>${(() => {
@@ -9064,7 +9116,21 @@ el.className = 'cxfast ' + (buy ? 'buy' : 'sell');
 const _alpx = lastPx || s.entry;
 const _afpx = (S.candles && S.candles.length > 1) ? S.candles[0].c : _alpx;
 const _achg = _afpx > 0 ? ((_alpx - _afpx) / _afpx * 100) : 0;
-el.innerHTML = `${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · ${s.active ? 'ACTIVE' : esc(s.state)}</small><div class="hero-px-row"><b class="hero-px">${pf(_alpx)}</b><span class="hero-chg ${_achg >= 0 ? 'up' : 'dn'}">${_achg >= 0 ? '+' : ''}${_achg.toFixed(2)}%</span></div><span class="fast-sub">${strTxt} · ${stTxt}${btTxt}</span></div><div class="fast-acts">${s.active ? (`<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">🔒 កំពុងតាមដាន</span>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">■ លុប &amp; ទាញថ្មី</button>` : '')) : (`<button type="button" class="fast-btn" id="fast-start">▶ Start Signal ថ្មី</button>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>` : ''))}<button type="button" class="fast-btn cp" id="fast-cp">📋 Copy</button><button type="button" class="fast-btn sec" id="fast-share-btn" title="បង្កើតរូបភាព Share Card">📸 Share</button>${(window.__isAdmin && window.__billCfg && window.__billCfg.vipChatId) ? '<button type="button" class="fast-btn sec" id="fast-vip-send" title="ផ្ញើចូល Telegram VIP Group">📨 VIP</button>' : ''}</div></div>
+el.innerHTML = `${(() => {
+  let dayR = 0, dayN = 0;
+  try {
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const startDay = t0.getTime();
+    ['XAU', 'BTC', 'EUR', 'NAS'].forEach(sym => {
+      const arr = JSON.parse(localStorage.getItem('fast_hist_v2_' + sym) || '[]');
+      if (Array.isArray(arr)) arr.forEach(x => { if (x && x.ts >= startDay && isFinite(x.r)) { dayR += Number(x.r); dayN++; } });
+    });
+  } catch (e) {}
+  if (dayN > 0 && dayR <= -2.0) {
+    return `<div class="vip-exp-banner" style="border-color:rgba(251,113,133,.5);background:linear-gradient(90deg,rgba(251,113,133,.16),rgba(15,23,42,.85))"><div><b style="color:#fda4af">🛡 Daily Risk Guard៖ ខាតថ្ងៃនេះ ${dayR.toFixed(2)}R</b> <span style="color:#fecdd3;font-size:11.5px">គួរផ្អាកជួញដូរ ឬប្រើ Lot 0.5× ដើម្បីការពារគណនី</span></div></div>`;
+  }
+  return '';
+})()}${vipExpBanner}<div class="fast-h"><div class="fast-t"><small class="hero-tag">HERO SIGNAL (${esc(s.tf)}) · ${s.active ? 'ACTIVE' : esc(s.state)}</small><div class="hero-px-row"><b class="hero-px">${pf(_alpx)}</b><span class="hero-chg ${_achg >= 0 ? 'up' : 'dn'}">${_achg >= 0 ? '+' : ''}${_achg.toFixed(2)}%</span></div><span class="fast-sub">${strTxt} · ${stTxt}${btTxt}</span></div><div class="fast-acts">${s.active ? (`<span class="fast-p" style="border-color:var(--gold);color:var(--gold)">🔒 កំពុងតាមដាន</span>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">■ លុប &amp; ទាញថ្មី</button>` : '')) : (`<button type="button" class="fast-btn" id="fast-start">▶ Start Signal ថ្មី</button>` + (window.__isAdmin ? `<button type="button" class="fast-btn stp" id="fast-stop">✕ លុប</button>` : ''))}${(s.active && window.__billCfg && window.__billCfg.wsGateway) ? '<button type="button" class="fast-btn" id="fast-exec-btn" style="background:linear-gradient(135deg,#10b981,#059669);border-color:#34d399;color:#fff" title="បញ្ជាចូល Order ១ ដងទៅ MT5 / Binance">⚡ Execute</button>' : ''}<button type="button" class="fast-btn cp" id="fast-cp">📋 Copy</button><button type="button" class="fast-btn sec" id="fast-share-btn" title="បង្កើតរូបភាព Share Card">📸 Share</button>${(window.__isAdmin && window.__billCfg && window.__billCfg.vipChatId) ? '<button type="button" class="fast-btn sec" id="fast-vip-send" title="ផ្ញើចូល Telegram VIP Group">📨 VIP</button>' : ''}</div></div>
 ${(() => {
     const c = S.candles; if (!c || c.length < 40) return '';
     const mtfD = (min) => {
@@ -9094,6 +9160,48 @@ ${(() => {
     return '';
   })()}
   ${(s.active && s.tf && typeof S !== 'undefined' && S.cfg && s.tf !== S.cfg.tf) ? `<div class="fast-outcome be" style="padding:7px 10px;font-size:11.5px"><span>⚠ កំពុងមើលក្រាហ្វ <b>${esc(S.cfg.tf)}</b> · Setup នេះតាមដាននៅ <b>${esc(s.tf)}</b></span></div>` : ''}
+  ${(() => {
+    const atrVal = Math.max(1e-9, s.atr || s.R || 1);
+    const ezHalf = Math.max(atrVal * 0.12, (SYM.minTick || 0.01) * 2);
+    const ezLo = s.entry - ezHalf, ezHi = s.entry + ezHalf;
+    const dist = Math.abs(_alpx - s.entry), distAtr = dist / atrVal;
+    const inZone = dist <= ezHalf;
+    const lc = (S.candles && S.candles.length) ? S.candles[S.candles.length - 1] : null;
+    const spikeRatio = (lc && atrVal > 0) ? (lc.h - lc.l) / atrVal : 0;
+    const slShow = s.tp1Hit ? (s.trailSL || s.entry) : s.sl;
+    const topReasons = (Array.isArray(s.factors) ? s.factors : [])
+      .filter(f => (buy ? f.s > 0 : f.s < 0))
+      .sort((a, b) => Math.abs(b.s) - Math.abs(a.s))
+      .slice(0, 3)
+      .map(f => f.name)
+      .join(' + ');
+    const whyTxt = (topReasons || (buy ? 'កម្លាំងទិញលើស' : 'កម្លាំងលក់លើស')) + (s.regime ? ' · ' + s.regime : '');
+    const invTxt = `បើទៀនបិទ${buy ? 'ក្រោម' : 'លើ'} ${pf(slShow)} គឺបាត់បង់លក្ខខណ្ឌ`;
+    const actTxt = !s.active
+      ? 'Setup បានបិទរួចហើយ — ចុច "▶ Start Signal ថ្មី" ដើម្បីស្កេនបន្ត'
+      : s.state === 'PENDING'
+        ? `រង់ចាំទាញដល់ Entry Zone (${pf(ezLo)} – ${pf(ezHi)}) ឬចុច "⚡ ចូល Market ឥឡូវ"`
+        : s.tp1Hit
+          ? `ដល់ TP1 ហើយ! បិទ 50% និងរំកិល SL មក Entry (${pf(s.entry)})`
+          : `កំពុងរត់ — រក្សា SL នៅ ${pf(slShow)} · គោលដៅ TP1 ${pf(s.tp1)}`;
+    const bt = (typeof FAST !== 'undefined' && FAST.backtest) ? FAST.backtest() : null;
+    const btBadge = (bt && bt.trades >= 3)
+      ? `<span style="padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;font-size:11px;font-weight:700">📊 ប្រវត្តិទៀនថ្មីៗ៖ Winrate ${Math.round(bt.wr)}% · ${bt.totR >= 0 ? '+' : ''}${bt.totR.toFixed(1)}R (${bt.trades} ដង)</span>`
+      : '';
+    const spikeBadge = spikeRatio >= 2.2
+      ? `<span style="padding:3px 8px;border-radius:999px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);color:#fbbf24;font-size:11px;font-weight:700">⚠ Volatility Spike (${spikeRatio.toFixed(1)}× ATR) — កុំដេញតម្លៃ</span>`
+      : '';
+    return `<div style="padding:10px 12px;border-radius:12px;background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.2);display:grid;gap:6px;font-size:12px;line-height:1.45">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <span style="padding:3px 8px;border-radius:999px;background:${inZone ? 'rgba(46,230,176,.16)' : 'rgba(255,255,255,.06)'};border:1px solid ${inZone ? 'rgba(46,230,176,.45)' : 'rgba(148,163,184,.25)'};color:${inZone ? '#6ee7b7' : '#e2e8f0'};font-size:11px;font-weight:700">📍 Entry Zone: ${pf(ezLo)} – ${pf(ezHi)}</span>
+        <span style="padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.2);color:#cbd5e1;font-size:11px">📏 ចម្ងាយ៖ ${pf(dist)} (${distAtr.toFixed(2)} ATR)${inZone ? ' · ក្នុង Zone ✓' : ''}</span>
+        ${btBadge}${spikeBadge}
+      </div>
+      <div><b style="color:#7dd3fc">🎯 ហេតុអ្វីចូល៖</b> <span style="color:#e2e8f0">${esc(whyTxt)}</span></div>
+      <div><b style="color:#fda4af">🛑 ចំណុចបោះបង់៖</b> <span style="color:#cbd5e1">${esc(invTxt)}</span></div>
+      <div><b style="color:#6ee7b7">⚡ សកម្មភាពបន្ទាប់៖</b> <span style="color:#e2e8f0">${esc(actTxt)}</span></div>
+    </div>`;
+  })()}
   ${(() => {
     const fs = Array.isArray(s.factors) ? s.factors : [];
     const sumCat = rx => fs.filter(f => rx.test(f.name)).reduce((a, f) => a + (f.s || 0), 0);
@@ -9189,6 +9297,8 @@ el.querySelectorAll('[data-copy-px]').forEach(card => {
 });
 const fsh = $('#fast-share-btn');
 if (fsh && window.__makeShareCard) fsh.onclick = () => window.__makeShareCard(s);
+const bex = $('#fast-exec-btn');
+if (bex && window.__openExecModal) bex.onclick = () => window.__openExecModal(s);
 const bv = $('#fast-vip-send');
 if (bv && window.__sendVipSignalTG) bv.onclick = () => {
   if (window.__tgSentVip) window.__tgSentVip.delete((s.ts || 0) + ':START:' + (s.state || ''));
@@ -9775,7 +9885,20 @@ finally { inflight--; }
 let wsSym = '';
 async function openWS() {
 if (ws && wsSym && wsSym !== SYM.td) { try { ws.close(); } catch (e) { } ws = null; wsOk = false; wsSym = ''; }
-if (typeof window.getTDKey !== 'function' || typeof WebSocket === 'undefined' || ws || Date.now() < hold) return;
+if (typeof WebSocket === 'undefined' || ws || Date.now() < hold) return;
+const gwUrl = String((window.__billCfg && window.__billCfg.wsGateway) || '').trim();
+if (gwUrl && /^wss?:\/\//i.test(gwUrl)) {
+  const subSym = SYM.td; wsSym = subSym;
+  try {
+    ws = new WebSocket(gwUrl + (gwUrl.includes('?') ? '&' : '?') + 'symbol=' + encodeURIComponent(subSym)); wsAt = Date.now();
+    ws.onopen = () => { wsOk = true; wsTry = 0; try { ws.send(JSON.stringify({ action: 'subscribe', params: { symbols: subSym } })); } catch (e) {} paint(); };
+    ws.onmessage = ev => { try { const d = JSON.parse(ev.data); const p = +d.price; if (d.symbol && d.symbol !== SYM.td) return; if (p > 0) { errs = 0; applyPrice(p, Date.now()); } } catch (e) {} };
+    ws.onerror = () => { wsOk = false; };
+    ws.onclose = () => { ws = null; wsOk = false; paint(); };
+    return;
+  } catch (e) { ws = null; wsOk = false; }
+}
+if (typeof window.getTDKey !== 'function') return;
 let key; try { key = await window.getTDKey(); } catch (e) { return; } if (!key) return;
 const subSym = SYM.td; wsSym = subSym;
 try {
@@ -10863,6 +10986,7 @@ function mountAdmin() {
       const btok = el('input', { type: 'password', placeholder: 'Telegram Bot Token (ពី @BotFather)', value: b.botToken || '', autocomplete: 'off' });
       const bcid = el('input', { type: 'text', placeholder: 'Telegram Chat ID របស់អ្នក (ពី @userinfobot)', value: b.chatId || '' });
       const bvip = el('input', { type: 'text', placeholder: 'Telegram VIP Group/Channel ID (ឧ. -100...)', value: b.vipChatId || '' });
+      const bgw = el('input', { type: 'text', placeholder: 'WebSocket Gateway URL (ឧ. wss://your-server.onrender.com/ws)', value: b.wsGateway || '' });
       const pw = el('input', { type: 'number', min: '1', step: '0.5', value: b.pWeek || 5 });
       const pm = el('input', { type: 'number', min: '1', step: '0.5', value: b.pMonth || 15 });
       const py = el('input', { type: 'number', min: '1', step: '1', value: b.pYear || 120 });
@@ -10931,7 +11055,7 @@ function mountAdmin() {
       const bsave = el('button', { type: 'button', class: 'btn', onclick: async () => {
         bsave.disabled = true;
         try {
-          const payload = { bank: bank.value.trim() || 'ABA Bank / KHQR', accName: aname.value.trim(), accNum: anum.value.trim(), tg: atg.value.trim(), botToken: btok.value.trim(), chatId: bcid.value.trim(), vipChatId: bvip.value.trim(), pWeek: +pw.value || 5, pMonth: +pm.value || 15, pYear: +py.value || 120, qr: qrData, updatedAt: Date.now() };
+          const payload = { bank: bank.value.trim() || 'ABA Bank / KHQR', accName: aname.value.trim(), accNum: anum.value.trim(), tg: atg.value.trim(), botToken: btok.value.trim(), chatId: bcid.value.trim(), vipChatId: bvip.value.trim(), wsGateway: bgw.value.trim(), pWeek: +pw.value || 5, pMonth: +pm.value || 15, pYear: +py.value || 120, qr: qrData, updatedAt: Date.now() };
           await setDoc(doc(db, 'config', 'billing'), payload, { merge: true });
           window.__billCfg = payload;
           bmsg.className = 'gmsg ok'; bmsg.textContent = 'បានរក្សាទុកព័ត៌មានទទួលប្រាក់ ✓';
@@ -10948,6 +11072,7 @@ function mountAdmin() {
           el('label', {}, 'Telegram Bot Token (ទទួល Slip + Gmail ស្វ័យប្រវត្តិ)', btok),
           el('label', {}, 'Telegram Chat ID (ID គណនី ឬ Group ទទួលដំណឹង)', bcid),
           el('label', {}, 'Telegram VIP Group ID (ផ្ញើ Start Signal ស្វ័យប្រវត្តិ)', bvip),
+          el('label', {}, '🌐 WebSocket Streaming Gateway (24/7 Server Proxy)', bgw),
           el('button', { type: 'button', class: 'sm', style: 'justify-self:start', onclick: async ev => {
             const bt = ev.currentTarget, tk = btok.value.trim(), cid = bvip.value.trim();
             if (!tk || !cid) { bmsg.className = 'gmsg err'; bmsg.textContent = 'សូមបញ្ចូល Bot Token និង VIP Group ID ជាមុនសិន។'; return; }
@@ -11558,8 +11683,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
 </script>
 <script>
 (() => {
-  // --- Feature 1: Market Replay & Bar-by-Bar Simulator ---
-  window.__replay = { on: false, idx: 0, playing: false, timer: null, speed: 900, pos: null, pnlR: 0, trades: 0 };
+  // --- Feature 1: Market Replay & Bar-by-Bar Paper Trading Simulator ---
+  window.__replay = { on: false, idx: 0, playing: false, timer: null, speed: 900, pos: null, pnlR: 0, trades: 0, wins: 0, losses: 0, candles: null, candKey: '', loading5k: false };
   const ensureRepBar = () => {
     let rb = document.getElementById('replay-bar');
     if (!rb) {
@@ -11572,30 +11697,62 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
     }
     return rb;
   };
+  const syncRepBtns = on => {
+    ['c-rep', 'c-rep-top'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.classList.toggle('on', !!on);
+    });
+  };
   const renderRepBar = () => {
     const rb = ensureRepBar(), R = window.__replay;
     if (!R.on) { rb.hidden = true; return; }
     rb.hidden = false;
-    const c = S.candles || [], curBar = c[Math.max(0, R.idx - 1)];
+    const _curKey = (typeof SYM !== 'undefined' ? SYM.id : 'XAU') + '|' + (S.cfg ? S.cfg.tf : 'M15');
+    if (R.candKey && R.candKey !== _curKey) { R.candles = null; R.candKey = ''; }
+    const c = (Array.isArray(R.candles) && R.candles.length >= 40) ? R.candles : (S.candles || []), curBar = c[Math.max(0, R.idx - 1)];
     const px = curBar ? curBar.c : 0;
     let openR = 0;
     if (R.pos && px) {
       const risk = Math.max(1e-6, R.pos.r || 1);
       openR = (R.pos.dir === 1 ? px - R.pos.entry : R.pos.entry - px) / risk;
     }
+    const wr = R.trades ? Math.round((R.wins / R.trades) * 100) : 0;
+    const spdLbl = R.speed <= 220 ? '4×' : R.speed <= 480 ? '2×' : '1×';
     rb.innerHTML = `<b style="color:#7dd3fc">⏪ REPLAY (${R.idx}/${c.length})</b>
-      <button type="button" id="rep-bk">◀</button>
-      <button type="button" id="rep-step">▶ +1</button>
+      <input type="range" id="rep-rng" min="40" max="${Math.max(40, c.length)}" value="${R.idx}" style="width:90px;accent-color:#38bdf8" title="អូសទៅទៀនចាស់ៗ">
+      <button type="button" id="rep-bk" title="ថយក្រោយ ១ ទៀន">◀</button>
+      <button type="button" id="rep-step" title="ដើរទៅមុខ ១ ទៀន">▶ +1</button>
       <button type="button" id="rep-play" class="${R.playing ? 'on' : ''}">${R.playing ? '⏸ Pause' : '▶ Play'}</button>
+      <button type="button" id="rep-5k" title="ទាញទៀនប្រវត្តិរហូតដល់ 5,000 ទៀន" ${R.loading5k ? 'disabled' : ''}>${R.loading5k ? '⏳ 5K...' : (c.length >= 4500 ? '✓ 5K' : '📥 5,000 ទៀន')}</button>
+      <button type="button" id="rep-spd" title="ប្តូរល្បឿន (1× / 2× / 4×)">⚡ ${spdLbl}</button>
       <button type="button" class="buy" id="rep-buy">BUY</button>
       <button type="button" class="sell" id="rep-sell">SELL</button>
       ${R.pos ? `<button type="button" id="rep-cls">✕ បិទ (${openR >= 0 ? '+' : ''}${openR.toFixed(2)}R)</button>` : ''}
-      <span style="margin-left:auto;color:${R.pnlR >= 0 ? '#6ee7b7' : '#fda4af'};font-weight:700">Paper: ${R.pnlR >= 0 ? '+' : ''}${R.pnlR.toFixed(2)}R (${R.trades})</span>
+      <span style="margin-left:auto;color:${R.pnlR >= 0 ? '#6ee7b7' : '#fda4af'};font-weight:700">Paper: ${R.pnlR >= 0 ? '+' : ''}${R.pnlR.toFixed(2)}R · ${R.wins}W/${R.losses}L (${wr}%)</span>
+      <button type="button" id="rep-rst" title="សម្អាតលទ្ធផល Paper">↺</button>
       <button type="button" id="rep-exit">✕ ចេញ</button>`;
-    const stepFwd = () => {
-      if (R.idx < c.length) { R.idx++; renderRepBar(); renderChart(); }
-      else { R.playing = false; clearInterval(R.timer); renderRepBar(); }
+    const checkAutoClose = bar => {
+      if (!R.pos || !bar) return;
+      const p = R.pos;
+      if (p.dir === 1) {
+        if (bar.l <= p.sl) { R.pnlR -= 1; R.losses++; R.trades++; R.pos = null; toast('🛑 Replay ប៉ះ SL (-1.00R)'); }
+        else if (bar.h >= p.tp) { R.pnlR += 2; R.wins++; R.trades++; R.pos = null; toast('🏆 Replay ដល់ TP (+2.00R)'); }
+      } else {
+        if (bar.h >= p.sl) { R.pnlR -= 1; R.losses++; R.trades++; R.pos = null; toast('🛑 Replay ប៉ះ SL (-1.00R)'); }
+        else if (bar.l <= p.tp) { R.pnlR += 2; R.wins++; R.trades++; R.pos = null; toast('🏆 Replay ដល់ TP (+2.00R)'); }
+      }
     };
+    const stepFwd = () => {
+      if (R.idx < c.length) {
+        R.idx++;
+        checkAutoClose(c[R.idx - 1]);
+        renderRepBar(); renderChart();
+      } else {
+        R.playing = false; clearInterval(R.timer); renderRepBar();
+      }
+    };
+    const rng = rb.querySelector('#rep-rng');
+    if (rng) rng.oninput = () => { R.idx = +rng.value; renderRepBar(); renderChart(); };
     rb.querySelector('#rep-bk').onclick = () => { if (R.idx > 40) { R.idx--; renderRepBar(); renderChart(); } };
     rb.querySelector('#rep-step').onclick = stepFwd;
     rb.querySelector('#rep-play').onclick = () => {
@@ -11604,37 +11761,98 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
       if (R.playing) R.timer = setInterval(stepFwd, R.speed);
       renderRepBar();
     };
+    const b5k = rb.querySelector('#rep-5k');
+    if (b5k) b5k.onclick = async () => {
+      if (R.loading5k) return;
+      R.loading5k = true;
+      renderRepBar();
+      try {
+        let bars = [];
+        if (typeof SYM !== 'undefined' && SYM.id === 'BTC' && typeof bnJ === 'function' && typeof bnTf === 'function') {
+          let endT = Date.now();
+          for (let p = 0; p < 5; p++) {
+            const chunk = await bnJ(`/klines?symbol=${BN.sym}&interval=${bnTf()}&limit=1000&endTime=${endT}`);
+            if (!Array.isArray(chunk) || !chunk.length) break;
+            const mapped = chunk.map(x => ({ t: +x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], v: +x[5] }));
+            bars = mapped.concat(bars);
+            endT = mapped[0].t - 1;
+            if (chunk.length < 1000) break;
+          }
+          const seen = new Set();
+          bars = bars.filter(b => { if (seen.has(b.t)) return false; seen.add(b.t); return true; }).slice(-5000);
+        } else {
+          const key = (typeof getTDKey === 'function') ? getTDKey() : (store.get('td_key', '') || '');
+          if (!key) throw new Error('no-td-key');
+          const tfObj = (typeof srvTf === 'function') ? srvTf() : { iv: '15min', mult: 1 };
+          const url = 'https://api.twelvedata.com/time_series?symbol=' + encodeURIComponent(SYM.td) + '&interval=' + encodeURIComponent(tfObj.iv) + '&timezone=UTC&outputsize=5000&format=CSV&apikey=' + encodeURIComponent(key);
+          const res = await fetchTO(url, 20000);
+          const txt = await res.text();
+          if (!res.ok || !txt || txt.trim()[0] === '{') throw new Error('td-limit-or-error');
+          bars = parseTD({ result: txt }, 0, null) || [];
+          if (tfObj.mult > 1 && typeof resample === 'function') bars = resample(bars, tfObj.mult * (S.cfg.min || 5));
+        }
+        if (bars.length < 50) throw new Error('insufficient-bars');
+        R.candles = bars;
+        R.candKey = (typeof SYM !== 'undefined' ? SYM.id : 'XAU') + '|' + (S.cfg ? S.cfg.tf : 'M15');
+        R.idx = Math.max(40, Math.min(bars.length - 40, Math.floor(bars.length * 0.5)));
+        toast('📥 បានផ្ទុក ' + bars.length + ' ទៀនសម្រាប់ Replay ✓');
+      } catch (e) {
+        toast('❌ ទាញ 5,000 ទៀនមិនបាន៖ ' + (e && e.message ? e.message : 'error'));
+      }
+      R.loading5k = false;
+      renderRepBar(); renderChart();
+    };
+    rb.querySelector('#rep-spd').onclick = () => {
+      R.speed = R.speed > 500 ? 450 : R.speed > 250 ? 200 : 900;
+      if (R.playing) { clearInterval(R.timer); R.timer = setInterval(stepFwd, R.speed); }
+      renderRepBar();
+    };
     const openPos = dir => {
       if (!px) return;
       const atr = (S.res && S.res.A) || Math.max(1e-4, px * 0.002);
-      R.pos = { dir, entry: px, r: atr };
-      toast((dir === 1 ? '🟢 Paper BUY @ ' : '🔴 Paper SELL @ ') + pf(px));
-      renderRepBar();
+      const r = Math.max(1e-6, atr * 1.2);
+      const sl = px - dir * r;
+      const tp = px + dir * r * 2;
+      R.pos = { dir, entry: px, r, sl, tp };
+      toast((dir === 1 ? '🟢 Paper BUY @ ' : '🔴 Paper SELL @ ') + pf(px) + ' (RR 1:2)');
+      renderRepBar(); renderChart();
     };
     rb.querySelector('#rep-buy').onclick = () => openPos(1);
     rb.querySelector('#rep-sell').onclick = () => openPos(-1);
     const clsBtn = rb.querySelector('#rep-cls');
     if (clsBtn) clsBtn.onclick = () => {
-      R.pnlR += openR; R.trades++; R.pos = null;
+      R.pnlR += openR; R.trades++;
+      if (openR >= 0) R.wins++; else R.losses++;
+      R.pos = null;
       toast('បិទ Paper Trade (' + (openR >= 0 ? '+' : '') + openR.toFixed(2) + 'R)');
-      renderRepBar();
+      renderRepBar(); renderChart();
+    };
+    rb.querySelector('#rep-rst').onclick = () => {
+      R.pos = null; R.pnlR = 0; R.trades = 0; R.wins = 0; R.losses = 0;
+      renderRepBar(); renderChart();
     };
     rb.querySelector('#rep-exit').onclick = () => {
       R.on = false; R.playing = false; clearInterval(R.timer);
-      const b = document.getElementById('c-rep'); if (b) b.classList.remove('on');
+      syncRepBtns(false);
       renderRepBar(); renderChart();
     };
   };
-  const repBtn = document.getElementById('c-rep');
-  if (repBtn) repBtn.onclick = () => {
-    const c = S.candles || [];
+  const toggleReplay = () => {
+    const _tk = (typeof SYM !== 'undefined' ? SYM.id : 'XAU') + '|' + (S.cfg ? S.cfg.tf : 'M15');
+    const R0 = window.__replay;
+    if (R0.candKey && R0.candKey !== _tk) { R0.candles = null; R0.candKey = ''; }
+    const c = (Array.isArray(R0.candles) && R0.candles.length >= 40) ? R0.candles : (S.candles || []);
     if (c.length < 45) { toast('ទិន្នន័យទៀនមិនទាន់គ្រប់គ្រាន់សម្រាប់ Replay'); return; }
     const R = window.__replay;
     R.on = !R.on;
-    if (R.on) { R.idx = Math.max(40, c.length - 25); R.playing = false; clearInterval(R.timer); repBtn.classList.add('on'); }
-    else { R.playing = false; clearInterval(R.timer); repBtn.classList.remove('on'); }
+    if (R.on) { R.idx = Math.max(40, c.length - 40); R.playing = false; clearInterval(R.timer); syncRepBtns(true); }
+    else { R.playing = false; clearInterval(R.timer); syncRepBtns(false); }
     renderRepBar(); renderChart();
   };
+  ['c-rep', 'c-rep-top'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.onclick = toggleReplay;
+  });
 
   // --- Feature 2: Live DOM Ladder & Time & Sales Tape ---
   const dtBtn = document.getElementById('c-domt');
@@ -11979,7 +12197,13 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
         <div class="jrn-kpi"><small>Avg / Trade</small><b>${(cum / trades.length >= 0 ? '+' : '')}${(cum / trades.length).toFixed(2)}R</b></div>
       </div>
       <div class="jrn-eq"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:110px;display:block"><line x1="${pad}" y1="${yZero}" x2="${W - pad}" y2="${yZero}" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3"/><polygon points="${areaPts}" fill="${cum >= 0 ? 'rgba(46,230,176,0.14)' : 'rgba(251,113,133,0.14)'}"/><polyline fill="none" stroke="${eqCol}" stroke-width="2.2" stroke-linejoin="round" points="${pts}"/></svg></div>
-      <div class="jrn-splits">
+      ${(() => {
+        const sArr = Object.entries(bySess).filter(([, v]) => v.n > 0).sort((a, b) => b[1].r - a[1].r);
+        const pArr = Object.entries(bySym).filter(([, v]) => v.n > 0).sort((a, b) => b[1].r - a[1].r);
+        if (!sArr.length && !pArr.length) return '';
+        const bestS = sArr[0], worstS = sArr.length > 1 ? sArr[sArr.length - 1] : null, bestP = pArr[0];
+        return `<div style="padding:8px 10px;border-radius:10px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);font-size:11.5px;color:#e2e8f0;margin-bottom:8px"><b>💡 AI Post-Trade Insight៖</b> ${bestS ? `Session ល្អបំផុត <b>${bestS[0]}</b> (${bestS[1].r >= 0 ? '+' : ''}${bestS[1].r.toFixed(1)}R)` : ''}${worstS && worstS[1].r < 0 ? ` · គួរប្រយ័ត្ន <b>${worstS[0]}</b> (${worstS[1].r.toFixed(1)}R)` : ''}${bestP ? ` · គូប្រាក់ខ្លាំង <b>${esc(bestP[0])}</b>` : ''}</div>`;
+      })()}<div class="jrn-splits">
         <div class="jrn-box"><b>🕒 Win Rate តាម Session</b>${sessRows}</div>
         <div class="jrn-box"><b>💱 Win Rate តាមគូប្រាក់</b>${symRows}</div>
       </div>
@@ -12177,4 +12401,82 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rech
   };
 })();
 </script>
+
+<script>
+window.__openExecModal = function(s) {
+  if (!s) return;
+  const rawGw = String((window.__billCfg && window.__billCfg.wsGateway) || '').trim();
+  const apiBase = rawGw.replace(/^wss:/i, 'https:').replace(/^ws:/i, 'http:').replace(/\/ws\/?$/i, '').replace(/\/+$/, '');
+  if (!apiBase) { toast('សូមកំណត់ WebSocket Gateway URL ក្នុង Admin ជាមុនសិន'); return; }
+  const isBtc = (typeof SYM !== 'undefined' && SYM.id === 'BTC');
+  const side = s.dir === 1 ? 'BUY' : 'SELL';
+  const bal = +store.get('ofbal', 1000) || 1000, rsk = +store.get('ofrisk', 1) || 1;
+  const slPx = s.tp1Hit ? (s.trailSL || s.entry) : s.sl;
+  const lot = s.R > 0 ? Math.max(0.01, +((bal * (rsk / 100)) / (s.R * (SYM.cs || 100))).toFixed(2)) : 0.01;
+  const btcQty = s.R > 0 ? Math.max(0.001, +((bal * (rsk / 100)) / s.R).toFixed(3)) : 0.001;
+  let m = document.getElementById('exec-modal');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'exec-modal';
+    m.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px';
+    document.body.appendChild(m);
+  }
+  const savedSec = localStorage.getItem('of_bridge_secret') || '';
+  const symName = (typeof SYM !== 'undefined' && SYM.name) ? SYM.name : 'XAU/USD';
+  m.innerHTML = `<div style="width:100%;max-width:420px;background:#0f172a;border:1px solid rgba(52,211,153,.35);border-radius:16px;padding:16px;display:grid;gap:12px;color:#e2e8f0;box-shadow:0 20px 50px rgba(0,0,0,.6)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="font-size:15px;color:#34d399">⚡ 1-Click Execution (${isBtc ? 'Binance Futures' : 'MT5 EA Bridge'})</b>
+      <button type="button" id="exec-close" style="background:none;border:0;color:#94a3b8;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:10px;font-size:12.5px;display:grid;gap:4px">
+      <div style="display:flex;justify-content:space-between"><span>គូជួញដូរ / ទិសដៅ</span><b style="color:${side === 'BUY' ? '#34d399' : '#fb7185'}">${symName} · ${side}</b></div>
+      <div style="display:flex;justify-content:space-between"><span>Entry / SL / TP1</span><b>${pf(s.entry)} / ${pf(slPx)} / ${pf(s.tp1)}</b></div>
+      <div style="display:flex;justify-content:space-between"><span>${isBtc ? 'Qty (BTC)' : 'Lot Size'} (Risk ${rsk}%)</span><b style="color:#fbbf24">${isBtc ? btcQty + ' BTC' : lot + ' Lot'}</b></div>
+    </div>
+    <label style="display:grid;gap:4px;font-size:12px;color:#94a3b8">Bridge Secret (ពី Server .env)
+      <input id="exec-sec" type="password" value="${esc(savedSec)}" placeholder="បញ្ចូល BRIDGE_SECRET របស់អ្នក" style="padding:9px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.25);background:#020617;color:#fff">
+    </label>
+    <div id="exec-msg" style="font-size:12px;min-height:16px"></div>
+    <button type="button" id="exec-go" style="padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;font-size:13.5px;cursor:pointer">🚀 បញ្ជា ${side} ${symName} ឥឡូវ</button>
+  </div>`;
+  m.style.display = 'flex';
+  m.querySelector('#exec-close').onclick = () => { m.style.display = 'none'; };
+  m.onclick = ev => { if (ev.target === m) m.style.display = 'none'; };
+  const goBtn = m.querySelector('#exec-go');
+  const msgEl = m.querySelector('#exec-msg');
+  goBtn.onclick = async () => {
+    const sec = m.querySelector('#exec-sec').value.trim();
+    if (!sec) { msgEl.style.color = '#fb7185'; msgEl.textContent = 'សូមបញ្ចូល Bridge Secret ជាមុនសិន។'; return; }
+    localStorage.setItem('of_bridge_secret', sec);
+    goBtn.disabled = true;
+    msgEl.style.color = '#94a3b8';
+    msgEl.textContent = '⏳ កំពុងបញ្ជូន Order...';
+    try {
+      const endpoint = isBtc ? '/api/binance/order' : '/api/ea/signal';
+      const body = isBtc
+        ? { symbol: 'BTCUSDT', side, qty: btcQty, sl: slPx, tp1: s.tp1 }
+        : { sym: symName, side, entry: s.entry, sl: slPx, tp1: s.tp1, tp2: s.tp2, lot, riskPct: rsk };
+      const r = await fetch(apiBase + endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-bridge-secret': sec },
+        body: JSON.stringify(body)
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error((j && j.error) || 'execute-failed');
+      msgEl.style.color = '#34d399';
+      msgEl.textContent = isBtc
+        ? `✅ បើក Order លើ Binance ជោគជ័យ! (ID: ${j.orderId}${j.testnet ? ' · Testnet' : ''})`
+        : `✅ បញ្ជូនទៅ MT5 EA រួចរាល់! (${j.order.id} · ${j.order.lot} Lot)`;
+      toast('⚡ បញ្ជា Order ជោគជ័យ ✓');
+    } catch (e) {
+      msgEl.style.color = '#fb7185';
+      msgEl.textContent = '❌ បញ្ជូនមិនបាន៖ ' + (e.message || 'error');
+    }
+    goBtn.disabled = false;
+  };
+};
+</script>
+
+
+
 </body></html>
